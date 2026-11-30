@@ -1,0 +1,36 @@
+{
+  "input_sha256_matches": true,
+  "source_sha256_matches": true,
+  "output_sha256_matches": true,
+  "mesh_manifest_hashes_match": true,
+  "passed": true,
+  "decoded_frames": 21,
+  "playback_seconds": 21.0,
+  "original_run_files_unchanged": 266,
+  "retained_mesh_observations": 66,
+  "all_retained_group_meshes_approved": true,
+  "focused_tests_passed": 27,
+  "visual_review_frames": [
+    0,
+    13,
+    15,
+    20
+  ],
+  "visual_review_passed": true,
+  "simulation_rerun": false,
+  "physics_tracking_energy_changed": false,
+  "output_sha256": {
+    "outputs/four_bubbles_staggered_combined_animation_n064/event_0020.png": "6a43345f5bc6c3ea14de3c6a1455ae7c09d85897975d8fbbb62552d98a9ff6fb",
+    "outputs/four_bubbles_staggered_combined_animation_n064/staggered_bubbles_combined.gif": "3c8b7b1dacdd294e86b12488e18de077f735bdf1e7abaed1daa5a7d80ece9ff3",
+    "outputs/four_bubbles_staggered_combined_animation_n064/README.md": "3a262f189c0ced1aca5f6e3af7a8abb5a7d402ecfbe8429023dbb6b13f0f54e6",
+    "outputs/four_bubbles_staggered_combined_animation_n064/verification.json": "65669f6df380064cb3c05aebc207b4c99bda33d744da847eaabc5fddb0c75c87",
+    "outputs/four_bubbles_staggered_combined_animation_n064/event_0012.png": "cad02bfb19d261e91b5e09504393305d01a8afd3d9270e48be3579a7327d7dcf",
+    "outputs/four_bubbles_staggered_combined_animation_n064/event_0013.png": "795954d08fdcb897d7b0335694336b6f4050b9de0bea6f7a0ce4ed97d68f5982",
+    "outputs/four_bubbles_staggered_combined_animation_n064/event_0011.png": "8a811cbb7ce01fde6f0fef8f1cb36087b0d2bfa3fe1f448e1b12ca7de748685d",
+    "outputs/four_bubbles_staggered_combined_animation_n064/event_0010.png": "4d0d3f1f6c9bceb6939212d82a62df029e0cffcf3a9163b3d5c03f892455a20e",
+    "outputs/four_bubbles_staggered_combined_animation_n064/event_0000.png": "9184912b80971309fa69a5b7a9143e773e8b32d7d60e1c8604b6b923c4a64d0a",
+    "outputs/four_bubbles_staggered_combined_animation_n064/event_0015.png": "c3f2c263111d0f7659674cebee29166853fb1ab5a3b2f747d7a58e39a2b6fd20",
+    "outputs/four_bubbles_staggered_combined_animation_n064/event_0016.png": "fbf836a8d7af8517d39391dda4a88589af82a41d1c1373f1faf311581d5b5656"
+  },
+  "mesh_readme_sha256": "6ed5a6c6ef208d8340d034ce4d3153d7df6c2be0681dd8c16d4507187dc49bab"
+}

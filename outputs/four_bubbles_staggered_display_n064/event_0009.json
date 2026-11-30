@@ -1,0 +1,224 @@
+{
+  "summary": {
+    "event": 9,
+    "time": 0.09000000357627869,
+    "status": "mesh_approved",
+    "samples": 4880,
+    "retained_groups": 4,
+    "approved_groups": 4,
+    "displayed_faces": 48508,
+    "fallback_points": 0,
+    "vertices": 24683,
+    "faces": 48508,
+    "edges": 73288,
+    "boundary_edges": 1052,
+    "nonmanifold_edges": 0,
+    "inconsistent_shared_edge_winding": 0,
+    "components": 16,
+    "boundary_length_cells": 464.59358147051427,
+    "nonmanifold_vertices": 0,
+    "self_intersecting": false,
+    "sample_to_mesh_p50_cells": 0.05840620398521423,
+    "sample_to_mesh_p95_cells": 0.15468373894691467,
+    "sample_fraction_within_quarter_cell": 0.9948770491803278,
+    "display_vertex_to_sample_max_cells": 0.8213496460840598,
+    "mesh_area": 0.9877164616994766,
+    "area_fraction": null
+  },
+  "details": {
+    "reused_checked_mesh": false,
+    "construction": {
+      "method": "compact oriented-plane implicit MLS and masked marching cubes",
+      "settings": {
+        "step_cells": 0.5,
+        "support_cells": 2.0,
+        "kernel_cells": 0.8,
+        "max_nearest_cells": 0.85,
+        "max_plane_offset_cells": 0.3,
+        "min_neighbors": 3,
+        "normal_angle": 60.0,
+        "require_local_hull": true,
+        "max_grid_nodes": 3000000
+      },
+      "groups": [
+        {
+          "group": 0,
+          "grid_nodes": 166375,
+          "faces": 22037,
+          "proposed_faces": 22205,
+          "unsupported_faces": 168,
+          "supported_faces": 22037
+        },
+        {
+          "group": 1,
+          "grid_nodes": 24389,
+          "faces": 4325,
+          "proposed_faces": 5507,
+          "unsupported_faces": 1182,
+          "supported_faces": 4325
+        },
+        {
+          "group": 2,
+          "grid_nodes": 91125,
+          "faces": 14037,
+          "proposed_faces": 14049,
+          "unsupported_faces": 12,
+          "supported_faces": 14037
+        },
+        {
+          "group": 3,
+          "grid_nodes": 50653,
+          "faces": 8210,
+          "proposed_faces": 8498,
+          "unsupported_faces": 288,
+          "supported_faces": 8210
+        }
+      ],
+      "new_display_vertices": true,
+      "physical_samples_modified": false
+    },
+    "cleanup": {
+      "passed": true,
+      "passes": [
+        {
+          "nonmanifold_vertices": 21,
+          "intersection_pairs": 7,
+          "removed_faces": 87
+        },
+        {
+          "nonmanifold_vertices": 3,
+          "intersection_pairs": 0,
+          "removed_faces": 14
+        },
+        {
+          "nonmanifold_vertices": 0,
+          "intersection_pairs": 0,
+          "removed_faces": 0
+        }
+      ],
+      "removed_faces": 101
+    },
+    "refinement": {
+      "groups": [
+        {
+          "group": 0,
+          "passed": true,
+          "attempts": [
+            {
+              "refinement": 0,
+              "step_cells": 0.5,
+              "fraction_within_tolerance": 0.999537037037037,
+              "faces": 21938
+            }
+          ]
+        },
+        {
+          "group": 1,
+          "passed": true,
+          "attempts": [
+            {
+              "refinement": 0,
+              "step_cells": 0.5,
+              "fraction_within_tolerance": 1.0,
+              "faces": 4323
+            }
+          ]
+        },
+        {
+          "group": 2,
+          "passed": true,
+          "attempts": [
+            {
+              "refinement": 0,
+              "step_cells": 0.5,
+              "fraction_within_tolerance": 1.0,
+              "faces": 14037
+            }
+          ]
+        },
+        {
+          "group": 3,
+          "passed": true,
+          "attempts": [
+            {
+              "refinement": 0,
+              "step_cells": 0.5,
+              "fraction_within_tolerance": 0.9724770642201835,
+              "faces": 8210
+            }
+          ]
+        }
+      ],
+      "all_group_accuracy_targets_met": true,
+      "tolerance_cells": 0.25,
+      "target_fraction": 0.95,
+      "max_refinements": 2,
+      "support_settings_unchanged": true
+    },
+    "orientation": {
+      "passed": true,
+      "changed_faces": 0,
+      "before": {
+        "edges": 73288,
+        "boundary_edges": 1052,
+        "nonmanifold_edges": 0,
+        "inconsistent_shared_edge_winding": 0
+      },
+      "after": {
+        "edges": 73288,
+        "boundary_edges": 1052,
+        "nonmanifold_edges": 0,
+        "inconsistent_shared_edge_winding": 0
+      }
+    },
+    "groups": [
+      {
+        "group": 0,
+        "segment": 0,
+        "samples": 2160,
+        "faces": 21938,
+        "fraction_within_quarter_cell": 0.999537037037037,
+        "accuracy_passed": true,
+        "sample_to_own_group_mesh_p95_cells": 0.15295076370239258,
+        "upstream_source_overlaps": 0,
+        "downstream_source_overlaps": 0
+      },
+      {
+        "group": 1,
+        "segment": 3,
+        "samples": 440,
+        "faces": 4323,
+        "fraction_within_quarter_cell": 1.0,
+        "accuracy_passed": true,
+        "sample_to_own_group_mesh_p95_cells": 0.2480538785457611,
+        "upstream_source_overlaps": 0,
+        "downstream_source_overlaps": 344
+      },
+      {
+        "group": 2,
+        "segment": 1,
+        "samples": 1408,
+        "faces": 14037,
+        "fraction_within_quarter_cell": 1.0,
+        "accuracy_passed": true,
+        "sample_to_own_group_mesh_p95_cells": 0.1454237699508667,
+        "upstream_source_overlaps": 0,
+        "downstream_source_overlaps": 0
+      },
+      {
+        "group": 3,
+        "segment": 2,
+        "samples": 872,
+        "faces": 8210,
+        "fraction_within_quarter_cell": 0.9724770642201835,
+        "accuracy_passed": true,
+        "sample_to_own_group_mesh_p95_cells": 0.17115609347820282,
+        "upstream_source_overlaps": 0,
+        "downstream_source_overlaps": 0
+      }
+    ],
+    "failure": null,
+    "final_combined_cleanup": null
+  },
+  "mesh_sha256": "a5ca0ceca280dbcf3f360ea0e58d4ed664e3152e8ba435b1b601e5e4b4caba1f"
+}

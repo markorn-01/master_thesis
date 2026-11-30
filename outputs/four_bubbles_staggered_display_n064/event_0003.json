@@ -1,0 +1,164 @@
+{
+  "summary": {
+    "event": 3,
+    "time": 0.030000001192092896,
+    "status": "mesh_approved",
+    "samples": 904,
+    "retained_groups": 2,
+    "approved_groups": 2,
+    "displayed_faces": 9479,
+    "fallback_points": 0,
+    "vertices": 5888,
+    "faces": 9479,
+    "edges": 15402,
+    "boundary_edges": 2367,
+    "nonmanifold_edges": 0,
+    "inconsistent_shared_edge_winding": 0,
+    "components": 64,
+    "boundary_length_cells": 1029.7375630119475,
+    "nonmanifold_vertices": 0,
+    "self_intersecting": false,
+    "sample_to_mesh_p50_cells": 0.023084109649062157,
+    "sample_to_mesh_p95_cells": 0.16293057799339294,
+    "sample_fraction_within_quarter_cell": 1.0,
+    "display_vertex_to_sample_max_cells": 0.8022073780940601,
+    "mesh_area": 0.1786001609228154,
+    "area_fraction": null
+  },
+  "details": {
+    "reused_checked_mesh": false,
+    "construction": {
+      "method": "compact oriented-plane implicit MLS and masked marching cubes",
+      "settings": {
+        "step_cells": 0.5,
+        "support_cells": 2.0,
+        "kernel_cells": 0.8,
+        "max_nearest_cells": 0.85,
+        "max_plane_offset_cells": 0.3,
+        "min_neighbors": 3,
+        "normal_angle": 60.0,
+        "require_local_hull": true,
+        "max_grid_nodes": 3000000
+      },
+      "groups": [
+        {
+          "group": 0,
+          "grid_nodes": 29791,
+          "faces": 6062,
+          "proposed_faces": 8078,
+          "unsupported_faces": 2016,
+          "supported_faces": 6062
+        },
+        {
+          "group": 1,
+          "grid_nodes": 19683,
+          "faces": 3774,
+          "proposed_faces": 5909,
+          "unsupported_faces": 2135,
+          "supported_faces": 3774
+        }
+      ],
+      "new_display_vertices": true,
+      "physical_samples_modified": false
+    },
+    "cleanup": {
+      "passed": true,
+      "passes": [
+        {
+          "nonmanifold_vertices": 103,
+          "intersection_pairs": 0,
+          "removed_faces": 354
+        },
+        {
+          "nonmanifold_vertices": 1,
+          "intersection_pairs": 0,
+          "removed_faces": 3
+        },
+        {
+          "nonmanifold_vertices": 0,
+          "intersection_pairs": 0,
+          "removed_faces": 0
+        }
+      ],
+      "removed_faces": 357
+    },
+    "refinement": {
+      "groups": [
+        {
+          "group": 0,
+          "passed": true,
+          "attempts": [
+            {
+              "refinement": 0,
+              "step_cells": 0.5,
+              "fraction_within_tolerance": 1.0,
+              "faces": 6003
+            }
+          ]
+        },
+        {
+          "group": 1,
+          "passed": true,
+          "attempts": [
+            {
+              "refinement": 0,
+              "step_cells": 0.5,
+              "fraction_within_tolerance": 1.0,
+              "faces": 3476
+            }
+          ]
+        }
+      ],
+      "all_group_accuracy_targets_met": true,
+      "tolerance_cells": 0.25,
+      "target_fraction": 0.95,
+      "max_refinements": 2,
+      "support_settings_unchanged": true
+    },
+    "orientation": {
+      "passed": true,
+      "changed_faces": 117,
+      "before": {
+        "edges": 15402,
+        "boundary_edges": 2367,
+        "nonmanifold_edges": 0,
+        "inconsistent_shared_edge_winding": 88
+      },
+      "after": {
+        "edges": 15402,
+        "boundary_edges": 2367,
+        "nonmanifold_edges": 0,
+        "inconsistent_shared_edge_winding": 0
+      },
+      "vertices_moved": false,
+      "faces_added_or_removed": false
+    },
+    "groups": [
+      {
+        "group": 0,
+        "segment": 0,
+        "samples": 560,
+        "faces": 6003,
+        "fraction_within_quarter_cell": 1.0,
+        "accuracy_passed": true,
+        "sample_to_own_group_mesh_p95_cells": 0.16293181478977203,
+        "upstream_source_overlaps": 0,
+        "downstream_source_overlaps": 56
+      },
+      {
+        "group": 1,
+        "segment": 1,
+        "samples": 344,
+        "faces": 3476,
+        "fraction_within_quarter_cell": 1.0,
+        "accuracy_passed": true,
+        "sample_to_own_group_mesh_p95_cells": 0.07123125344514847,
+        "upstream_source_overlaps": 0,
+        "downstream_source_overlaps": 344
+      }
+    ],
+    "failure": null,
+    "final_combined_cleanup": null
+  },
+  "mesh_sha256": "bcb7cf6daebe8462437fe43203d6efdf5317bd77dffac0aa668eccea3edf695c"
+}

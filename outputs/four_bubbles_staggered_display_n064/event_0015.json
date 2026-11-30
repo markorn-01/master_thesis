@@ -1,0 +1,430 @@
+{
+  "summary": {
+    "event": 15,
+    "time": 0.15000000596046448,
+    "status": "mesh_approved",
+    "samples": 8857,
+    "retained_groups": 8,
+    "approved_groups": 8,
+    "displayed_faces": 96115,
+    "fallback_points": 21,
+    "vertices": 50277,
+    "faces": 96115,
+    "edges": 146594,
+    "boundary_edges": 4843,
+    "nonmanifold_edges": 0,
+    "inconsistent_shared_edge_winding": 0,
+    "components": 74,
+    "boundary_length_cells": 1673.4888741415118,
+    "nonmanifold_vertices": 0,
+    "self_intersecting": false,
+    "sample_to_mesh_p50_cells": 0.061975643038749695,
+    "sample_to_mesh_p95_cells": 0.1552211195230484,
+    "sample_fraction_within_quarter_cell": 0.9839293798098687,
+    "display_vertex_to_sample_max_cells": 0.8497193192686526,
+    "mesh_area": 1.807815173068751,
+    "area_fraction": null
+  },
+  "details": {
+    "reused_checked_mesh": false,
+    "construction": {
+      "method": "compact oriented-plane implicit MLS and masked marching cubes",
+      "settings": {
+        "step_cells": 0.5,
+        "support_cells": 2.0,
+        "kernel_cells": 0.8,
+        "max_nearest_cells": 0.85,
+        "max_plane_offset_cells": 0.3,
+        "min_neighbors": 3,
+        "normal_angle": 60.0,
+        "require_local_hull": true,
+        "max_grid_nodes": 3000000
+      },
+      "groups": [
+        {
+          "group": 0,
+          "grid_nodes": 931095,
+          "faces": 82606,
+          "proposed_faces": 89735,
+          "unsupported_faces": 7129,
+          "supported_faces": 82606
+        },
+        {
+          "group": 1,
+          "grid_nodes": 35937,
+          "faces": 6594,
+          "proposed_faces": 6690,
+          "unsupported_faces": 96,
+          "supported_faces": 6594
+        },
+        {
+          "group": 3,
+          "grid_nodes": 1326,
+          "faces": 178,
+          "proposed_faces": 276,
+          "unsupported_faces": 98,
+          "supported_faces": 178
+        },
+        {
+          "group": 6,
+          "grid_nodes": 1734,
+          "faces": 54,
+          "proposed_faces": 389,
+          "unsupported_faces": 335,
+          "supported_faces": 54
+        },
+        {
+          "group": 7,
+          "grid_nodes": 1734,
+          "faces": 49,
+          "proposed_faces": 379,
+          "unsupported_faces": 330,
+          "supported_faces": 49
+        },
+        {
+          "group": 8,
+          "grid_nodes": 1734,
+          "faces": 51,
+          "proposed_faces": 347,
+          "unsupported_faces": 296,
+          "supported_faces": 51
+        },
+        {
+          "group": 9,
+          "grid_nodes": 1326,
+          "faces": 178,
+          "proposed_faces": 276,
+          "unsupported_faces": 98,
+          "supported_faces": 178
+        },
+        {
+          "group": 15,
+          "grid_nodes": 1734,
+          "faces": 51,
+          "proposed_faces": 347,
+          "unsupported_faces": 296,
+          "supported_faces": 51
+        }
+      ],
+      "new_display_vertices": true,
+      "physical_samples_modified": false
+    },
+    "cleanup": {
+      "passed": true,
+      "passes": [
+        {
+          "nonmanifold_vertices": 253,
+          "intersection_pairs": 4,
+          "removed_faces": 658
+        },
+        {
+          "nonmanifold_vertices": 20,
+          "intersection_pairs": 0,
+          "removed_faces": 68
+        },
+        {
+          "nonmanifold_vertices": 6,
+          "intersection_pairs": 0,
+          "removed_faces": 13
+        },
+        {
+          "nonmanifold_vertices": 1,
+          "intersection_pairs": 0,
+          "removed_faces": 4
+        },
+        {
+          "nonmanifold_vertices": 0,
+          "intersection_pairs": 0,
+          "removed_faces": 0
+        }
+      ],
+      "removed_faces": 743
+    },
+    "refinement": {
+      "groups": [
+        {
+          "group": 0,
+          "passed": true,
+          "attempts": [
+            {
+              "refinement": 0,
+              "step_cells": 0.5,
+              "fraction_within_tolerance": 0.9832589285714286,
+              "faces": 81986
+            }
+          ]
+        },
+        {
+          "group": 1,
+          "passed": true,
+          "attempts": [
+            {
+              "refinement": 0,
+              "step_cells": 0.5,
+              "fraction_within_tolerance": 0.9891975308641975,
+              "faces": 6560
+            }
+          ]
+        },
+        {
+          "group": 3,
+          "passed": true,
+          "attempts": [
+            {
+              "refinement": 0,
+              "step_cells": 0.5,
+              "fraction_within_tolerance": 0.8,
+              "faces": 155,
+              "next_cleanup_removed_faces": 0
+            },
+            {
+              "refinement": 1,
+              "step_cells": 0.25,
+              "fraction_within_tolerance": 1.0,
+              "faces": 627
+            }
+          ]
+        },
+        {
+          "group": 6,
+          "passed": true,
+          "attempts": [
+            {
+              "refinement": 0,
+              "step_cells": 0.5,
+              "fraction_within_tolerance": 0.5,
+              "faces": 46,
+              "next_cleanup_removed_faces": 8
+            },
+            {
+              "refinement": 1,
+              "step_cells": 0.25,
+              "fraction_within_tolerance": 0.8181818181818182,
+              "faces": 321,
+              "next_cleanup_removed_faces": 2
+            },
+            {
+              "refinement": 2,
+              "step_cells": 0.125,
+              "fraction_within_tolerance": 1.0,
+              "faces": 1787
+            }
+          ]
+        },
+        {
+          "group": 7,
+          "passed": true,
+          "attempts": [
+            {
+              "refinement": 0,
+              "step_cells": 0.5,
+              "fraction_within_tolerance": 0.5,
+              "faces": 41,
+              "next_cleanup_removed_faces": 8
+            },
+            {
+              "refinement": 1,
+              "step_cells": 0.25,
+              "fraction_within_tolerance": 0.8181818181818182,
+              "faces": 321,
+              "next_cleanup_removed_faces": 0
+            },
+            {
+              "refinement": 2,
+              "step_cells": 0.125,
+              "fraction_within_tolerance": 1.0,
+              "faces": 1783
+            }
+          ]
+        },
+        {
+          "group": 8,
+          "passed": true,
+          "attempts": [
+            {
+              "refinement": 0,
+              "step_cells": 0.5,
+              "fraction_within_tolerance": 0.3,
+              "faces": 34,
+              "next_cleanup_removed_faces": 16
+            },
+            {
+              "refinement": 1,
+              "step_cells": 0.25,
+              "fraction_within_tolerance": 0.6,
+              "faces": 216,
+              "next_cleanup_removed_faces": 0
+            },
+            {
+              "refinement": 2,
+              "step_cells": 0.125,
+              "fraction_within_tolerance": 1.0,
+              "faces": 1374
+            }
+          ]
+        },
+        {
+          "group": 9,
+          "passed": true,
+          "attempts": [
+            {
+              "refinement": 0,
+              "step_cells": 0.5,
+              "fraction_within_tolerance": 0.8,
+              "faces": 162,
+              "next_cleanup_removed_faces": 2
+            },
+            {
+              "refinement": 1,
+              "step_cells": 0.25,
+              "fraction_within_tolerance": 1.0,
+              "faces": 625
+            }
+          ]
+        },
+        {
+          "group": 15,
+          "passed": true,
+          "attempts": [
+            {
+              "refinement": 0,
+              "step_cells": 0.5,
+              "fraction_within_tolerance": 0.3,
+              "faces": 34,
+              "next_cleanup_removed_faces": 16
+            },
+            {
+              "refinement": 1,
+              "step_cells": 0.25,
+              "fraction_within_tolerance": 0.6,
+              "faces": 216,
+              "next_cleanup_removed_faces": 0
+            },
+            {
+              "refinement": 2,
+              "step_cells": 0.125,
+              "fraction_within_tolerance": 1.0,
+              "faces": 1373
+            }
+          ]
+        }
+      ],
+      "all_group_accuracy_targets_met": true,
+      "tolerance_cells": 0.25,
+      "target_fraction": 0.95,
+      "max_refinements": 2,
+      "support_settings_unchanged": true
+    },
+    "orientation": {
+      "passed": true,
+      "changed_faces": 39,
+      "before": {
+        "edges": 146594,
+        "boundary_edges": 4843,
+        "nonmanifold_edges": 0,
+        "inconsistent_shared_edge_winding": 65
+      },
+      "after": {
+        "edges": 146594,
+        "boundary_edges": 4843,
+        "nonmanifold_edges": 0,
+        "inconsistent_shared_edge_winding": 0
+      },
+      "vertices_moved": false,
+      "faces_added_or_removed": false
+    },
+    "groups": [
+      {
+        "group": 0,
+        "segment": 7,
+        "samples": 8064,
+        "faces": 81986,
+        "fraction_within_quarter_cell": 0.9832589285714286,
+        "accuracy_passed": true,
+        "sample_to_own_group_mesh_p95_cells": 0.14863130450248718,
+        "upstream_source_overlaps": 0,
+        "downstream_source_overlaps": 0
+      },
+      {
+        "group": 1,
+        "segment": 5,
+        "samples": 648,
+        "faces": 6560,
+        "fraction_within_quarter_cell": 0.9891975308641975,
+        "accuracy_passed": true,
+        "sample_to_own_group_mesh_p95_cells": 0.17741085588932037,
+        "upstream_source_overlaps": 0,
+        "downstream_source_overlaps": 0
+      },
+      {
+        "group": 3,
+        "segment": 8,
+        "samples": 20,
+        "faces": 627,
+        "fraction_within_quarter_cell": 1.0,
+        "accuracy_passed": true,
+        "sample_to_own_group_mesh_p95_cells": 0.21155354380607605,
+        "upstream_source_overlaps": 2,
+        "downstream_source_overlaps": 0
+      },
+      {
+        "group": 6,
+        "segment": 9,
+        "samples": 22,
+        "faces": 1787,
+        "fraction_within_quarter_cell": 1.0,
+        "accuracy_passed": true,
+        "sample_to_own_group_mesh_p95_cells": 0.10761942714452744,
+        "upstream_source_overlaps": 0,
+        "downstream_source_overlaps": 0
+      },
+      {
+        "group": 7,
+        "segment": 10,
+        "samples": 22,
+        "faces": 1783,
+        "fraction_within_quarter_cell": 1.0,
+        "accuracy_passed": true,
+        "sample_to_own_group_mesh_p95_cells": 0.10761917382478714,
+        "upstream_source_overlaps": 0,
+        "downstream_source_overlaps": 0
+      },
+      {
+        "group": 8,
+        "segment": 11,
+        "samples": 20,
+        "faces": 1374,
+        "fraction_within_quarter_cell": 1.0,
+        "accuracy_passed": true,
+        "sample_to_own_group_mesh_p95_cells": 0.10983896255493164,
+        "upstream_source_overlaps": 0,
+        "downstream_source_overlaps": 0
+      },
+      {
+        "group": 9,
+        "segment": 12,
+        "samples": 20,
+        "faces": 625,
+        "fraction_within_quarter_cell": 1.0,
+        "accuracy_passed": true,
+        "sample_to_own_group_mesh_p95_cells": 0.21146135032176971,
+        "upstream_source_overlaps": 2,
+        "downstream_source_overlaps": 0
+      },
+      {
+        "group": 15,
+        "segment": 13,
+        "samples": 20,
+        "faces": 1373,
+        "fraction_within_quarter_cell": 1.0,
+        "accuracy_passed": true,
+        "sample_to_own_group_mesh_p95_cells": 0.10983883589506149,
+        "upstream_source_overlaps": 0,
+        "downstream_source_overlaps": 0
+      }
+    ],
+    "failure": null,
+    "final_combined_cleanup": null
+  },
+  "mesh_sha256": "1ed4ded45167d7776add53dad1e229c26125846a2c7a3b148bdd73dbadee1549"
+}
