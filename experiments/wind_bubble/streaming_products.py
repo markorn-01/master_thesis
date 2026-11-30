@@ -166,6 +166,73 @@ def compare_products(online, offline):
                 tracking_full_records_exact=exact)
 
 
+def check_group_energy_sequence(sequence):
+    """Independent batch sums, using adjacent saved segment IDs and powers.
+
+    Supports historical strict-only records and the additional schema-2
+    usable-surface diagnostics. Never reruns the streaming accumulator.
+    """
+    previous = {}
+    count = 0
+    usable_intervals = 0
+    for event, rows in enumerate(sequence):
+        current = {}
+        for row in rows:
+            assert row['event'] == event
+            if row['node_id'] is None:
+                assert row['cumulative_measured_energy'] is None
+                if 'cumulative_usable_surface_energy' in row:
+                    assert row['cumulative_usable_surface_energy'] is None
+                continue
+            parent = previous.get(row['segment_id'])
+            dt = row['time']-parent['time'] if parent else 0.
+            assert parent is None or dt > 0
+            valid = parent is not None and parent['integration_eligible'] and row['integration_eligible']
+            assert row['interval_valid'] == valid
+            energy = (parent['cumulative_measured_energy'] if parent and parent['cumulative_measured_energy'] is not None
+                      else 0. if row['integration_eligible'] else None)
+            duration = parent['covered_duration'] if parent else 0.
+            increment = .5*(parent['measured_power']+row['measured_power'])*dt if valid else None
+            compare_tree(row['interval_energy'], increment)
+            if valid:
+                energy += increment
+                duration += dt
+            compare_tree(row['cumulative_measured_energy'], energy)
+            compare_tree(row['covered_duration'], duration)
+            if 'cumulative_usable_surface_energy' in row:
+                available = row['measured_power'] is not None and row['flux_covered_area'] > 0
+                assert row['usable_surface_measurement_available'] == available
+                included = parent is not None and parent['usable_surface_measurement_available'] and available
+                assert row['usable_surface_interval_valid'] == included
+                total = (parent['cumulative_usable_surface_energy'] if parent and parent['cumulative_usable_surface_energy'] is not None
+                         else 0. if available else None)
+                span = (parent['segment_observed_duration']+dt) if parent else 0.
+                covered = parent['usable_surface_covered_duration'] if parent else 0.
+                area_time = parent['usable_surface_area_time'] if parent else 0.
+                group_area_time = parent['estimated_group_area_time'] if parent else 0.
+                extra = None
+                if included:
+                    extra = .5*(parent['measured_power']+row['measured_power'])*dt
+                    total += extra
+                    covered += dt
+                    area_time += .5*(parent['flux_covered_area']+row['flux_covered_area'])*dt
+                    group_area_time += .5*(parent['area']+row['area'])*dt
+                    usable_intervals += 1
+                expected = dict(usable_surface_interval_energy=extra,
+                    cumulative_usable_surface_energy=total, usable_surface_covered_duration=covered,
+                    usable_surface_area_time=area_time, estimated_group_area_time=group_area_time,
+                    segment_observed_duration=span, usable_surface_time_fraction=covered/span if span else None,
+                    usable_surface_area_time_fraction=area_time/group_area_time if group_area_time else None)
+                compare_tree({k:row[k] for k in expected}, expected)
+            assert row['segment_id'] not in current
+            current[row['segment_id']] = row
+            count += 1
+        previous = current
+    return dict(compared_power_group_observations=count,
+                usable_surface_energy_batch_matches=True if any('cumulative_usable_surface_energy' in r for rows in sequence for r in rows) else None,
+                checked_usable_surface_intervals=usable_intervals)
+
+
 def compare_group_power(online, offline):
     """Compare measured group histories and independently sum saved intervals."""
     from experiments.wind_bubble.group_power import group_measurements
@@ -174,8 +241,8 @@ def compare_group_power(online, offline):
     compare_tree(*meta)
     if meta[0]['status'] != 'complete':
         raise AssertionError('Require completed group-power outputs.')
-    previous = {}
-    group_count = 0
+    sequence = []
+    online_sequence = []
     for i in range(meta[0]['events']):
         a, b = [json.loads((p/'power'/f'event_{i:04d}.json').read_text()) for p in (online, offline)]
         compare_tree(a, b, f'group_power_{i}')
@@ -186,28 +253,19 @@ def compare_group_power(online, offline):
         for row, expected in zip(b, reference):
             compare_tree({k: row[k] for k in expected}, expected)
         assert len(b) == len(reference)
-        current = {}
-        for row in b:
-            if row['node_id'] is None:
-                continue
-            parent = previous.get(row['segment_id'])
-            valid = parent is not None and parent['integration_eligible'] and row['integration_eligible']
-            assert row['interval_valid'] == valid
-            expected_energy = (parent['cumulative_measured_energy'] if parent and parent['cumulative_measured_energy'] is not None
-                               else 0. if row['integration_eligible'] else None)
-            duration = parent['covered_duration'] if parent else 0.
-            if valid:
-                dt = row['time']-parent['time']
-                expected_energy += .5*(parent['measured_power']+row['measured_power'])*dt
-                duration += dt
-            compare_tree(row['cumulative_measured_energy'], expected_energy)
-            compare_tree(row['covered_duration'], duration)
-            current[row['segment_id']] = row
-            group_count += 1
-        previous = current
+        sequence.append(b)
+        online_sequence.append(a)
+    energy_check = check_group_energy_sequence(sequence)
+    for directory, checked_sequence in ((online, online_sequence), (offline, sequence)):
+        expected_csv = [{k: '' if v is None else str(v) for k, v in row.items()}
+                        for rows in checked_sequence for row in rows]
+        with (directory/'power/history.csv').open() as stream:
+            actual_csv = list(csv.DictReader(stream))
+        if actual_csv != expected_csv:
+            raise AssertionError('Power CSV does not reproduce the checked event records.')
     return dict(group_power_matches=True, group_energy_matches=True,
                 power_batch_reduction_matches=True, segment_energy_batch_matches=True,
-                compared_power_events=meta[0]['events'], compared_power_group_observations=group_count)
+                compared_power_events=meta[0]['events'], **energy_check)
 
 
 def check_batch_reference(catalog_directory, tracking_directory):

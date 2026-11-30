@@ -1,0 +1,131 @@
+[
+  {
+    "node_id": "e0006:g0",
+    "group": 0,
+    "segment_id": 0,
+    "surface_samples": 1400,
+    "unique_patches": 1008,
+    "duplicate_projected_samples": 392,
+    "invalid_geometry_samples": 0,
+    "unknown_endpoints": 0,
+    "source_overlap_samples": 0,
+    "area": 0.30918029634647126,
+    "flux_covered_area": 0.30918029634647126,
+    "valid_power_patches": 1008,
+    "measured_power": 0.18625855090132123,
+    "power_coverage_fraction": 1.0,
+    "integration_eligible": true,
+    "event": 6,
+    "time": 0.05999999865889549,
+    "interval_valid": true,
+    "interval_energy": 0.0018779400203992125,
+    "cumulative_measured_energy": 0.0037497112784902697,
+    "covered_duration": 0.019999999552965164,
+    "accepted_parent_segments": [
+      0
+    ],
+    "accepted_parent_energies": [
+      0.0018717712580910571
+    ],
+    "transition": "continuation",
+    "usable_surface_measurement_available": true,
+    "usable_surface_interval_valid": true,
+    "usable_surface_interval_energy": 0.0018779400203992125,
+    "cumulative_usable_surface_energy": 0.006266130490048893,
+    "usable_surface_covered_duration": 0.03999999910593033,
+    "usable_surface_area_time": 0.007543572143742042,
+    "estimated_group_area_time": 0.008217472631361376,
+    "usable_surface_area_time_fraction": 0.9179917575815898,
+    "segment_observed_duration": 0.049999997951090336,
+    "usable_surface_time_fraction": 0.8000000149011618,
+    "accepted_parent_usable_surface_energies": [
+      0.00438819046964968
+    ]
+  },
+  {
+    "node_id": "e0006:g1",
+    "group": 1,
+    "segment_id": 1,
+    "surface_samples": 704,
+    "unique_patches": 560,
+    "duplicate_projected_samples": 144,
+    "invalid_geometry_samples": 0,
+    "unknown_endpoints": 0,
+    "source_overlap_samples": 0,
+    "area": 0.1719675965743198,
+    "flux_covered_area": 0.1719675965743198,
+    "valid_power_patches": 560,
+    "measured_power": 0.11735200263073986,
+    "power_coverage_fraction": 1.0,
+    "integration_eligible": true,
+    "event": 6,
+    "time": 0.05999999865889549,
+    "interval_valid": false,
+    "interval_energy": null,
+    "cumulative_measured_energy": 0.0,
+    "covered_duration": 0.0,
+    "accepted_parent_segments": [
+      1
+    ],
+    "accepted_parent_energies": [
+      null
+    ],
+    "transition": "continuation",
+    "usable_surface_measurement_available": true,
+    "usable_surface_interval_valid": true,
+    "usable_surface_interval_energy": 0.0009209066832878042,
+    "cumulative_usable_surface_energy": 0.0009209066832878042,
+    "usable_surface_covered_duration": 0.009999994188547134,
+    "usable_surface_area_time": 0.0012762150439353662,
+    "estimated_group_area_time": 0.001523948872078484,
+    "usable_surface_area_time_fraction": 0.8374395409963862,
+    "segment_observed_duration": 0.029999997466802597,
+    "usable_surface_time_fraction": 0.33333316776486166,
+    "accepted_parent_usable_surface_energies": [
+      0.0
+    ]
+  },
+  {
+    "node_id": "e0006:g2",
+    "group": 2,
+    "segment_id": 2,
+    "surface_samples": 392,
+    "unique_patches": 344,
+    "duplicate_projected_samples": 48,
+    "invalid_geometry_samples": 0,
+    "unknown_endpoints": 0,
+    "source_overlap_samples": 392,
+    "area": 0.09807623134938528,
+    "flux_covered_area": 0.0,
+    "valid_power_patches": 0,
+    "measured_power": null,
+    "power_coverage_fraction": 0.0,
+    "integration_eligible": false,
+    "event": 6,
+    "time": 0.05999999865889549,
+    "interval_valid": false,
+    "interval_energy": null,
+    "cumulative_measured_energy": null,
+    "covered_duration": 0.0,
+    "accepted_parent_segments": [
+      2
+    ],
+    "accepted_parent_energies": [
+      null
+    ],
+    "transition": "continuation",
+    "usable_surface_measurement_available": false,
+    "usable_surface_interval_valid": false,
+    "usable_surface_interval_energy": null,
+    "cumulative_usable_surface_energy": null,
+    "usable_surface_covered_duration": 0.0,
+    "usable_surface_area_time": 0.0,
+    "estimated_group_area_time": 0.0,
+    "usable_surface_area_time_fraction": null,
+    "segment_observed_duration": 0.009999994188547134,
+    "usable_surface_time_fraction": 0.0,
+    "accepted_parent_usable_surface_energies": [
+      null
+    ]
+  }
+]

@@ -65,6 +65,8 @@ measurements of the wind-bubble physics or evidence of complete detection.
 
 ## Temporal energy rules
 
+The original strict series keeps the following rules and field values:
+
 - A shared one-to-one continuation inherits its segment's measured energy.
   Use the actual elapsed time and a trapezoid only when both endpoint power
   measurements are fully usable. Record accumulated covered duration.
@@ -82,6 +84,29 @@ The result is a measured energy per accepted geometric continuation segment,
 not a unique source-owned or complete physical-shock energy. Parent energy
 columns are a relationship ledger and must not be repeatedly summed into a
 global total.
+
+### Additional energy measured over usable surface patches
+
+Power-output schema 2 also records `cumulative_usable_surface_energy`.
+On an accepted adjacent continuation, it trapezoid-integrates the existing
+`measured_power` whenever both endpoints contain usable patches. It does not
+require a minimum coverage fraction or scale the power to fill missing area.
+Invalid or source-overlapping patches remain excluded by the same reducer.
+Combinations and separations reset this integral too, while
+`accepted_parent_usable_surface_energies` preserves the parent ledger.
+
+Each row reports `usable_surface_covered_duration`, the segment's observed
+duration, and their ratio (`usable_surface_time_fraction`). Over included
+intervals, usable area and estimated group area are trapezoid-integrated
+separately; their ratio is `usable_surface_area_time_fraction`. Missing time
+is described by the time fraction, not silently included in the area ratio.
+No-power events remain undefined; an explicitly valid zero power is usable.
+
+This is an Eulerian integral of the measured subset at each event. Samples
+can change through time; it does not follow the same material patches.
+Area coverage is not an error bound on energy, since the unmeasured patches
+can have different fluxes. Neither series establishes complete physical
+shock detection or a full gas-energy budget.
 
 ## Local checks completed
 
@@ -154,12 +179,23 @@ review is in `outputs/four_bubbles_staggered_power_review_n064/`.
 
 The review confirms 39 integration-eligible observations, 27 integrated
 intervals and four accepted combinations, all with fresh child integrals.
-It also identifies a reporting limitation: the large combined segment G07
-has 99.7–100% flux-area coverage, but the strict all-patches requirement
-blocks every interval. Its final initialized zero energy has zero covered
-duration and must not be interpreted as zero heating. Resolve the explicit
-reporting of partial-surface energy before treating this as a complete
-multi-group heating result. This does not require another hydro run.
+That strict review identified G07's missing accepted intervals despite
+99.7–100% flux-area coverage. Schema-2 replays of the saved online and offline
+catalogs now agree exactly and retain every original strict JSON/CSV value.
+They provide 42 usable-surface intervals alongside 27 strict intervals.
+G07's seven usable-surface intervals cover t=0.13–0.20 and yield 0.0272925
+code units, with 100% observed-time coverage and 99.8719% integrated-area
+coverage. Its strict result still has zero covered duration. All four
+combination resets and parent ledgers pass. The replay is in
+`outputs/four_bubbles_staggered_usable_energy_review_n064/`, with the separate
+offline-catalog replay in `outputs/four_bubbles_staggered_usable_energy_reference_n064/`.
+
+81 targeted tests pass. The additional nine-event 32³ CPU hydro run verifies
+both diagnostics online/offline and against batch summation; its compact
+checks are in `outputs/usable_surface_energy_validation_n032/`. No new GPU
+hydro run was required for the saved 64³ sequence. This completes the bounded
+coverage-reporting change; scientific conclusions must retain the measured
+surface and time scope described above.
 
 After copying the completed GPU run locally, produce the power/coverage review:
 

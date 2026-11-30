@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "original_run_files": 266,
+  "original_run_hashes_unchanged": true,
+  "original_strict_json_and_csv_values_exact": true,
+  "online_offline_replay_all_fields_exact": true,
+  "batch_check": {
+    "compared_power_group_observations": 66,
+    "usable_surface_energy_batch_matches": true,
+    "checked_usable_surface_intervals": 42
+  },
+  "accepted_branch_checks": [
+    {
+      "event": 11,
+      "child_segment": 4,
+      "parents": [
+        0,
+        1
+      ],
+      "parent_usable_surface_energies": [
+        0.013537677034270652,
+        0.005798871261264432
+      ]
+    },
+    {
+      "event": 12,
+      "child_segment": 6,
+      "parents": [
+        4,
+        2
+      ],
+      "parent_usable_surface_energies": [
+        0.0,
+        0.0031942735130521672
+      ]
+    },
+    {
+      "event": 13,
+      "child_segment": 7,
+      "parents": [
+        6,
+        3
+      ],
+      "parent_usable_surface_energies": [
+        0.0,
+        0.002313821290437999
+      ]
+    },
+    {
+      "event": 16,
+      "child_segment": 14,
+      "parents": [
+        9,
+        10,
+        11,
+        13
+      ],
+      "parent_usable_surface_energies": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "G07": {
+    "segment_id": 7,
+    "observations": 8,
+    "first_time": 0.1300000101327896,
+    "last_time": 0.20000000298023224,
+    "strict_energy": 0.0,
+    "strict_covered_duration": 0.0,
+    "usable_surface_energy": 0.02729251747847082,
+    "usable_surface_covered_duration": 0.06999999284744263,
+    "observed_duration": 0.06999999284744263,
+    "usable_surface_time_fraction": 1.0,
+    "usable_surface_area_time_fraction": 0.9987189907226952
+  },
+  "strict_intervals": 27,
+  "usable_surface_intervals": 42,
+  "scope": "Host replays of saved GPU catalogs; independent batch coverage/energy checks. No new 64-cubed hydro run."
+}

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "output_sha256": {
+    "outputs/usable_surface_energy_validation_n032/metadata.json": "76b5640c267bd96a927094aeb9004cff03583d92a1363da56939cb5c3624204f",
+    "outputs/usable_surface_energy_validation_n032/equivalence.json": "b0d2da8301682721902cdc09ee2a14ae20329bb36f52daf7bfbd9775960acbf4",
+    "outputs/usable_surface_energy_validation_n032/README.md": "9ae953dc0ca85f6e9d2f6c8041ad82c9c6b18dd0192e1d031c3e23b68d1abc35",
+    "outputs/usable_surface_energy_validation_n032/offline_reference/history.csv": "ec2ec29beea2b64af2acb5357aa250377d3a2ad031e744f7c719b8313c8bc4e2",
+    "outputs/usable_surface_energy_validation_n032/offline_reference/metadata.json": "332e63193dde6c4adb82ee24823fac5997f196a935802625ffb682800433c236",
+    "outputs/usable_surface_energy_validation_n032/online/history.csv": "ec2ec29beea2b64af2acb5357aa250377d3a2ad031e744f7c719b8313c8bc4e2",
+    "outputs/usable_surface_energy_validation_n032/online/metadata.json": "332e63193dde6c4adb82ee24823fac5997f196a935802625ffb682800433c236"
+  }
+}

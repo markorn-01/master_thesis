@@ -10,7 +10,7 @@ from unittest.mock import patch
 import numpy as np
 
 from experiments.wind_bubble.streaming_products import (
-    StreamingProductWriter, check_batch_reference, compare_products, load_event,
+    StreamingProductWriter, check_batch_reference, compare_products, load_event, compare_group_power,
 )
 
 
@@ -65,6 +65,40 @@ class StreamingProducts(unittest.TestCase):
         self.assertEqual(final['footprint']['retained_geometry_catalogs'], 0)
         self.assertTrue(all(r['available_event'] is None for r in final['pending_terminal_support']))
         self.assertIsNone(a.tracker)
+
+    def test_callback_writes_strict_and_usable_surface_energy_without_readback(self):
+        writers = []
+        for name in ('power_online', 'power_reference'):
+            parent = self.root/name
+            parent.mkdir()
+            writer = StreamingProductWriter(parent/'tracking', measure_group_power=True)
+            self.addCleanup(writer.close, success=False)
+            for event in range(3):
+                data = catalog(event)
+                count = len(data['positions'])
+                ij = np.indices((5, 5)).reshape(2, -1).T
+                data.update(grid_indices=np.column_stack((ij, np.full(count, 20))).astype(int),
+                    thermalization_flux=np.full(count, 2.),
+                    thermalization_flux_valid=np.arange(count) < 12,
+                    sampling_valid=np.ones(count, bool))
+                np.savez_compressed(parent/f'surfaces_{event:04d}.npz', **data)
+                with patch('numpy.load', side_effect=AssertionError('Unexpected callback file read')):
+                    writer.receive(data)
+            writer.close()
+            writers.append(writer)
+        result = compare_group_power(*(w.directory for w in writers))
+        self.assertTrue(result['usable_surface_energy_batch_matches'])
+        self.assertEqual(result['checked_usable_surface_intervals'], 2)
+        last = json.loads((writers[0].directory/'power/event_0002.json').read_text())[0]
+        self.assertIsNone(last['cumulative_measured_energy'])
+        self.assertAlmostEqual(last['cumulative_usable_surface_energy'], 12*.01**2*2*.2)
+        self.assertAlmostEqual(last['usable_surface_area_time_fraction'], 12/25)
+        # A corrupted CSV must fail even if the event JSON still agrees.
+        path = writers[1].directory/'power/history.csv'
+        text = path.read_text()
+        path.write_text(text.replace('cumulative_usable_surface_energy', 'altered_energy'))
+        with self.assertRaises(AssertionError):
+            compare_group_power(*(w.directory for w in writers))
 
     def test_empty_initial_event_produces_no_invented_group(self):
         a, b = [self.write_sequence(name, empty_initial=True) for name in ('online', 'reference')]

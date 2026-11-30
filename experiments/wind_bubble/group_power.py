@@ -12,9 +12,13 @@ from pathlib import Path
 import numpy as np
 
 
-POLICY = dict(area_method='dx^2/max(abs(unit normal)); one representative per signed dominant-axis projected column and contiguous axial run, separately per group',
+POLICY = dict(schema_version=2,
+              area_method='dx^2/max(abs(unit normal)); one representative per signed dominant-axis projected column and contiguous axial run, separately per group',
               power_method='sum flux * area over known, valid endpoints outside every configured injection sphere',
               integration_method='trapezoid only on shared one-to-one adjacent continuations with fully usable endpoint measurements',
+              usable_surface_integration_method='Trapezoid of measured subset power on shared adjacent continuations when both endpoints have usable patches. No coverage threshold, missing-area fill or rescaling.',
+              usable_surface_coverage_method='Integrate usable and estimated group areas over included intervals; report their ratio and included duration separately.',
+              usable_surface_scope='Eulerian measured subset, which may change between events; not the same material patches, full-group energy or a guaranteed lower bound.',
               combination_rule='New segment starts at zero measured energy; parent totals are recorded separately and not transferred or interpolated.',
               separation_rule='Children start new measured integrals; parent energy is not duplicated.',
               conditional_rule='Conditional and distance-specific links do not carry energy.',
@@ -118,8 +122,17 @@ class GroupEnergyAccumulator:
             row.update(event=event, time=time, interval_valid=False, interval_energy=None,
                        cumulative_measured_energy=0. if row['integration_eligible'] else None, covered_duration=0.,
                        accepted_parent_segments=[], accepted_parent_energies=[], transition='untracked' if row['group'] < 0 else 'new_segment')
+            available = row['measured_power'] is not None and row['flux_covered_area'] > 0
+            row.update(usable_surface_measurement_available=bool(available),
+                       usable_surface_interval_valid=False, usable_surface_interval_energy=None,
+                       cumulative_usable_surface_energy=0. if available else None,
+                       usable_surface_covered_duration=0., usable_surface_area_time=0.,
+                       estimated_group_area_time=0., usable_surface_area_time_fraction=None,
+                       segment_observed_duration=0., usable_surface_time_fraction=None,
+                       accepted_parent_usable_surface_energies=[])
             if row['node_id'] is None:
                 row['cumulative_measured_energy'] = None
+                row['cumulative_usable_surface_energy'] = None
                 continue
             node = next(n for n in nodes if n['node_id'] == row['node_id'])
             incoming = [e for e in edges if row['node_id'] in e['children']]
@@ -131,13 +144,27 @@ class GroupEnergyAccumulator:
                 row['transition'] = edge['kind']
                 row['accepted_parent_segments'] = [p['segment_id'] for p in parents]
                 row['accepted_parent_energies'] = [p['cumulative_measured_energy'] for p in parents]
+                row['accepted_parent_usable_surface_energies'] = [p['cumulative_usable_surface_energy'] for p in parents]
                 if edge['kind'] == 'continuation':
                     if len(parents) != 1 or len(edge['children']) != 1 or parents[0]['segment_id'] != row['segment_id'] or not node['inherited']:
                         raise ValueError('Accepted continuation must inherit exactly one segment.')
                     parent = parents[0]
+                    row['segment_observed_duration'] = parent['segment_observed_duration']+time-parent['time']
                     if parent['cumulative_measured_energy'] is not None:
                         row['cumulative_measured_energy'] = parent['cumulative_measured_energy']
                     row['covered_duration'] = parent['covered_duration']
+                    if parent['cumulative_usable_surface_energy'] is not None:
+                        row['cumulative_usable_surface_energy'] = parent['cumulative_usable_surface_energy']
+                    for key in ('usable_surface_covered_duration', 'usable_surface_area_time', 'estimated_group_area_time'):
+                        row[key] = parent[key]
+                    if parent['usable_surface_measurement_available'] and available:
+                        dt = time-parent['time']
+                        energy = .5*(parent['measured_power']+row['measured_power'])*dt
+                        row.update(usable_surface_interval_valid=True, usable_surface_interval_energy=energy,
+                            cumulative_usable_surface_energy=parent['cumulative_usable_surface_energy']+energy,
+                            usable_surface_covered_duration=parent['usable_surface_covered_duration']+dt,
+                            usable_surface_area_time=parent['usable_surface_area_time']+.5*(parent['flux_covered_area']+row['flux_covered_area'])*dt,
+                            estimated_group_area_time=parent['estimated_group_area_time']+.5*(parent['area']+row['area'])*dt)
                     if parent['integration_eligible'] and row['integration_eligible']:
                         dt = time-parent['time']
                         energy = .5*(parent['measured_power']+row['measured_power'])*dt
@@ -150,6 +177,10 @@ class GroupEnergyAccumulator:
                     raise ValueError('Branch events must start fresh continuation segments.')
             elif node['inherited']:
                 raise ValueError('Inherited segment lacks an accepted continuation.')
+            if row['estimated_group_area_time'] > 0:
+                row['usable_surface_area_time_fraction'] = row['usable_surface_area_time']/row['estimated_group_area_time']
+            if row['segment_observed_duration'] > 0:
+                row['usable_surface_time_fraction'] = row['usable_surface_covered_duration']/row['segment_observed_duration']
             current[row['node_id']] = row
         self.previous = current
         self.last_event, self.last_time = event, time
