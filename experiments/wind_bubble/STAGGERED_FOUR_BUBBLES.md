@@ -147,8 +147,19 @@ Then inspect slices/surfaces, source flags, boundary clearance, per-group
 area/power coverage and integration duration. Check branch resets and parent
 ledgers on actual combinations. Compare the common t<=0.16 window with the
 simultaneous unequal-strength run without claiming equal integrated source
-input. Only after this review can this Phase 5 experiment be accepted;
-the full GPU result is still outstanding.
+input. The completed 64³ GPU run is now saved in
+`outputs/four_bubbles_staggered_iwr_compgpu1_n064/`. All 21 online/offline
+events, 66 group observations, power/energy and batch checks pass. The local
+review is in `outputs/four_bubbles_staggered_power_review_n064/`.
+
+The review confirms 39 integration-eligible observations, 27 integrated
+intervals and four accepted combinations, all with fresh child integrals.
+It also identifies a reporting limitation: the large combined segment G07
+has 99.7–100% flux-area coverage, but the strict all-patches requirement
+blocks every interval. Its final initialized zero energy has zero covered
+duration and must not be interpreted as zero heating. Resolve the explicit
+reporting of partial-surface energy before treating this as a complete
+multi-group heating result. This does not require another hydro run.
 
 After copying the completed GPU run locally, produce the power/coverage review:
 

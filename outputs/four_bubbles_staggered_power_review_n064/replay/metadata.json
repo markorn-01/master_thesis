@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "events": 21,
+  "area_method": "dx^2/max(abs(unit normal)); one representative per signed dominant-axis projected column and contiguous axial run, separately per group",
+  "power_method": "sum flux * area over known, valid endpoints outside every configured injection sphere",
+  "integration_method": "trapezoid only on shared one-to-one adjacent continuations with fully usable endpoint measurements",
+  "combination_rule": "New segment starts at zero measured energy; parent totals are recorded separately and not transferred or interpolated.",
+  "separation_rule": "Children start new measured integrals; parent energy is not duplicated.",
+  "conditional_rule": "Conditional and distance-specific links do not carry energy.",
+  "scope": "Measured detected geometric groups, not complete physical shocks, source-owned energy or a conserved gas-energy budget."
+}

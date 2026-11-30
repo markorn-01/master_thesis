@@ -1,0 +1,32 @@
+[
+  {
+    "node_id": "e0002:g0",
+    "group": 0,
+    "segment_id": 0,
+    "surface_samples": 392,
+    "unique_patches": 392,
+    "duplicate_projected_samples": 0,
+    "invalid_geometry_samples": 0,
+    "unknown_endpoints": 0,
+    "source_overlap_samples": 344,
+    "area": 0.11516598162400879,
+    "flux_covered_area": 0.01657437004777311,
+    "valid_power_patches": 48,
+    "measured_power": 0.016865055574324068,
+    "power_coverage_fraction": 0.1439172385286892,
+    "integration_eligible": false,
+    "event": 2,
+    "time": 0.019999999552965164,
+    "interval_valid": false,
+    "interval_energy": null,
+    "cumulative_measured_energy": null,
+    "covered_duration": 0.0,
+    "accepted_parent_segments": [
+      0
+    ],
+    "accepted_parent_energies": [
+      null
+    ],
+    "transition": "continuation"
+  }
+]
