@@ -26,7 +26,7 @@ from astronomix.option_classes.simulation_config import (
 from astronomix.time_stepping._utils import _unpad
 from astronomix._modules._turbulence_driving import turnover_time, update_interval
 from experiments.wind_bubble.run_online_bubble import diagnostic_payload
-from experiments.wind_bubble.run_two_bubbles import CollisionWriter, compare_outputs
+from experiments.wind_bubble.run_two_bubbles import CollisionWriter
 
 
 FLOW_NAMES = ('mass', 'kinetic_energy', 'internal_energy', 'gas_energy',
@@ -59,6 +59,7 @@ def build_problem(args):
         return_snapshots=True, use_specific_snapshot_timepoints=True, num_snapshots=args.num_analysis,
         snapshot_settings=SnapshotSettings(return_states=True, return_final_state=True),
         boundary_settings=BoundarySettings(side, side, side),
+        turbulence_driving_barrier=args.hydro_driving_barrier,
         turbulence_driving_config=TurbulenceDrivingConfig(turbulence_driving=True, random_seed=args.seed))
     rv = get_registered_variables(config)
     ones = jnp.ones((args.num_cells,)*3)
@@ -146,7 +147,8 @@ def run(args):
         stored_solver_repetitions=(2 if args.audit_verification else 1) if args.verify_offline else 0,
         analyzer_replays_of_identical_online_states=2 if args.audit_verification else 0)
     plan.update(validation_step_trace=args.trace_evolution, solver_split=base.split,
-                max_adaptive_timestep_option=base.use_max_adaptive_timestep)
+                max_adaptive_timestep_option=base.use_max_adaptive_timestep,
+                hydro_driving_barrier=base.turbulence_driving_barrier)
     if args.preflight_only:
         print(json.dumps(plan, indent=2)); return plan
     args.output_dir.mkdir(parents=True, exist_ok=False)
@@ -250,12 +252,8 @@ def run(args):
                     equivalence['step_trace'] = {k:v for k,v in comparison.items() if k!='steps'}
                     equivalence['observed_step_counts'] = trace_report['step_counts']
             else:
-                equivalence = compare_outputs(online.primary, reference.primary)
-                for a, b in zip(online.flow, reference.flow):
-                    np.testing.assert_allclose(list(a.values()), list(b.values()), rtol=1e-6, atol=1e-8)
-                np.testing.assert_allclose(final, stored.final_state, rtol=1e-6, atol=1e-8)
-                equivalence.update(flow_histories_match=True, final_gas_state_matches=True,
-                    final_gas_state_exact=bool(np.array_equal(np.asarray(final), np.asarray(stored.final_state))))
+                from experiments.turbulence.verification import compact_verification
+                equivalence = compact_verification(args.output_dir, final, stored.final_state)
             (args.output_dir/'equivalence.json').write_text(json.dumps(equivalence, indent=2)+'\n')
         for name, expected in fingerprints.items():
             if hashlib.sha256(Path(name).read_bytes()).hexdigest() != expected:
@@ -292,6 +290,8 @@ def argument_parser():
                         help='Save small validation states and separate evolution, identical-input analysis and repeatability checks.')
     parser.add_argument('--trace-evolution', action='store_true',
                         help='Validation-only per-step clocks, driving state, and gas before/after the driving kick; requires audit verification.')
+    parser.add_argument('--hydro-driving-barrier', action='store_true',
+                        help='Opt-in compiler boundary before the driving kick; no per-step observer or host transfer.')
     parser.add_argument('--preflight-only', action='store_true')
     parser.add_argument('--require-gpu', action='store_true')
     parser.add_argument('--output-dir', type=Path, default=Path('outputs/hydro_turbulence_pilot_n032'))

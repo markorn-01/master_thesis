@@ -692,6 +692,10 @@ def _integrate_core(
             # Upstream's discrete end-of-step velocity kick, including its
             # bulk-momentum correction. Internal energy is unchanged by the
             # kick; the hydro step converts resolved kinetic energy to heat.
+            if config.turbulence_driving_barrier:
+                # Identity in value: prevent compiler fusion across this
+                # opt-in boundary without callbacks or per-step host copies.
+                primitive_state = jax.lax.optimization_barrier(primitive_state)
             if step_observer is not None:
                 before_driving_kick = primitive_state
             primitive_state = apply_turbulence_driving(

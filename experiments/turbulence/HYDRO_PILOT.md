@@ -265,3 +265,48 @@ cat outputs/hydro_turbulence_step_trace_iwr_n032/equivalence.json
 
 The comparison files are saved before the final strict assertion. Keep failed
 runs as evidence and inspect their trace rather than relaxing tolerances.
+
+## Compact hydro/driving boundary control
+
+The GPU step trace made the online trajectory match the previous stored-state
+trajectory exactly at all five saved events. A full per-step observer is too
+expensive to treat as the normal compact workflow. The next bounded control is
+an opt-in `--hydro-driving-barrier` (`SimulationConfig.turbulence_driving_barrier`,
+default false). Immediately before the driving kick it applies
+`jax.lax.optimization_barrier` to the hydro gas array. JAX 0.6.2 documents this as
+a value-preserving compiler boundary that blocks operations/fusion across it.
+It performs no host callback, transfer or output. It does not promise exact
+agreement between different whole-program compilations; this is a candidate to
+test, not an established fix. Performance and differentiation are not validated.
+The imported upstream driver, physics, numerical thresholds and acceptance
+tolerances are unchanged. The existing unsplit `dt_max` behavior is preserved.
+
+Run the control and candidate in fresh processes, on the same selected GPU:
+
+```sh
+"$THESIS_PY" -m experiments.turbulence.check_driving_boundary \
+  --num-cells 32 --require-gpu \
+  --output-dir outputs/hydro_driving_boundary_iwr_n032
+
+cat outputs/hydro_driving_boundary_iwr_n032/boundary_comparison.json
+```
+
+Each child uses five events through t=0.10 with only `--verify-offline`; neither
+`--audit-verification` nor `--trace-evolution` is enabled. No full online event
+states or per-step states are captured. Offline reference snapshots still live
+on device for the verification, but are not saved as gas files. The final full
+online gas state is transferred for its explicit comparison.
+
+The compact verifier now writes all saved-product comparisons and the final
+full-state comparison before asserting, including a failed `equivalence.json`.
+It does not claim that intermediate complete gas states were compared.
+`boundary_comparison.json` distinguishes a completed experiment from a successful
+candidate: a strict failure in the control does not skip the candidate. Missing
+results or unrelated exceptions mark the paired experiment incomplete. Both
+passing is not evidence that the boundary is necessary; a candidate failure is
+not accepted. No default is changed automatically.
+
+Local 16³ CPU controls pass for both settings, with 235 saved-field comparisons
+and exact final gas states. This verifies the paired workflow on CPU; it does
+not establish that the candidate removes the GPU mismatch. Artifacts are in
+`outputs/hydro_driving_boundary_cpu_n016/`.

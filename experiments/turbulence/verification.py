@@ -12,6 +12,38 @@ import numpy as np
 from experiments.turbulence.audit_pilot_comparison import array_difference, compare_saved
 
 
+def compact_verification(root, online_final, stored_final):
+    """Check all saved products and the final state, without new host recording.
+
+    Intermediate complete online states are unavailable in compact mode. Never
+    infer full-trajectory equality from final-state equality or saved slices.
+    """
+    root = Path(root)
+    products = compare_saved(root)
+    for key in ('original_run_status','final_state_comparison_available','full_state_agreement_established'):
+        products['summary'].pop(key,None)
+    final = state_difference(online_final, stored_final,
+                            ['density','velocity_x','velocity_y','velocity_z','pressure'])
+    rows = products['comparisons']
+    def category_passes(category):
+        selected = [r for r in rows if r['category']==category]
+        return bool(selected and not products['structural_problems'] and all(r['passed'] for r in selected))
+    summary = dict(passed=bool(products['summary']['saved_products_pass_strict_policy'] and final['passed']),
+        compared_fields=len(rows), saved_products_match=products['summary']['saved_products_pass_strict_policy'],
+        histogram_counts_exact=category_passes('histograms'),
+        surface_catalogs_match=category_passes('surfaces'),
+        background_slices_match=category_passes('slice'),
+        flow_histories_match=category_passes('flow_history.csv'),
+        scalar_histories_match=category_passes('history.csv'),
+        final_gas_state_matches=final['passed'], final_gas_state_exact=final['exact'],
+        final_full_state_comparison_completed=True, intermediate_full_state_comparison_completed=False,
+        physics_or_tolerances_changed=False, rtol=1e-6, atol=1e-8,
+        scope='Compact output and final full-state comparison; intermediate online full states are not captured.')
+    (root/'verification_detailed.json').write_text(json.dumps(dict(summary=summary,
+        saved_products=products,final_states=final),indent=2,allow_nan=False)+'\n')
+    return summary
+
+
 def state_difference(actual, reference, variables):
     """Compare complete physical gas states, component by component."""
     a, b = np.asarray(actual), np.asarray(reference)

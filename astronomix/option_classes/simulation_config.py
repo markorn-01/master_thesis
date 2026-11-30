@@ -603,6 +603,11 @@ class SimulationConfig(NamedTuple):
     #: Pinned upstream TurbGen driving, separate from the legacy forcing.
     turbulence_driving_config: TurbulenceDrivingConfig = TurbulenceDrivingConfig()
 
+    #: Opt-in compiler boundary between hydro and the turbulence-driving kick.
+    #: No host transfer. Experimental forward-run reproducibility control;
+    #: performance and differentiation through this barrier are not validated.
+    turbulence_driving_barrier: bool = False
+
     #: The configuration for the stellar wind module.
     wind_config: WindConfig = WindConfig()
 
@@ -868,6 +873,8 @@ def finalize_config(config: SimulationConfig, state_shape) -> SimulationConfig:
         config = config._replace(source_term_aware_timestep=True)
 
     driving = config.turbulence_driving_config
+    if config.turbulence_driving_barrier and not driving.turbulence_driving:
+        raise ValueError('The hydro/driving barrier requires turbulence driving.')
     if driving.turbulence_driving:
         if (config.mhd or config.dimensionality != 3 or config.geometry != CARTESIAN
                 or config.solver_mode != FINITE_VOLUME or config.equation_of_state != IDEAL_GAS
