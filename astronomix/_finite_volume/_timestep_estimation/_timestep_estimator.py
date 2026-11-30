@@ -34,6 +34,7 @@ from astronomix.variable_registry.registered_variables import RegisteredVariable
 
 # astronomix functions
 from astronomix._modules._stellar_wind.stellar_wind import _wind_injection
+from astronomix._modules._stellar_wind.activation import limit_wind_timestep
 from astronomix._fluid_equations._fluxes import _euler_flux
 from astronomix._fluid_equations._equations import speed_of_sound
 from astronomix._modules._cosmic_rays.cr_fluid_equations import (
@@ -295,8 +296,10 @@ def _source_term_aware_time_step(
 
     # TODO: HOW TO HANDLE FURTHER SOURCE TERMS?
 
+    dt = limit_wind_timestep(current_time, dt, config.wind_config.source_start_times)
     hypothetical_new_state = _wind_injection(
-        primitive_state, dt, config, params, helper_data, registered_variables
+        primitive_state, dt, config, params, helper_data, registered_variables,
+        current_time=current_time,
     )
 
     dt = _cfl_time_step(
@@ -308,4 +311,4 @@ def _source_term_aware_time_step(
 
     # ===========================================================================
 
-    return dt
+    return limit_wind_timestep(current_time, dt, config.wind_config.source_start_times)

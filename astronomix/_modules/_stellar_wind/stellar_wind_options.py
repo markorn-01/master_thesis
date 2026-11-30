@@ -28,6 +28,9 @@ class WindConfig(NamedTuple):
     # Optional positive per-source mass and mechanical-luminosity multipliers.
     # Empty preserves identical-source behavior; currently 3D FV EI only.
     source_strengths: tuple[float, ...] = ()
+    # Optional absolute activation times for explicit 3D FV EI sources.
+    # Each source stays on after activation. Empty preserves starts at zero.
+    source_start_times: tuple[float, ...] = ()
 
 
 class WindParams(NamedTuple):

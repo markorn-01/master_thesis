@@ -27,6 +27,7 @@ from experiments.wind_bubble.run_online_bubble import (
 from experiments.wind_bubble.sparse_surfaces import surface_sample_arrays
 from experiments.wind_bubble.two_bubble_source_budget import SOURCES, INJECTION_RADIUS, budget_plan
 from experiments.wind_bubble.unequal_sources import strength_plan
+from experiments.wind_bubble.source_activation import activation_plan
 
 
 def source_distances(positions, sources):
@@ -64,7 +65,7 @@ def make_catalog(time, fields, centers, dx, sources=SOURCES):
 
 
 class CollisionWriter:
-    def __init__(self, directory, centers, dx, sources=SOURCES, *, track_shocks=False):
+    def __init__(self, directory, centers, dx, sources=SOURCES, *, track_shocks=False, measure_group_power=False):
         self.directory = Path(directory)
         self.directory.mkdir(parents=True, exist_ok=False)
         self.centers, self.dx, self.sources = np.asarray(centers), dx, sources
@@ -75,7 +76,7 @@ class CollisionWriter:
         if track_shocks:
             try:
                 from experiments.wind_bubble.streaming_products import StreamingProductWriter
-                self.tracking = StreamingProductWriter(self.directory/'tracking')
+                self.tracking = StreamingProductWriter(self.directory/'tracking', measure_group_power=measure_group_power)
             except Exception:
                 self.stream.close()
                 raise
@@ -154,12 +155,18 @@ def compare_outputs(online, offline):
     if online.tracking is not None:
         from experiments.wind_bubble.streaming_products import compare_products
         result.update(compare_products(online.tracking.directory, offline.tracking.directory))
+        if online.tracking.energy is not None:
+            from experiments.wind_bubble.streaming_products import compare_group_power
+            result.update(compare_group_power(online.tracking.directory, offline.tracking.directory))
     return result
 
 
 def run(args, *, state_observer=None, analysis_times=None, solver_dt_max=None,
         source_positions=None, budget_builder=None, strength_builder=None, extra_source_files=()):
     track_shocks = bool(getattr(args, 'track_shocks', False))
+    measure_group_power = bool(getattr(args, 'measure_group_power', False))
+    if measure_group_power and not track_shocks:
+        raise ValueError('Per-group power requires --track-shocks.')
     if args.num_cells < 16 or args.num_cells % 16:
         raise ValueError('num-cells must be a multiple of 16 and at least 16.')
     if args.num_analysis < 3 or not np.isfinite(args.t_end) or args.t_end <= 0:
@@ -173,8 +180,10 @@ def run(args, *, state_observer=None, analysis_times=None, solver_dt_max=None,
     state, base, params, variables, helper = build_problem(setup)
     strengths=getattr(args,'source_strengths',None)
     sources=SOURCES if source_positions is None else tuple(tuple(p) for p in source_positions)
+    starts = getattr(args, 'source_start_times', None)
     base = base._replace(wind_config=base.wind_config._replace(source_positions=sources,
-                         source_strengths=tuple(strengths) if strengths is not None else ()),
+                         source_strengths=tuple(strengths) if strengths is not None else (),
+                         source_start_times=tuple(starts) if starts is not None else ()),
                          use_specific_snapshot_timepoints=True, print_elapsed_time=False, progress_bar=False)
     base = finalize_config(base, state.shape)
     times = jnp.linspace(0., args.t_end, args.num_analysis) if analysis_times is None else jnp.asarray(analysis_times)
@@ -196,6 +205,7 @@ def run(args, *, state_observer=None, analysis_times=None, solver_dt_max=None,
     budget=(budget_plan if budget_builder is None else budget_builder)(args.num_cells,reference,float(params.wind_params.wind_mass_loss_rate),
                        float(params.wind_params.wind_final_velocity),actual_counts=injection_counts)
     weighted=(strength_plan if strength_builder is None else strength_builder)(budget,strengths)
+    activation = activation_plan(starts, weighted, args.t_end, schedule)
     if reference is not None:
         params=params._replace(wind_params=params.wind_params._replace(
             wind_mass_loss_rate=budget['wind_mass_loss_rate_per_source']))
@@ -214,6 +224,11 @@ def run(args, *, state_observer=None, analysis_times=None, solver_dt_max=None,
                     Path('experiments/wind_bubble/run_online_bubble.py'),
                     Path('astronomix/_modules/_stellar_wind/stellar_wind.py'),
                     Path('astronomix/_modules/_stellar_wind/stellar_wind_options.py'),
+                    Path('astronomix/_modules/_stellar_wind/activation.py'),
+                    Path('astronomix/_modules/_iteration_level_updates.py'),
+                    Path('astronomix/_finite_volume/_timestep_estimation/_timestep_estimator.py'),
+                    Path('astronomix/time_stepping/time_integration.py'),
+                    Path('experiments/wind_bubble/source_activation.py'),
                     Path('experiments/wind_bubble/two_bubble_source_budget.py'),
                     Path('experiments/wind_bubble/unequal_sources.py'),
                     Path('astronomix/option_classes/simulation_config.py')]
@@ -221,6 +236,8 @@ def run(args, *, state_observer=None, analysis_times=None, solver_dt_max=None,
     if track_shocks:
         from experiments.wind_bubble.streaming_products import tracking_source_files
         source_files.extend(tracking_source_files())
+    if measure_group_power:
+        source_files.append(Path('experiments/wind_bubble/group_power.py'))
     metadata = dict(status='running', commit=revision, backend=jax.default_backend(),
                     python=platform.python_version(), jax=jax.__version__, num_cells=args.num_cells,
                     t_end=args.t_end, requested_times=np.asarray(times).tolist(),solver_dt_max=dt_max,
@@ -231,6 +248,7 @@ def run(args, *, state_observer=None, analysis_times=None, solver_dt_max=None,
                     wind_parameter_convention='Shared base mass parameter times source_strengths; velocity is shared.',
                     injection_cell_counts=injection_counts,
                     **weighted,
+                    **activation,
                     source_budget_plan=budget,
                     source_budget_plan_scope='Equal-source base coefficient before source-strength weighting.',
                     source_budget_reference=dict(path=str(reference_path),sha256=hashlib.sha256(Path(reference_path).read_bytes()).hexdigest()) if reference is not None else None,
@@ -241,7 +259,8 @@ def run(args, *, state_observer=None, analysis_times=None, solver_dt_max=None,
                     source_endpoint_flags='per-source and union, advisory only',
                     source_distances='geometric descriptors, not shock ownership or physical labels',
                     histogram_weighting='one count per selected surface cell',
-                    radial_classification=False, temporal_tracking=track_shocks, surface_integrated_power=False,
+                    radial_classification=False, temporal_tracking=track_shocks, surface_integrated_power=measure_group_power,
+                    group_energy_policy='Accepted continuation segments only; branches start fresh, parent totals separate.' if measure_group_power else None,
                     tracking_scope='host-callback incremental geometric history, maximum five partners, one-event delayed support' if track_shocks else None,
                     online_retains_gas_snapshots=False, verify_offline=args.verify_offline,
                     transfer='ten fixed-shape diagnostic grids plus two 2D slices',
@@ -262,7 +281,8 @@ def run(args, *, state_observer=None, analysis_times=None, solver_dt_max=None,
             state_observer(time, physical)
 
     try:
-        writer = CollisionWriter(args.output_dir/'online', centers, dx, sources=sources, track_shocks=track_shocks)
+        writer = CollisionWriter(args.output_dir/'online', centers, dx, sources=sources, track_shocks=track_shocks,
+                                 measure_group_power=measure_group_power)
         final = time_integration(state, config, params, variables, snapshot_callable=callback)
         jax.block_until_ready(final)
         jax.effects_barrier()
@@ -277,7 +297,8 @@ def run(args, *, state_observer=None, analysis_times=None, solver_dt_max=None,
             compiled_payload = jax.jit(payload)
             try:
                 reference = CollisionWriter(args.output_dir/'offline_reference', centers, dx,
-                                            sources=sources, track_shocks=track_shocks)
+                                            sources=sources, track_shocks=track_shocks,
+                                            measure_group_power=measure_group_power)
                 for time, physical in zip(np.asarray(stored.time_points), stored.states):
                     reference.receive(time, *compiled_payload(physical))
                 reference.close()

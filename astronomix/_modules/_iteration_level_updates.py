@@ -62,6 +62,7 @@ def _iteration_level_updates(
     helper_data: HelperData,
     registered_variables: RegisteredVariables,
     current_time: Union[float, Float[Array, ""]],
+    step_start_time=None,
 ) -> STATE_TYPE:
     """
     Apply the updates that run once before each hydro iteration.
@@ -80,6 +81,7 @@ def _iteration_level_updates(
         helper_data: The helper data.
         registered_variables: The registered variables.
         current_time: The current simulation time.
+        step_start_time: Exact beginning of this step for source activation.
 
     Returns:
         ``(key, forcing, primitive_state)`` with the iteration-level updates
@@ -97,6 +99,7 @@ def _iteration_level_updates(
             params,
             helper_data,
             registered_variables,
+            current_time=step_start_time if step_start_time is not None else current_time-dt,
         )
 
     # Cosmic-ray injection at the strongest shock.

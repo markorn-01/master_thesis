@@ -1,0 +1,120 @@
+[
+  {
+    "node_id": "e0010:g0",
+    "group": 0,
+    "segment_id": 4,
+    "surface_samples": 4083,
+    "unique_patches": 3002,
+    "duplicate_projected_samples": 1081,
+    "invalid_geometry_samples": 0,
+    "unknown_endpoints": 0,
+    "source_overlap_samples": 0,
+    "area": 0.921418413087442,
+    "flux_covered_area": 0.918256083910147,
+    "valid_power_patches": 2992,
+    "measured_power": 0.2586536275801709,
+    "power_coverage_fraction": 0.996567977009816,
+    "integration_eligible": false,
+    "event": 10,
+    "time": 0.09999999403953552,
+    "interval_valid": false,
+    "interval_energy": null,
+    "cumulative_measured_energy": null,
+    "covered_duration": 0.0,
+    "accepted_parent_segments": [
+      0,
+      3
+    ],
+    "accepted_parent_energies": [
+      0.009116309932330008,
+      0.004926277725406953
+    ],
+    "transition": "combination"
+  },
+  {
+    "node_id": "e0010:g1",
+    "group": 1,
+    "segment_id": 1,
+    "surface_samples": 1658,
+    "unique_patches": 1256,
+    "duplicate_projected_samples": 402,
+    "invalid_geometry_samples": 0,
+    "unknown_endpoints": 0,
+    "source_overlap_samples": 0,
+    "area": 0.38613615831718195,
+    "flux_covered_area": 0.3851488816499604,
+    "valid_power_patches": 1252,
+    "measured_power": 0.07378184445507274,
+    "power_coverage_fraction": 0.9974431903204192,
+    "integration_eligible": false,
+    "event": 10,
+    "time": 0.09999999403953552,
+    "interval_valid": false,
+    "interval_energy": null,
+    "cumulative_measured_energy": 0.004380849920713091,
+    "covered_duration": 0.04999999701976776,
+    "accepted_parent_segments": [
+      1
+    ],
+    "accepted_parent_energies": [
+      0.004380849920713091
+    ],
+    "transition": "continuation"
+  },
+  {
+    "node_id": "e0010:g28",
+    "group": 28,
+    "segment_id": 2,
+    "surface_samples": 1658,
+    "unique_patches": 1256,
+    "duplicate_projected_samples": 402,
+    "invalid_geometry_samples": 0,
+    "unknown_endpoints": 0,
+    "source_overlap_samples": 0,
+    "area": 0.38640534098337986,
+    "flux_covered_area": 0.3854180642435385,
+    "valid_power_patches": 1252,
+    "measured_power": 0.0738783480769307,
+    "power_coverage_fraction": 0.9974449712901774,
+    "integration_eligible": false,
+    "event": 10,
+    "time": 0.09999999403953552,
+    "interval_valid": false,
+    "interval_energy": null,
+    "cumulative_measured_energy": 0.004379890333366761,
+    "covered_duration": 0.04999999701976776,
+    "accepted_parent_segments": [
+      2
+    ],
+    "accepted_parent_energies": [
+      0.004379890333366761
+    ],
+    "transition": "continuation"
+  },
+  {
+    "node_id": null,
+    "group": -1,
+    "segment_id": null,
+    "surface_samples": 136,
+    "unique_patches": 132,
+    "duplicate_projected_samples": 4,
+    "invalid_geometry_samples": 0,
+    "unknown_endpoints": 0,
+    "source_overlap_samples": 0,
+    "area": 0.040547887640297375,
+    "flux_covered_area": 0.040547887640297375,
+    "valid_power_patches": 132,
+    "measured_power": 0.0022770549536492548,
+    "power_coverage_fraction": 1.0,
+    "integration_eligible": true,
+    "event": 10,
+    "time": 0.09999999403953552,
+    "interval_valid": false,
+    "interval_energy": null,
+    "cumulative_measured_energy": null,
+    "covered_duration": 0.0,
+    "accepted_parent_segments": [],
+    "accepted_parent_energies": [],
+    "transition": "untracked"
+  }
+]

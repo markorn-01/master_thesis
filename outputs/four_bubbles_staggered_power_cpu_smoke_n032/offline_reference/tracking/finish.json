@@ -1,0 +1,534 @@
+{
+  "events_received": 9,
+  "segment_count": 7,
+  "tracking_event_count": 22,
+  "pending_terminal_support": [
+    {
+      "method": "delayed_static_family",
+      "parent_event": 7,
+      "child_event": 8,
+      "available_event": null,
+      "available_time": null,
+      "gate_reference_cells": 1.5,
+      "result": {
+        "accepted_adjacent_events": [
+          {
+            "candidate_index": 0,
+            "kind": "continuation",
+            "parents": [
+              0
+            ],
+            "children": [
+              0
+            ],
+            "score": 1.1467964633842265,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 0,
+                "coverage": 0.6836734693877551
+              },
+              {
+                "side": "child",
+                "group": 0,
+                "coverage": 0.6210045662100456
+              }
+            ],
+            "exclusive_central_fractions": []
+          },
+          {
+            "candidate_index": 1,
+            "kind": "continuation",
+            "parents": [
+              1
+            ],
+            "children": [
+              1
+            ],
+            "score": 1.4504364926411264,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 1,
+                "coverage": 0.99
+              },
+              {
+                "side": "child",
+                "group": 1,
+                "coverage": 0.7154471544715447
+              }
+            ],
+            "exclusive_central_fractions": []
+          },
+          {
+            "candidate_index": 2,
+            "kind": "continuation",
+            "parents": [
+              2
+            ],
+            "children": [
+              2
+            ],
+            "score": 1.1627909299900148,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 2,
+                "coverage": 0.7661290322580645
+              },
+              {
+                "side": "child",
+                "group": 2,
+                "coverage": 0.5555555555555556
+              }
+            ],
+            "exclusive_central_fractions": []
+          },
+          {
+            "candidate_index": 3,
+            "kind": "continuation",
+            "parents": [
+              3
+            ],
+            "children": [
+              3
+            ],
+            "score": 1.5088852939869632,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 3,
+                "coverage": 0.8699186991869918
+              },
+              {
+                "side": "child",
+                "group": 3,
+                "coverage": 0.8770491803278688
+              }
+            ],
+            "exclusive_central_fractions": []
+          }
+        ],
+        "baseline_parameters": {
+          "gate": 0.0234375,
+          "coverage": 0.5,
+          "exclusive_fraction": 0.1,
+          "distance_weight": 0.25,
+          "max_partners": 5,
+          "normal_angle": 60.0,
+          "tie_tolerance": 1e-08
+        },
+        "window_status": "pending_future",
+        "future_seed_policy": "intersection_of_accepted_continuations",
+        "future_continuations": [],
+        "protected_continuations": [],
+        "conditional_support": [],
+        "conflicts": [],
+        "analysis": null,
+        "unresolved": [],
+        "prediction_enabled": false,
+        "future_event_latency": 1,
+        "physical_ancestry_established": false,
+        "inherited_id_assigned": false
+      }
+    },
+    {
+      "method": "delayed_normal_motion_family",
+      "parent_event": 7,
+      "child_event": 8,
+      "available_event": null,
+      "available_time": null,
+      "gate_reference_cells": 1.5,
+      "result": {
+        "accepted_adjacent_events": [
+          {
+            "candidate_index": 0,
+            "kind": "continuation",
+            "parents": [
+              0
+            ],
+            "children": [
+              0
+            ],
+            "score": 1.1467964633842265,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 0,
+                "coverage": 0.6836734693877551
+              },
+              {
+                "side": "child",
+                "group": 0,
+                "coverage": 0.6210045662100456
+              }
+            ],
+            "exclusive_central_fractions": []
+          },
+          {
+            "candidate_index": 1,
+            "kind": "continuation",
+            "parents": [
+              1
+            ],
+            "children": [
+              1
+            ],
+            "score": 1.4504364926411264,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 1,
+                "coverage": 0.99
+              },
+              {
+                "side": "child",
+                "group": 1,
+                "coverage": 0.7154471544715447
+              }
+            ],
+            "exclusive_central_fractions": []
+          },
+          {
+            "candidate_index": 2,
+            "kind": "continuation",
+            "parents": [
+              2
+            ],
+            "children": [
+              2
+            ],
+            "score": 1.1627909299900148,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 2,
+                "coverage": 0.7661290322580645
+              },
+              {
+                "side": "child",
+                "group": 2,
+                "coverage": 0.5555555555555556
+              }
+            ],
+            "exclusive_central_fractions": []
+          },
+          {
+            "candidate_index": 3,
+            "kind": "continuation",
+            "parents": [
+              3
+            ],
+            "children": [
+              3
+            ],
+            "score": 1.5088852939869632,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 3,
+                "coverage": 0.8699186991869918
+              },
+              {
+                "side": "child",
+                "group": 3,
+                "coverage": 0.8770491803278688
+              }
+            ],
+            "exclusive_central_fractions": []
+          }
+        ],
+        "baseline_parameters": {
+          "gate": 0.0234375,
+          "coverage": 0.5,
+          "exclusive_fraction": 0.1,
+          "distance_weight": 0.25,
+          "max_partners": 5,
+          "normal_angle": 60.0,
+          "tie_tolerance": 1e-08
+        },
+        "window_status": "pending_future",
+        "future_seed_policy": "intersection_of_accepted_continuations",
+        "future_continuations": [],
+        "protected_continuations": [],
+        "conditional_support": [],
+        "conflicts": [],
+        "analysis": null,
+        "unresolved": [],
+        "prediction_enabled": true,
+        "future_event_latency": 1,
+        "physical_ancestry_established": false,
+        "inherited_id_assigned": false
+      }
+    },
+    {
+      "method": "delayed_static_family",
+      "parent_event": 7,
+      "child_event": 8,
+      "available_event": null,
+      "available_time": null,
+      "gate_reference_cells": 2.5,
+      "result": {
+        "accepted_adjacent_events": [
+          {
+            "candidate_index": 0,
+            "kind": "continuation",
+            "parents": [
+              0
+            ],
+            "children": [
+              0
+            ],
+            "score": 1.7432702088332583,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 0,
+                "coverage": 1.0
+              },
+              {
+                "side": "child",
+                "group": 0,
+                "coverage": 0.9497716894977168
+              }
+            ],
+            "exclusive_central_fractions": []
+          },
+          {
+            "candidate_index": 1,
+            "kind": "continuation",
+            "parents": [
+              1
+            ],
+            "children": [
+              1
+            ],
+            "score": 1.7882832270076734,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 1,
+                "coverage": 1.0
+              },
+              {
+                "side": "child",
+                "group": 1,
+                "coverage": 1.0
+              }
+            ],
+            "exclusive_central_fractions": []
+          },
+          {
+            "candidate_index": 2,
+            "kind": "continuation",
+            "parents": [
+              2
+            ],
+            "children": [
+              2
+            ],
+            "score": 1.6586284309830992,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 2,
+                "coverage": 1.0
+              },
+              {
+                "side": "child",
+                "group": 2,
+                "coverage": 0.847953216374269
+              }
+            ],
+            "exclusive_central_fractions": []
+          },
+          {
+            "candidate_index": 3,
+            "kind": "continuation",
+            "parents": [
+              3
+            ],
+            "children": [
+              3
+            ],
+            "score": 1.8121954728543617,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 3,
+                "coverage": 1.0
+              },
+              {
+                "side": "child",
+                "group": 3,
+                "coverage": 1.0
+              }
+            ],
+            "exclusive_central_fractions": []
+          }
+        ],
+        "baseline_parameters": {
+          "gate": 0.0390625,
+          "coverage": 0.5,
+          "exclusive_fraction": 0.1,
+          "distance_weight": 0.25,
+          "max_partners": 5,
+          "normal_angle": 60.0,
+          "tie_tolerance": 1e-08
+        },
+        "window_status": "pending_future",
+        "future_seed_policy": "intersection_of_accepted_continuations",
+        "future_continuations": [],
+        "protected_continuations": [],
+        "conditional_support": [],
+        "conflicts": [],
+        "analysis": null,
+        "unresolved": [],
+        "prediction_enabled": false,
+        "future_event_latency": 1,
+        "physical_ancestry_established": false,
+        "inherited_id_assigned": false
+      }
+    },
+    {
+      "method": "delayed_normal_motion_family",
+      "parent_event": 7,
+      "child_event": 8,
+      "available_event": null,
+      "available_time": null,
+      "gate_reference_cells": 2.5,
+      "result": {
+        "accepted_adjacent_events": [
+          {
+            "candidate_index": 0,
+            "kind": "continuation",
+            "parents": [
+              0
+            ],
+            "children": [
+              0
+            ],
+            "score": 1.7432702088332583,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 0,
+                "coverage": 1.0
+              },
+              {
+                "side": "child",
+                "group": 0,
+                "coverage": 0.9497716894977168
+              }
+            ],
+            "exclusive_central_fractions": []
+          },
+          {
+            "candidate_index": 1,
+            "kind": "continuation",
+            "parents": [
+              1
+            ],
+            "children": [
+              1
+            ],
+            "score": 1.7882832270076734,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 1,
+                "coverage": 1.0
+              },
+              {
+                "side": "child",
+                "group": 1,
+                "coverage": 1.0
+              }
+            ],
+            "exclusive_central_fractions": []
+          },
+          {
+            "candidate_index": 2,
+            "kind": "continuation",
+            "parents": [
+              2
+            ],
+            "children": [
+              2
+            ],
+            "score": 1.6586284309830992,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 2,
+                "coverage": 1.0
+              },
+              {
+                "side": "child",
+                "group": 2,
+                "coverage": 0.847953216374269
+              }
+            ],
+            "exclusive_central_fractions": []
+          },
+          {
+            "candidate_index": 3,
+            "kind": "continuation",
+            "parents": [
+              3
+            ],
+            "children": [
+              3
+            ],
+            "score": 1.8121954728543617,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 3,
+                "coverage": 1.0
+              },
+              {
+                "side": "child",
+                "group": 3,
+                "coverage": 1.0
+              }
+            ],
+            "exclusive_central_fractions": []
+          }
+        ],
+        "baseline_parameters": {
+          "gate": 0.0390625,
+          "coverage": 0.5,
+          "exclusive_fraction": 0.1,
+          "distance_weight": 0.25,
+          "max_partners": 5,
+          "normal_angle": 60.0,
+          "tie_tolerance": 1e-08
+        },
+        "window_status": "pending_future",
+        "future_seed_policy": "intersection_of_accepted_continuations",
+        "future_continuations": [],
+        "protected_continuations": [],
+        "conditional_support": [],
+        "conflicts": [],
+        "analysis": null,
+        "unresolved": [],
+        "prediction_enabled": true,
+        "future_event_latency": 1,
+        "physical_ancestry_established": false,
+        "inherited_id_assigned": false
+      }
+    }
+  ],
+  "footprint": {
+    "events_received": 9,
+    "closed": true,
+    "retained_geometry_catalogs": 0,
+    "retained_geometry_bytes": 0,
+    "retained_adjacent_intervals": 0,
+    "retained_group_mapping_entries": 0,
+    "max_processing_geometry_catalogs": 3,
+    "max_processing_geometry_bytes": 92400
+  },
+  "physical_ancestry_established": false
+}

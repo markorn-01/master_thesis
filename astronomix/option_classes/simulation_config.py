@@ -832,6 +832,14 @@ def finalize_config(config: SimulationConfig, state_shape) -> SimulationConfig:
                       or len(strengths) != len(config.wind_config.source_positions)
                       or not all(math.isfinite(x) and x > 0 for x in strengths)):
         raise ValueError('Wind source strengths require one finite positive weight per explicit source.')
+    starts = config.wind_config.source_start_times
+    if (not isinstance(starts, tuple) or (starts and (
+            not config.wind_config.source_positions
+            or len(starts) != len(config.wind_config.source_positions)
+            or not all(math.isfinite(x) and x >= 0 for x in starts)))):
+        raise ValueError('Wind start times require one finite nonnegative time per explicit source in a tuple.')
+    if starts and any(x > 0 for x in starts) and config.fixed_timestep:
+        raise ValueError('Delayed wind activation currently requires adaptive timesteps.')
     if config.wind_config.source_positions:
         if (not config.wind_config.stellar_wind or config.dimensionality != 3
                 or config.geometry != CARTESIAN or config.solver_mode != FINITE_VOLUME

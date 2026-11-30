@@ -54,6 +54,7 @@ def _wind_injection(
     params: SimulationParams,
     helper_data: HelperData,
     registered_variables: RegisteredVariables,
+    current_time=None,
 ) -> STATE_TYPE:
     """Inject stellar wind into the simulation.
 
@@ -66,6 +67,7 @@ def _wind_injection(
         params: The simulation parameters.
         helper_data: The helper data.
         registered_variables: The registered variables.
+        current_time: Beginning-of-step time, required for scheduled sources.
 
     Returns:
         The primitive state array with the stellar wind injected.
@@ -119,6 +121,7 @@ def _wind_injection(
                 config.wind_config.num_injection_cells,
                 params.gamma,
                 registered_variables,
+                current_time,
             )
         else:
             raise ValueError("Invalid wind injection scheme")
@@ -457,6 +460,7 @@ def _wind_ei3D(
     num_injection_cells: int,
     gamma: Union[float, Float[Array, ""]],
     registered_variables: RegisteredVariables,
+    current_time=None,
 ) -> STATE_TYPE:
     """Inject stellar wind by a thermal-energy-injection scheme in 3D (EI).
 
@@ -486,7 +490,12 @@ def _wind_ei3D(
     if config.wind_config.source_positions:
         injection_mask = jnp.zeros_like(helper_data.r)
         strengths = config.wind_config.source_strengths or (1.,)*len(config.wind_config.source_positions)
-        for position, strength in zip(config.wind_config.source_positions, strengths):
+        starts = config.wind_config.source_start_times
+        if starts and current_time is None:
+            raise ValueError('Scheduled wind injection requires the beginning-of-step time.')
+        for i, (position, strength) in enumerate(zip(config.wind_config.source_positions, strengths)):
+            if starts:
+                strength = jnp.where(current_time >= starts[i], strength, 0.)
             radius = jnp.linalg.norm(
                 helper_data.geometric_centers - jnp.asarray(position), axis=-1
             )

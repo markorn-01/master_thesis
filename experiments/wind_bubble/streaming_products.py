@@ -31,13 +31,17 @@ def tracking_source_files():
 
 
 class StreamingProductWriter:
-    def __init__(self, directory):
+    def __init__(self, directory, *, measure_group_power=False):
         self.directory = Path(directory)
         self.directory.mkdir(parents=True, exist_ok=False)
         self.tracker = StreamingShockHistory()
         self.events = 0; self.groups = 0; self.closed = False; self.failed = False
         self.stream = (self.directory/'group_history.csv').open('x', newline='')
         self.csv = csv.DictWriter(self.stream, fieldnames=GROUP_FIELDS); self.csv.writeheader()
+        self.energy = None
+        if measure_group_power:
+            from experiments.wind_bubble.group_power import GroupEnergyWriter
+            self.energy = GroupEnergyWriter(self.directory/'power')
         self.metadata = dict(status='running', mode='incremental_maximum_five_with_delayed_support',
                              events=0, group_observations=0, catalog_input='current host callback catalog',
                              input_catalogs_read_from_disk=False, future_event_latency=1,
@@ -54,6 +58,8 @@ class StreamingProductWriter:
         try:
             delta = self.tracker.push(catalog)
             partition = delta.pop('partition')
+            if self.energy is not None:
+                self.energy.receive(catalog, partition['labels'], delta)
             np.savez_compressed(self.directory/f'groups_{self.events:04d}.npz', **{
                 k: partition[k] for k in ('labels', 'raw_labels', 'component_sizes')})
             with gzip.open(self.directory/f'event_{self.events:04d}.json.gz', 'wt') as stream:
@@ -82,6 +88,8 @@ class StreamingProductWriter:
             self.metadata['status'] = 'failed'
             raise
         finally:
+            if self.energy is not None:
+                self.energy.close(success=success and self.metadata['status'] == 'complete')
             self.tracker = None  # Also release working geometry on failed runs.
             self.stream.close(); self.closed = True
             self._write_metadata()
@@ -156,6 +164,50 @@ def compare_products(online, offline):
     return dict(streaming_tracking_match=True, compared_tracking_events=meta[0]['events'],
                 compared_group_observations=meta[0]['group_observations'],
                 tracking_full_records_exact=exact)
+
+
+def compare_group_power(online, offline):
+    """Compare measured group histories and independently sum saved intervals."""
+    from experiments.wind_bubble.group_power import group_measurements
+    online, offline = Path(online), Path(offline)
+    meta = [json.loads((p/'power/metadata.json').read_text()) for p in (online, offline)]
+    compare_tree(*meta)
+    if meta[0]['status'] != 'complete':
+        raise AssertionError('Require completed group-power outputs.')
+    previous = {}
+    group_count = 0
+    for i in range(meta[0]['events']):
+        a, b = [json.loads((p/'power'/f'event_{i:04d}.json').read_text()) for p in (online, offline)]
+        compare_tree(a, b, f'group_power_{i}')
+        with np.load(offline.parent/f'surfaces_{i:04d}.npz') as saved, np.load(offline/f'groups_{i:04d}.npz') as groups:
+            catalog = {k: saved[k] for k in saved.files}
+            delta = load_event(offline, i)
+            reference = group_measurements(catalog, groups['labels'], delta['nodes'])
+        for row, expected in zip(b, reference):
+            compare_tree({k: row[k] for k in expected}, expected)
+        assert len(b) == len(reference)
+        current = {}
+        for row in b:
+            if row['node_id'] is None:
+                continue
+            parent = previous.get(row['segment_id'])
+            valid = parent is not None and parent['integration_eligible'] and row['integration_eligible']
+            assert row['interval_valid'] == valid
+            expected_energy = (parent['cumulative_measured_energy'] if parent and parent['cumulative_measured_energy'] is not None
+                               else 0. if row['integration_eligible'] else None)
+            duration = parent['covered_duration'] if parent else 0.
+            if valid:
+                dt = row['time']-parent['time']
+                expected_energy += .5*(parent['measured_power']+row['measured_power'])*dt
+                duration += dt
+            compare_tree(row['cumulative_measured_energy'], expected_energy)
+            compare_tree(row['covered_duration'], duration)
+            current[row['segment_id']] = row
+            group_count += 1
+        previous = current
+    return dict(group_power_matches=True, group_energy_matches=True,
+                power_batch_reduction_matches=True, segment_energy_batch_matches=True,
+                compared_power_events=meta[0]['events'], compared_power_group_observations=group_count)
 
 
 def check_batch_reference(catalog_directory, tracking_directory):

@@ -1,0 +1,88 @@
+[
+  {
+    "node_id": "e0012:g0",
+    "group": 0,
+    "segment_id": 5,
+    "surface_samples": 7589,
+    "unique_patches": 5887,
+    "duplicate_projected_samples": 1702,
+    "invalid_geometry_samples": 0,
+    "unknown_endpoints": 0,
+    "source_overlap_samples": 0,
+    "area": 1.8145486332699972,
+    "flux_covered_area": 1.8089668705857256,
+    "valid_power_patches": 5869,
+    "measured_power": 0.3950177575543722,
+    "power_coverage_fraction": 0.9969238836689581,
+    "integration_eligible": false,
+    "event": 12,
+    "time": 0.11999999731779099,
+    "interval_valid": false,
+    "interval_energy": null,
+    "cumulative_measured_energy": null,
+    "covered_duration": 0.0,
+    "accepted_parent_segments": [
+      5
+    ],
+    "accepted_parent_energies": [
+      null
+    ],
+    "transition": "continuation"
+  },
+  {
+    "node_id": "e0012:g1",
+    "group": 1,
+    "segment_id": 6,
+    "surface_samples": 392,
+    "unique_patches": 344,
+    "duplicate_projected_samples": 48,
+    "invalid_geometry_samples": 0,
+    "unknown_endpoints": 0,
+    "source_overlap_samples": 0,
+    "area": 0.10900802642903605,
+    "flux_covered_area": 0.10900802642903605,
+    "valid_power_patches": 344,
+    "measured_power": 0.015741323347833062,
+    "power_coverage_fraction": 1.0,
+    "integration_eligible": true,
+    "event": 12,
+    "time": 0.11999999731779099,
+    "interval_valid": true,
+    "interval_energy": 0.00012652166867081237,
+    "cumulative_measured_energy": 0.00012652166867081237,
+    "covered_duration": 0.009999997913837433,
+    "accepted_parent_segments": [
+      6
+    ],
+    "accepted_parent_energies": [
+      0.0
+    ],
+    "transition": "continuation"
+  },
+  {
+    "node_id": null,
+    "group": -1,
+    "segment_id": null,
+    "surface_samples": 24,
+    "unique_patches": 24,
+    "duplicate_projected_samples": 0,
+    "invalid_geometry_samples": 0,
+    "unknown_endpoints": 0,
+    "source_overlap_samples": 0,
+    "area": 0.0077295102885083225,
+    "flux_covered_area": 0.0077295102885083225,
+    "valid_power_patches": 24,
+    "measured_power": 7.96191449712927e-05,
+    "power_coverage_fraction": 1.0,
+    "integration_eligible": true,
+    "event": 12,
+    "time": 0.11999999731779099,
+    "interval_valid": false,
+    "interval_energy": null,
+    "cumulative_measured_energy": null,
+    "covered_duration": 0.0,
+    "accepted_parent_segments": [],
+    "accepted_parent_energies": [],
+    "transition": "untracked"
+  }
+]

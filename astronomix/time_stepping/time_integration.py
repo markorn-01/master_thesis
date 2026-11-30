@@ -56,6 +56,7 @@ from astronomix._finite_difference._timestep_estimation._timestep_estimator impo
     _cfl_time_step_fd_hydro
 )
 from astronomix._modules._iteration_level_updates import _iteration_level_updates
+from astronomix._modules._stellar_wind.activation import limit_wind_timestep
 from astronomix._modules._turbulent_forcing._turbulent_forcing import _init_ou_forcing_state
 from astronomix._snapshotting._snapshot_diagnostics import (
     build_snapshot_store,
@@ -608,10 +609,15 @@ def _integrate_core(
         if callback_only or (config.exact_end_time and not config.use_specific_snapshot_timepoints):
             dt = jnp.minimum(dt, params.t_end - time)
 
+        # A source must not inject before its start or be delayed until an
+        # unrelated output event. Land exactly on the next activation boundary.
+        dt = limit_wind_timestep(time, dt, config.wind_config.source_start_times)
+
         # modules that run every time step
         key, forcing, primitive_state = _iteration_level_updates(
             primitive_state, key, forcing, dt, config, params, helper_data_pad,
             registered_variables, time + dt,
+            step_start_time=time,
         )
 
         # evolve the state
