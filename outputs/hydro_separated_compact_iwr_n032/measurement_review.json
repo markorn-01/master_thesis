@@ -1,0 +1,103 @@
+{
+  "accepted_for_tested_startup_configuration": true,
+  "execution": "separate_compiled_hydro_and_analysis",
+  "copied_original_files": 38,
+  "source_fingerprints_verified": 32,
+  "all_235_saved_fields_exact": true,
+  "independent_histogram_reconstructions": [
+    {
+      "event": 0,
+      "field": "mach",
+      "reconstructed_exact": true,
+      "selected_valid_samples": 0,
+      "in_range_samples": 0
+    },
+    {
+      "event": 0,
+      "field": "density_jump",
+      "reconstructed_exact": true,
+      "selected_valid_samples": 0,
+      "in_range_samples": 0
+    },
+    {
+      "event": 1,
+      "field": "mach",
+      "reconstructed_exact": true,
+      "selected_valid_samples": 0,
+      "in_range_samples": 0
+    },
+    {
+      "event": 1,
+      "field": "density_jump",
+      "reconstructed_exact": true,
+      "selected_valid_samples": 0,
+      "in_range_samples": 0
+    },
+    {
+      "event": 2,
+      "field": "mach",
+      "reconstructed_exact": true,
+      "selected_valid_samples": 0,
+      "in_range_samples": 0
+    },
+    {
+      "event": 2,
+      "field": "density_jump",
+      "reconstructed_exact": true,
+      "selected_valid_samples": 0,
+      "in_range_samples": 0
+    },
+    {
+      "event": 3,
+      "field": "mach",
+      "reconstructed_exact": true,
+      "selected_valid_samples": 7,
+      "in_range_samples": 7
+    },
+    {
+      "event": 3,
+      "field": "density_jump",
+      "reconstructed_exact": true,
+      "selected_valid_samples": 7,
+      "in_range_samples": 7
+    },
+    {
+      "event": 4,
+      "field": "mach",
+      "reconstructed_exact": true,
+      "selected_valid_samples": 1382,
+      "in_range_samples": 1382
+    },
+    {
+      "event": 4,
+      "field": "density_jump",
+      "reconstructed_exact": true,
+      "selected_valid_samples": 1382,
+      "in_range_samples": 1382
+    }
+  ],
+  "final_state_comparison_recorded_exact": true,
+  "final_state_hashes_recorded_equal": true,
+  "final_full_gas_arrays_available_for_readback": false,
+  "intermediate_full_online_states_compared": false,
+  "event_driving_comparison_recorded_exact": true,
+  "driving_arrays_available_for_readback": false,
+  "reported_interval_iterations": [
+    3,
+    6,
+    8,
+    10
+  ],
+  "reported_total_iterations": 27,
+  "per_step_schedule_recorded": false,
+  "barrier_enabled": false,
+  "step_observer_enabled": false,
+  "source_free_periodic_hydro": true,
+  "stationary_turbulence_established": false,
+  "physical_convergence_established": false,
+  "complete_periodic_shock_detection_established": false,
+  "performance_measured": false,
+  "earlier_failed_workflows_reclassified": false,
+  "acceptance_tolerances_changed": false,
+  "scope": "Readback of saved products and source fingerprints; full final/driver array comparisons are execution-recorded evidence, not rerun from absent arrays."
+}

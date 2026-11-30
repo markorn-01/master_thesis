@@ -1,5 +1,29 @@
 # Phase 6 first integration: upstream driving in the thesis hydro core
 
+## Accepted startup execution path
+
+Use `experiments.turbulence.run_separated_pilot` for the next source-free hydro
+turbulence experiments. Its compact 32³ GPU run through t=0.10 at five events is
+accepted for execution consistency: all 235 saved-field comparisons are exact,
+the recorded final gas and event-level driving states are exact, and both modes
+report interval counts [3,6,8,10] (27 steps). No barrier, step observer or full
+online event capture is enabled. Readback verifies all 32 source fingerprints
+and reconstructs all ten per-event Mach/density histograms from sparse catalogs.
+
+Evidence: `outputs/hydro_separated_compact_iwr_n032/`, GPU JAX 0.6.2 / Python
+3.12.16, run commit `bf91dba6809d4d83f379eb1b5a7ebcc639e9054f`.
+The recorded final-state/driver comparisons were made during execution; their
+full arrays are not retained in compact output and cannot be recomputed from
+saved catalogs. Complete intermediate online gas states were not compared.
+
+This closes the startup execution mismatch for this new runner/configuration,
+not the earlier callback workflow. Those failed runs and the failed compiler
+barrier remain preserved below. It is not stationary turbulence, physical
+convergence, periodic shock completeness, grouping/tracking validation, an
+energy-budget result or a performance benchmark. Before longer box runs, audit
+how periodic grid boundaries affect shock detection and sampling. The current
+unsplit configured-dt_max limitation remains separately documented.
+
 ## Scope and provenance
 
 Import the five turbulence-driving source/license files from
