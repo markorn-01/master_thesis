@@ -1,0 +1,126 @@
+# Phase 6 first integration: upstream driving in the thesis hydro core
+
+## Scope and provenance
+
+Import the five turbulence-driving source/license files from
+https://github.com/leo1200/astronomix at commit
+`09ca814980ec1f170f94febbfcd577b06ae762d3` without modification. Their exact
+SHA-256 values and scope are recorded in
+`astronomix/_modules/_turbulence_driving/UPSTREAM.json`. The separate
+Astronomix and TurbGen MIT notices are retained there too.
+
+This is a **component import**, not an upgrade of the whole solver to upstream
+0.6.6. The downloaded upstream copy differs in 46 common Python files, adds
+57, and lacks 50 thesis-only files, including our shock finder. The full
+upstream dependency declaration requires JAX >=0.9.2,<0.10. The imported pure-JAX
+component works in the existing validated JAX 0.6.2 environment, as checked
+below; no installation or environment change was needed for this step.
+
+Keep the existing FV hydro numerical core, shared analyzer, callback schedules,
+wind strengths/start times, grouping and measured-energy implementations.
+The new driving is opt-in and mutually exclusive with legacy turbulent forcing.
+Existing runs leave it off. No MHD or full-core migration is part of this change.
+
+## Adapter
+
+The imported component maintains temporally correlated random Fourier modes,
+with wave numbers 1–3 and a natural solenoidal/compressive mixture. Its state
+is a separate `LoopState.driving_state`, leaving the legacy forcing fields
+unchanged. After a hydro step the driver applies the upstream velocity kick
+and bulk-momentum correction, followed by a ghost-boundary refill. The kick
+leaves primitive density and pressure unchanged; it changes kinetic energy.
+Subsequent hydro evolution can thermalize that kinetic energy.
+
+Adaptive steps are limited to half the driving-pattern update interval, in
+addition to CFL, diagnostics and source activation constraints. Fixed steps
+must already obey that limit. Configuration finalization fills the driving
+box/dimensions from the actual hydro grid.
+
+The first supported adapter is single-device, native-JAX, 3D Cartesian,
+ideal-gas FV hydro, in memory, forward mode, starting at t=0. Disk restart,
+multi-device execution and differentiation are not ported/validated and are
+rejected by this entry path. The imported component contains more general
+facilities; their presence is not evidence of adapter validation.
+
+## Pilot and interpretation
+
+`run_hydro_pilot` starts a unit periodic box with density 1, pressure 0.05,
+zero velocity, gamma=5/3, no winds and no magnetic field. Defaults are 32³,
+five events over t=0–0.10, dt_max=0.005, driving velocity parameter 2,
+seed 42, amplitude factor 1 and no automatic amplitude adjustment. This
+velocity parameter does not guarantee the achieved speed or Mach number.
+An adiabatic box heats as energy is injected, so its sound speed can evolve.
+The nominal driving turnover time is 0.25; this is a short startup test,
+not a stationary turbulent state or turbulence-scaling experiment.
+
+The writer reuses primary surface catalogs, histograms and density/pressure
+slices with an explicitly empty source list. No central injection sphere is
+excluded. `flow_history.csv` records mass, kinetic/internal/total gas energy,
+density/pressure extrema, volume RMS speed, RMS local Mach and net momentum.
+The RMS local Mach is sqrt(mean(|v|²/(gamma P/rho))); it is a flow statistic,
+distinct from the individual surface shock Mach estimates.
+
+The current finder uses local **nonperiodic** sampling and excludes boundary
+cells even though gas evolution is periodic. Online/offline agreement here
+tests execution consistency, not complete periodic shock detection. Periodic
+finder sampling and group association across box faces must be reviewed
+before claiming complete turbulent-box surfaces, histories or heating budgets.
+No group tracking or accumulated measured dissipated energy is enabled here.
+
+## Checks completed locally
+
+84 targeted tests pass: imported 3D acceleration fields against the saved C++
+TurbGen reference (three spectral/projection cases), exact component hashes,
+one-step hydro/kick agreement, driving timestep limit, zero-amplitude control,
+invalid settings, callback timing, source activation, existing two/four-source
+writers, shared analyzer, group power, streaming products and usable-surface
+energy, plus analytic flow-summary and empty-source catalog checks.
+
+Two CPU hydro runs using JAX 0.6.2 completed at 16³ and 32³, five events each:
+
+| Check | 16³ | 32³ |
+|---|---:|---:|
+| Maximum relative mass drift over events | 1.31e-6 | 4.59e-6 |
+| Online/offline scalar maximum absolute difference | 0 | 0 |
+| Histograms, catalogs and slices | match | match |
+| Flow histories | match | match |
+| Final gas arrays | exact | exact |
+| Finite positive density/pressure | pass | pass |
+
+Compact artifacts are in
+`outputs/hydro_turbulence_component_validation_cpu_n016/` and
+`outputs/hydro_turbulence_component_validation_cpu_n032/`. Full gas snapshots
+are held only by the small offline verification run and are not written.
+These tests do not establish complete detection, convergence, or developed
+turbulence. The resolution results must not be presented as a convergence
+measurement based on two short pilots.
+
+## Commands
+
+From the thesis repository root, using its validated environment:
+
+```sh
+"$THESIS_PY" -m unittest \
+  tests.physics_modules.test_turbulence_driving \
+  tests.experiments.test_hydro_turbulence_pilot \
+  tests.time_stepping.test_callback_timing \
+  tests.experiments.test_source_activation
+
+"$THESIS_PY" -m experiments.turbulence.run_hydro_pilot --preflight-only
+
+# After selecting a free GPU; use a fresh output directory.
+"$THESIS_PY" -m experiments.turbulence.run_hydro_pilot \
+  --num-cells 32 --num-analysis 5 --t-end 0.10 \
+  --verify-offline --require-gpu \
+  --output-dir outputs/hydro_turbulence_pilot_iwr_n032
+
+cat outputs/hydro_turbulence_pilot_iwr_n032/equivalence.json
+cat outputs/hydro_turbulence_pilot_iwr_n032/checks.json
+```
+
+The upstream clone under `.codex-build/` is ignored. The imported component,
+licenses, adapter, runner and tests are ordinary tracked thesis files once
+committed, so GPU machines do not need that clone to run this pilot. Next:
+repeat this bounded pilot on a GPU, review the periodic analysis boundaries,
+then prepare the wind-in-turbulence experiment. A full upstream solver upgrade
+remains a separate integration decision and has not happened here.

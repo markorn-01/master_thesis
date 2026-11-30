@@ -20,6 +20,7 @@ from astronomix._modules._cosmic_rays.cosmic_ray_options import CosmicRayParams
 from astronomix._modules._neural_net_force._neural_net_force_options import NeuralNetForceParams
 from astronomix._modules._stellar_wind.stellar_wind_options import WindParams
 from astronomix._modules._turbulent_forcing._turbulent_forcing_options import TurbulentForcingParams
+from astronomix._modules._turbulence_driving._turbulence_driving_options import TurbulenceDrivingParams
 
 
 class FixedBoundaryState1D(NamedTuple):
@@ -118,6 +119,9 @@ class SimulationParams(NamedTuple):
 
     #: The parameters of the turbulent forcing module.
     turbulent_forcing_params: TurbulentForcingParams = TurbulentForcingParams()
+
+    #: Parameters of the pinned upstream TurbGen driving component.
+    turbulence_driving_params: TurbulenceDrivingParams = TurbulenceDrivingParams()
 
     #: The parameters of the stellar wind module.
     wind_params: WindParams = WindParams()

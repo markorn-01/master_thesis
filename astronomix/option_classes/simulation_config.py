@@ -33,6 +33,7 @@ from astronomix._modules._neural_net_force._neural_net_force_options import (
 from jaxtyping import Array, Float, Bool, Int
 from astronomix._modules._stellar_wind.stellar_wind_options import EI, WindConfig
 from astronomix._modules._turbulent_forcing._turbulent_forcing_options import TurbulentForcingConfig
+from astronomix._modules._turbulence_driving._turbulence_driving_options import TurbulenceDrivingConfig
 
 # ===================== constant definition =====================
 
@@ -599,6 +600,9 @@ class SimulationConfig(NamedTuple):
     #: Turbulent forcing configuration.
     turbulent_forcing_config: TurbulentForcingConfig = TurbulentForcingConfig()
 
+    #: Pinned upstream TurbGen driving, separate from the legacy forcing.
+    turbulence_driving_config: TurbulenceDrivingConfig = TurbulenceDrivingConfig()
+
     #: The configuration for the stellar wind module.
     wind_config: WindConfig = WindConfig()
 
@@ -862,6 +866,28 @@ def finalize_config(config: SimulationConfig, state_shape) -> SimulationConfig:
             "For stellar wind simulations, we need source term aware timesteps, turning on."
         )
         config = config._replace(source_term_aware_timestep=True)
+
+    driving = config.turbulence_driving_config
+    if driving.turbulence_driving:
+        if (config.mhd or config.dimensionality != 3 or config.geometry != CARTESIAN
+                or config.solver_mode != FINITE_VOLUME or config.equation_of_state != IDEAL_GAS
+                or config.backend != NATIVE_JAX):
+            raise ValueError('The Phase 6 driving adapter requires native-JAX 3D Cartesian ideal-gas FV hydrodynamics.')
+        if config.turbulent_forcing_config.turbulent_forcing:
+            raise ValueError('Select upstream turbulence driving or legacy turbulent forcing, not both.')
+        if config.snapshot_storage_mode == TO_DISK or config.differentiation_mode != FORWARDS:
+            raise ValueError('The Phase 6 driving adapter supports forward in-memory runs; disk restart is not ported.')
+        lengths = tuple(config.box_size)[:3]
+        if (not isinstance(driving.num_steps_per_turnover, int) or driving.num_steps_per_turnover <= 0
+                or not math.isfinite(driving.k_min) or not math.isfinite(driving.k_max)
+                or not 0 < driving.k_min < driving.k_max):
+            raise ValueError('Driving needs positive pattern steps and finite 0 < k_min < k_max.')
+        if driving.k_max >= min(tuple(config.num_cells)[:3]) / 2:
+            raise ValueError('Driving wave numbers must stay below the grid Nyquist limit.')
+        driving = driving._replace(dimensionality=3, box_size=lengths)
+        from astronomix._modules._turbulence_driving import build_driving_modes
+        build_driving_modes(driving)
+        config = config._replace(turbulence_driving_config=driving)
 
     # Disk-snapshot (Orbax) mode requirements.
     if config.snapshot_storage_mode == TO_DISK:

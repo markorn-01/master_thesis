@@ -31,7 +31,7 @@ from experiments.wind_bubble.source_activation import activation_plan
 
 
 def source_distances(positions, sources):
-    return np.linalg.norm(np.asarray(positions)[:, None, :] - np.asarray(sources)[None, :, :], axis=-1)
+    return np.linalg.norm(np.asarray(positions)[:, None, :] - np.asarray(sources).reshape(-1, 3)[None, :, :], axis=-1)
 
 
 def make_catalog(time, fields, centers, dx, sources=SOURCES):
@@ -57,9 +57,9 @@ def make_catalog(time, fields, centers, dx, sources=SOURCES):
     catalog.update(schema_version=np.asarray(3, dtype=np.int32),
                    catalog_kind=np.asarray('multi_source_unlabeled_surface_samples'),
                    time=np.asarray(time), grid_shape=np.asarray(np.shape(mask), dtype=np.int32),
-                   grid_spacing=np.asarray(dx), source_positions=np.asarray(sources),
-                   injection_radius=np.asarray(INJECTION_RADIUS),
-                   selection=np.asarray('detected refined surface points outside every injection sphere'),
+                   grid_spacing=np.asarray(dx), source_positions=np.asarray(sources).reshape(-1, 3),
+                   injection_radius=np.asarray(INJECTION_RADIUS if len(sources) else 0.),
+                   selection=np.asarray('detected refined surface points outside every injection sphere' if len(sources) else 'all detected refined surface points; no wind sources'),
                    units=np.asarray('dimensionless baseline code units'), mach_estimator=np.asarray('profile-aware'))
     return catalog, int(np.asarray(mask).sum())
 

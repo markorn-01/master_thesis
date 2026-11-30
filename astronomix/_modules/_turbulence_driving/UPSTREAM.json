@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/leo1200/astronomix",
+  "commit": "09ca814980ec1f170f94febbfcd577b06ae762d3",
+  "scope": "Unmodified turbulence-driving component import; thesis hydrodynamic core retained. Not a full upstream solver upgrade.",
+  "files": {
+    "__init__.py": "fa499f27fe589f83ab7036977676a376c96d70383c01e4afaa517fe9396ba972",
+    "_modes.py": "7fdf8c68448a6cfd7e312416b35afb23cb30ec10dfe7ad976a81831344ac2960",
+    "_turbulence_driving.py": "cac8819cfaf7368118a1d1d9ef88a73d28b4ede3cb82cf54499b3df03218b443",
+    "_turbulence_driving_options.py": "a1f346ea7a1a0cea383a5f94f11a62b29f25a4f8880ab37a6ed894a4ff68f93e",
+    "LICENSE_TurbGen": "df38af9805e0b01cc493801f2408b5ffe66ddba8f4ab626bc652b38ecb1a1cab"
+  },
+  "license_astronomix_sha256": "5aaf62668ca2b050b0de9d94f17206c41cb5d674f3c34264f7dcd1bcce1176f2"
+}
