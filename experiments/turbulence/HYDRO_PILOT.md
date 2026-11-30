@@ -124,3 +124,37 @@ committed, so GPU machines do not need that clone to run this pilot. Next:
 repeat this bounded pilot on a GPU, review the periodic analysis boundaries,
 then prepare the wind-in-turbulence experiment. A full upstream solver upgrade
 remains a separate integration decision and has not happened here.
+
+## GPU comparison failure: inspect saved products first
+
+The first reported 32³ GPU trial reached all five events in both workflows,
+but the strict comparison stopped at `slice_0002.npz: pressure`: 50/1024
+values exceeded rtol=1e-6, atol=1e-8, with maximum reported violating absolute
+difference 2.08616e-7. Identical printed counts/medians do not establish full
+agreement. The cause and later-field differences are not established by that
+first assertion. Do not report this trial as passed or silently widen tolerances.
+
+Inspect all saved products without another simulation:
+
+```sh
+python -m experiments.turbulence.audit_pilot_comparison \
+  outputs/hydro_turbulence_pilot_iwr_n032
+```
+
+This writes `comparison_audit.json` and prints every failing field, including
+histogram/discrete changes, non-finite pattern changes, scalar/flow histories,
+and floating errors relative to the unchanged strict bounds. Original outputs
+and metadata are not changed. A failed run without `equivalence.json` has no
+completed final-state comparison; saved slices cannot establish full-state
+agreement. The readback audit is diagnostic and does not change acceptance.
+
+The copied GPU products have now been audited in
+`outputs/hydro_turbulence_pilot_iwr_n032/`. All 235 saved array/table fields
+were checked: 23 fail the original strict policy; histograms, grid indices
+and validity flags are exact, and all global flow histories pass. At t=0.10
+one downstream sampling distance changes by 0.25 cell and its density ratio
+changes by about 0.142%, despite the same detected cell. Smaller differences
+also occur in normals, Mach, flux and positions. The cause of that discrete
+sampling change is not established by exported catalogs alone. The next
+focused check must compare full evolving states and replay analysis on the
+same input states; this readback is not an accepted equivalence result.
