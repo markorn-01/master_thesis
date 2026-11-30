@@ -158,3 +158,56 @@ also occur in normals, Mach, flux and positions. The cause of that discrete
 sampling change is not established by exported catalogs alone. The next
 focused check must compare full evolving states and replay analysis on the
 same input states; this readback is not an accepted equivalence result.
+
+## Focused state/analysis separation check
+
+The pilot now has an explicit `--audit-verification` mode, requiring
+`--verify-offline`, at most 32³ cells and at most nine events. No physics,
+driving, sampling or acceptance tolerance is changed. The additional checks
+are:
+
+1. Capture every complete physical state analyzed in the online callback.
+2. Compare those states, per gas variable at every event, with the independent
+   stored-state evolution, including the final gas arrays.
+3. Run standalone analysis on exactly the captured online states; record
+   input hashes to verify identical input lineage. Repeat that standalone
+   analysis with the same compiled function and the same arrays.
+4. Repeat stored-state evolution with the same compiled setup, comparing
+   all states, final arrays and solver iteration counts.
+5. Write every result before any final strict assertion. A mismatch leaves
+   failed metadata and a failed `equivalence.json`, together with the
+   complete `verification_detailed.json`; it is not converted into a pass.
+
+There are three short hydro evolutions (one online, two stored-state controls)
+and four sets of diagnostic outputs (online, independent offline, and two
+standalone replays). Repeated analysis lines in the log are expected. Complete
+states are saved under `validation_states/` with a hash manifest. These are
+validation-only storage/transfers and must not count as compact online output
+or an online performance benchmark.
+
+Capturing states changes the compiled recording graph. A passing instrumented
+run does not retroactively make the original GPU run pass or alone establish
+why that run differed. The initial failed output is preserved separately.
+The state checks distinguish different inputs from differences in analysis
+of identical inputs; they do not identify a compiler optimization by name.
+
+Local validation: 16 focused tests pass, including deliberate early-state
+and identical-input analyzer errors in the same test, verifying that both
+failures are reported even when final states agree. A five-event 16³ CPU
+run passes all full-state, lineage, identical-input and repeatability checks;
+its artifacts are in `outputs/hydro_turbulence_verification_cpu_n016/`.
+
+After committing/pushing, use a fresh GPU output path:
+
+```sh
+"$THESIS_PY" -m experiments.turbulence.run_hydro_pilot \
+  --num-cells 32 --num-analysis 5 --t-end 0.10 \
+  --verify-offline --audit-verification --require-gpu \
+  --output-dir outputs/hydro_turbulence_verification_iwr_n032
+
+cat outputs/hydro_turbulence_verification_iwr_n032/equivalence.json
+```
+
+Read `evolving_states_match` and `identical_input_analysis_matches` separately,
+then the two repeatability flags and `findings`. A false overall result is a
+diagnostic outcome, not permission to relax the policy automatically.

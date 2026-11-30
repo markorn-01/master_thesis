@@ -1,0 +1,28 @@
+{
+  "validation_only": true,
+  "events_per_workflow": 5,
+  "variables": [
+    "density",
+    "velocity_x",
+    "velocity_y",
+    "velocity_z",
+    "pressure"
+  ],
+  "files_sha256": {
+    "validation_states/stored_repeat/state_0004.npz": "b087cfc2630d28f30677d9ae4a52c46e90b4eb1754f30b5b9c66f245b18a83c7",
+    "validation_states/stored_repeat/state_0002.npz": "831d668711c51accf325a4259d83ed7304493da1b834ba421cf824ca6846e9d0",
+    "validation_states/stored_repeat/state_0003.npz": "ca633a231d74cac2ce4292ca077cc1518e038f36e57067cc359f8a75f4857981",
+    "validation_states/stored_repeat/state_0001.npz": "ed7c769b66a3cc9010c86d8df2b481f62cb30f9395edc299d8e2274718df0135",
+    "validation_states/stored_repeat/state_0000.npz": "9e8e1501cb58f79ebe231aef802c4cd9faf8f65b3f198b1c713fe64148b968df",
+    "validation_states/offline_reference/state_0004.npz": "b087cfc2630d28f30677d9ae4a52c46e90b4eb1754f30b5b9c66f245b18a83c7",
+    "validation_states/offline_reference/state_0002.npz": "831d668711c51accf325a4259d83ed7304493da1b834ba421cf824ca6846e9d0",
+    "validation_states/offline_reference/state_0003.npz": "ca633a231d74cac2ce4292ca077cc1518e038f36e57067cc359f8a75f4857981",
+    "validation_states/offline_reference/state_0001.npz": "ed7c769b66a3cc9010c86d8df2b481f62cb30f9395edc299d8e2274718df0135",
+    "validation_states/offline_reference/state_0000.npz": "9e8e1501cb58f79ebe231aef802c4cd9faf8f65b3f198b1c713fe64148b968df",
+    "validation_states/online/state_0004.npz": "b087cfc2630d28f30677d9ae4a52c46e90b4eb1754f30b5b9c66f245b18a83c7",
+    "validation_states/online/state_0002.npz": "831d668711c51accf325a4259d83ed7304493da1b834ba421cf824ca6846e9d0",
+    "validation_states/online/state_0003.npz": "ca633a231d74cac2ce4292ca077cc1518e038f36e57067cc359f8a75f4857981",
+    "validation_states/online/state_0001.npz": "ed7c769b66a3cc9010c86d8df2b481f62cb30f9395edc299d8e2274718df0135",
+    "validation_states/online/state_0000.npz": "9e8e1501cb58f79ebe231aef802c4cd9faf8f65b3f198b1c713fe64148b968df"
+  }
+}

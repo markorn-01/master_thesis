@@ -43,9 +43,11 @@ def array_difference(actual, reference, *, exact=False):
         max_absolute_difference_zero_reference=float(error[~nz].max(initial=0)))
 
 
-def compare_saved(root):
+def compare_saved(root, actual_side='online', reference_side='offline_reference'):
     root = Path(root)
     results, problems, fingerprints = [], [], {}
+    metadata = json.loads((root/'metadata.json').read_text()) if (root/'metadata.json').exists() else {}
+    expected_events = len(metadata.get('requested_times', []))
 
     def remember(path):
         fingerprints[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -55,12 +57,16 @@ def compare_saved(root):
         if path.exists(): remember(path)
     for prefix in ('surfaces', 'histograms', 'slice'):
         files = [set(p.name for p in (root/side).glob(prefix+'_*.npz'))
-                 for side in ('online', 'offline_reference')]
+                 for side in (actual_side, reference_side)]
         if not files[0] or files[0] != files[1]:
             problems.append(dict(product=prefix, reason='missing_or_different_event_files',
                                  online=sorted(files[0]), offline=sorted(files[1])))
+        if expected_events:
+            expected = {f'{prefix}_{i:04d}.npz' for i in range(expected_events)}
+            if files[0] != expected or files[1] != expected:
+                problems.append(dict(product=prefix, reason='event_files_do_not_match_requested_schedule'))
         for name in sorted(files[0] & files[1]):
-            paths = [root/side/name for side in ('online', 'offline_reference')]
+            paths = [root/side/name for side in (actual_side, reference_side)]
             for path in paths: remember(path)
             with np.load(paths[0]) as a, np.load(paths[1]) as b:
                 if set(a.files) != set(b.files):
@@ -70,7 +76,7 @@ def compare_saved(root):
                     results.append(dict(product=name, field=key, category=prefix, **item))
     for name in ('history.csv', 'flow_history.csv'):
         tables = []
-        for side in ('online', 'offline_reference'):
+        for side in (actual_side, reference_side):
             path = root/side/name
             if not path.exists():
                 problems.append(dict(product=str(path), reason='missing_table'))
@@ -79,6 +85,8 @@ def compare_saved(root):
             with path.open(newline='') as stream: tables.append(list(csv.DictReader(stream)))
         if len(tables) != 2: continue
         a, b = tables
+        if expected_events and (len(a) != expected_events or len(b) != expected_events):
+            problems.append(dict(product=name, reason='table_does_not_match_requested_event_count'))
         if not a or len(a) != len(b) or a[0].keys() != b[0].keys():
             problems.append(dict(product=name, reason='different_table_shape_or_headers'))
             continue
@@ -89,7 +97,6 @@ def compare_saved(root):
     failures = [r for r in results if not r['passed']]
     discrete = [r for r in failures if r['category']=='histograms' or r.get('dtype_actual', '').startswith(('int','uint','bool','str','<U'))]
     saved_equivalence = json.loads((root/'equivalence.json').read_text()) if (root/'equivalence.json').exists() else {}
-    metadata = json.loads((root/'metadata.json').read_text()) if (root/'metadata.json').exists() else {}
     summary = dict(saved_products_pass_strict_policy=bool(results and not problems and not failures),
         original_run_status=metadata.get('status'), compared_fields=len(results),
         structural_problems=len(problems), failed_fields=len(failures),
@@ -97,7 +104,8 @@ def compare_saved(root):
         final_state_comparison_available='final_gas_state_matches' in saved_equivalence,
         full_state_agreement_established=saved_equivalence.get('final_gas_state_matches', False),
         physics_or_tolerances_changed=False)
-    return dict(summary=summary, structural_problems=problems, failed_comparisons=failures,
+    return dict(summary=summary, actual_side=actual_side, reference_side=reference_side,
+                structural_problems=problems, failed_comparisons=failures,
                 comparisons=results, input_sha256=fingerprints,
                 scope='All available saved products; no hydro rerun, no tolerance relaxation, no independent full-state check.')
 

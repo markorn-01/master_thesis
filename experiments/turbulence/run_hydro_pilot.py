@@ -44,6 +44,9 @@ def validate_args(args):
         raise ValueError('Time, step limit, driving velocity and pressure must be finite and positive.')
     if args.verify_offline and args.num_cells > 64:
         raise ValueError('Stored-state verification is limited to 64 cubed.')
+    if getattr(args, 'audit_verification', False) and (
+            not args.verify_offline or args.num_cells > 32 or args.num_analysis > 9):
+        raise ValueError('Verification audit requires --verify-offline, at most 32 cubed and nine events.')
 
 
 def build_problem(args):
@@ -80,10 +83,15 @@ def flow_summary(state, config, params, rv):
 
 
 class PilotWriter:
-    def __init__(self, path, centers, spacing):
+    def __init__(self, path, centers, spacing, *, capture_states=False):
         self.primary = CollisionWriter(path, centers, spacing, sources=())
         self.path = Path(path)
         self.flow = []
+        self.states = []
+        self.input_hashes = []
+        self.state_directory = self.path.parent/'validation_states'/self.path.name if capture_states else None
+        if self.state_directory is not None:
+            self.state_directory.mkdir(parents=True, exist_ok=False)
 
     def receive(self, time, metrics, *fields):
         metrics = np.asarray(metrics)
@@ -93,6 +101,23 @@ class PilotWriter:
             raise ValueError('Nonpositive density or pressure.')
         self.primary.receive(time, *fields)
         self.flow.append(dict(time=float(time), **dict(zip(FLOW_NAMES, map(float, metrics)))))
+
+    def receive_snapshot(self, time, physical, metrics, *fields):
+        """Verification-only host capture of the SAME input analyzed online."""
+        if self.state_directory is None:
+            raise ValueError('Full-state capture was not enabled.')
+        physical = np.array(physical, copy=True)
+        expected = (5, *self.primary.centers.shape[:-1])
+        if physical.shape != expected or not np.isfinite(physical).all():
+            raise ValueError('Invalid captured physical state.')
+        self.receive(time, metrics, *fields)
+        self.states.append(physical)
+        np.savez_compressed(self.state_directory/f'state_{len(self.states)-1:04d}.npz',
+                            time=np.asarray(time), state=physical)
+
+    def receive_replay(self, time, physical, metrics, *fields):
+        self.receive(time, metrics, *fields)
+        self.input_hashes.append(hashlib.sha256(np.asarray(physical).tobytes(order='C')).hexdigest())
 
     def close(self):
         self.primary.close()
@@ -114,7 +139,10 @@ def run(args):
         turnover_time=float(turnover_time(base.turbulence_driving_config, params.turbulence_driving_params)),
         pattern_update_interval=float(update_interval(base.turbulence_driving_config, params.turbulence_driving_params)),
         shock_boundary_scope='Existing nonwrapping finder on a periodic gas grid; not complete periodic-surface validation.',
-        stationary_turbulence_established=False, group_tracking_enabled=False, dissipated_energy_integration_enabled=False)
+        stationary_turbulence_established=False, group_tracking_enabled=False, dissipated_energy_integration_enabled=False,
+        verification_only_full_state_capture=args.audit_verification,
+        stored_solver_repetitions=(2 if args.audit_verification else 1) if args.verify_offline else 0,
+        analyzer_replays_of_identical_online_states=2 if args.audit_verification else 0)
     if args.preflight_only:
         print(json.dumps(plan, indent=2)); return plan
     args.output_dir.mkdir(parents=True, exist_ok=False)
@@ -122,6 +150,7 @@ def run(args):
         Path('astronomix/option_classes/simulation_config.py'), Path('astronomix/option_classes/simulation_params.py'),
         Path('experiments/shock/analyze_state.py'), Path('experiments/wind_bubble/run_online_bubble.py'),
         Path('experiments/wind_bubble/run_two_bubbles.py'), Path('experiments/wind_bubble/sparse_surfaces.py'),
+        Path('experiments/turbulence/verification.py'), Path('experiments/turbulence/audit_pilot_comparison.py'),
         *Path('astronomix/_modules/_turbulence_driving').glob('*'),
         *Path('astronomix/_physics_modules/_shock_finder').glob('*.py')]
     fingerprints = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources if p.is_file()}
@@ -133,7 +162,8 @@ def run(args):
     helper = get_helper_data(base)
     config = base._replace(return_snapshots=False, activate_snapshot_callback=True)
     analysis = config._replace(activate_snapshot_callback=False)
-    online = reference = None
+    online = reference = replay = replay_repeat = None
+    equivalence = None
 
     def payload(physical):
         return (flow_summary(physical, base, params, rv),
@@ -142,11 +172,16 @@ def run(args):
             physical[rv.pressure_index, :, :, args.num_cells//2])
 
     def callback(time, padded, registry):
-        jax.debug.callback(online.receive, time, *payload(_unpad(padded, config)), ordered=True)
+        physical = _unpad(padded, config)
+        if args.audit_verification:
+            jax.debug.callback(online.receive_snapshot, time, physical, *payload(physical), ordered=True)
+        else:
+            jax.debug.callback(online.receive, time, *payload(physical), ordered=True)
 
     try:
         centers = np.asarray(helper.geometric_centers)
-        online = PilotWriter(args.output_dir/'online', centers, config.grid_spacing)
+        online = PilotWriter(args.output_dir/'online', centers, config.grid_spacing,
+                             capture_states=args.audit_verification)
         final = time_integration(state, config, params, rv, snapshot_callable=callback)
         jax.block_until_ready(final); jax.effects_barrier(); online.close()
         np.testing.assert_allclose([r['time'] for r in online.flow], params.snapshot_timepoints, rtol=0, atol=1e-6)
@@ -155,22 +190,42 @@ def run(args):
             raise AssertionError(f'Periodic mass drift exceeds tolerance: {mass_error}')
         if online.flow[-1]['kinetic_energy'] <= 0:
             raise AssertionError('No driven motion developed.')
-        checks = dict(passed=True, mass_relative_error=mass_error, finite_positive_flow=True,
+        checks = dict(passed=True, scope='Flow health only; strict agreement is recorded in equivalence.json.',
+                      mass_relative_error=mass_error, finite_positive_flow=True,
                       driven_motion_present=True, events=len(online.flow))
         if args.verify_offline:
             stored = time_integration(state, base, params, rv)
             jax.block_until_ready(stored)
-            reference = PilotWriter(args.output_dir/'offline_reference', centers, config.grid_spacing)
+            reference = PilotWriter(args.output_dir/'offline_reference', centers, config.grid_spacing,
+                                    capture_states=args.audit_verification)
             compiled = jax.jit(payload)
             for time, physical in zip(np.asarray(stored.time_points), stored.states):
-                reference.receive(time, *compiled(physical))
+                if args.audit_verification:
+                    reference.receive_snapshot(time, physical, *compiled(physical))
+                else:
+                    reference.receive(time, *compiled(physical))
             reference.close()
-            equivalence = compare_outputs(online.primary, reference.primary)
-            for a, b in zip(online.flow, reference.flow):
-                np.testing.assert_allclose(list(a.values()), list(b.values()), rtol=1e-6, atol=1e-8)
-            np.testing.assert_allclose(final, stored.final_state, rtol=1e-6, atol=1e-8)
-            equivalence.update(flow_histories_match=True, final_gas_state_matches=True,
-                final_gas_state_exact=bool(np.array_equal(np.asarray(final), np.asarray(stored.final_state))))
+            if args.audit_verification:
+                from experiments.turbulence.verification import full_verification
+                replay = PilotWriter(args.output_dir/'same_state_reference', centers, config.grid_spacing)
+                replay_repeat = PilotWriter(args.output_dir/'same_state_repeat', centers, config.grid_spacing)
+                for time, physical in zip([r['time'] for r in online.flow], online.states):
+                    replay.receive_replay(time, physical, *compiled(jnp.asarray(physical)))
+                    replay_repeat.receive_replay(time, physical, *compiled(jnp.asarray(physical)))
+                replay.close(); replay_repeat.close()
+                print('Checking a second stored-state solver run with the same compiled setup...', flush=True)
+                stored_repeat = time_integration(state, base, params, rv)
+                jax.block_until_ready(stored_repeat)
+                variables = ['density', 'velocity_x', 'velocity_y', 'velocity_z', 'pressure']
+                equivalence = full_verification(args.output_dir, online, reference, replay, replay_repeat,
+                    stored, stored_repeat, np.asarray(final), variables)
+            else:
+                equivalence = compare_outputs(online.primary, reference.primary)
+                for a, b in zip(online.flow, reference.flow):
+                    np.testing.assert_allclose(list(a.values()), list(b.values()), rtol=1e-6, atol=1e-8)
+                np.testing.assert_allclose(final, stored.final_state, rtol=1e-6, atol=1e-8)
+                equivalence.update(flow_histories_match=True, final_gas_state_matches=True,
+                    final_gas_state_exact=bool(np.array_equal(np.asarray(final), np.asarray(stored.final_state))))
             (args.output_dir/'equivalence.json').write_text(json.dumps(equivalence, indent=2)+'\n')
         for name, expected in fingerprints.items():
             if hashlib.sha256(Path(name).read_bytes()).hexdigest() != expected:
@@ -178,10 +233,13 @@ def run(args):
         (args.output_dir/'checks.json').write_text(json.dumps(checks, indent=2)+'\n')
         metadata.update(status='complete', actual_times=[r['time'] for r in online.flow],
                         final_flow=online.flow[-1], source_files_unchanged=True)
+        if equivalence is not None and not equivalence['passed']:
+            print(json.dumps(equivalence, indent=2), flush=True)
+            raise AssertionError('Strict equivalence failed; all checks were saved in verification_detailed.json.')
     except Exception as exc:
         metadata.update(status='failed', error=str(exc)); raise
     finally:
-        for writer in (online, reference):
+        for writer in (online, reference, replay, replay_repeat):
             if writer is not None: writer.close()
         meta_path.write_text(json.dumps(metadata, indent=2)+'\n')
     print(json.dumps(checks, indent=2))
@@ -198,6 +256,8 @@ def argument_parser():
     parser.add_argument('--pressure', type=float, default=.05)
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--verify-offline', action='store_true')
+    parser.add_argument('--audit-verification', action='store_true',
+                        help='Save small validation states and separate evolution, identical-input analysis and repeatability checks.')
     parser.add_argument('--preflight-only', action='store_true')
     parser.add_argument('--require-gpu', action='store_true')
     parser.add_argument('--output-dir', type=Path, default=Path('outputs/hydro_turbulence_pilot_n032'))

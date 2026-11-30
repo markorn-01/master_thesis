@@ -1,0 +1,6 @@
+time,surface_cells_all,surface_cells_outside_injection,mach_valid_count,mach_invalid_count,mach_underflow,mach_overflow,mach_p16,mach_median,mach_p84,density_jump_valid_count,density_jump_invalid_count,density_jump_underflow,density_jump_overflow,density_jump_p16,density_jump_median,density_jump_p84,sample_positions_unknown,upstream_inside_any_source,downstream_inside_any_source,minimum_surface_boundary_clearance
+0.0,0,0,0,0,0,0,nan,nan,nan,0,0,0,0,nan,nan,nan,0,0,0,nan
+0.02500000037252903,0,0,0,0,0,0,nan,nan,nan,0,0,0,0,nan,nan,nan,0,0,0,nan
+0.05000000074505806,0,0,0,0,0,0,nan,nan,nan,0,0,0,0,nan,nan,nan,0,0,0,nan
+0.07500000298023224,95,95,95,0,0,0,1.4312559270858765,1.5590667724609375,1.7008386516571044,95,0,0,0,1.5505665016174317,1.7439241409301758,1.9869941043853758,0,0,0,0.08213621377944946
+0.10000000149011612,539,539,539,0,0,0,1.4512865734100342,1.6979259252548218,2.0685031414031982,539,0,0,0,1.5428249406814576,1.8582658767700195,2.308086204528808,0,0,0,0.06292742490768433
