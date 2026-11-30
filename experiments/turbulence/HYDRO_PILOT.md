@@ -310,3 +310,66 @@ Local 16³ CPU controls pass for both settings, with 235 saved-field comparisons
 and exact final gas states. This verifies the paired workflow on CPU; it does
 not establish that the candidate removes the GPU mismatch. Artifacts are in
 `outputs/hydro_driving_boundary_cpu_n016/`.
+
+## Separate hydro evolution from analysis
+
+The paired 32³ GPU boundary test failed in both cases. Readback found the same
+23 failed fields, identical online final hashes across control/candidate, and
+identical offline final hashes across control/candidate. All saved fields are
+also exact across cases within each workflow. The barrier is not an observed
+fix and stays disabled.
+
+The next opt-in runner is `experiments.turbulence.run_separated_pilot`. It
+compiles one hydro-advance executable without analysis, observers or snapshot
+buffers. The host calls that executable to reach each analysis time, then calls
+a separately compiled version of the same single-state analyzer. Both online
+and retained-state reference runs reuse the same hydro executable. Online
+analysis occurs between intervals; the reference retains states in device memory
+and analyzes them after evolution. Compact files are written in both cases.
+
+The entire padded `LoopState` is preserved on device between intervals, including
+the OU phases, pattern index, random key and amplitude state. It is initialized
+once per realization; it must not be reconstructed from just the gas state.
+Absolute simulation time is carried between calls. This experimental helper
+uses the existing integrator core and is in-memory continuation, not a port of
+the public disk/restart interface. It supports the fresh, source-free, adaptive
+hydro pilot only. It rejects the step observer and barrier candidates.
+
+Normal mode records actual times, compact products, final full-state agreement,
+event-level driving-carry agreement and per-interval iteration counts. It does
+not capture complete intermediate online states. Optional `--audit-verification`
+adds event-state capture, identical-input analyzer replays and a repeated
+retained-state run, outside the already compiled hydro executable. It adds no
+per-step recording. CPU audit and compact outputs match exactly for all saved
+fields in the 16³ check. Forty-nine relevant tests pass, including a deliberate
+reseed error, a zero-driving control and continuation compatibility with the
+existing solver in double precision before the first OU pattern switch.
+
+This changes dispatch and compilation boundaries. It is not guaranteed to
+reproduce the old whole-program trajectory bit-for-bit: an 8³ float32 probe
+showed small differences beyond the old strict policy, and a double-precision
+probe diverged near an OU pattern switch (recorded in the CPU audit artifacts).
+Neither is relabeled an equivalence pass. No forcing equation or threshold was
+changed. Equal seed values alone do not establish equal finite-precision
+stochastic trajectories across different clocks/compiled programs.
+
+Sharing an executable is intentional execution/data-handling validation; it is
+not independent validation of hydro physics. The old failed results remain
+failed. The unsplit dt_max behavior, nonwrapping shock-finder limitation and
+short startup scope remain. Host dispatch/synchronization introduces a new cost
+that needs fresh measurement; previous benchmark timings do not cover this mode.
+Neither performance nor stationary turbulence is established by this check.
+
+After selecting a free GPU, test the normal compact mode first:
+
+```sh
+"$THESIS_PY" -m experiments.turbulence.run_separated_pilot \
+  --num-cells 32 --num-analysis 5 --t-end 0.10 \
+  --verify-offline --require-gpu \
+  --output-dir outputs/hydro_separated_compact_iwr_n032
+
+cat outputs/hydro_separated_compact_iwr_n032/equivalence.json
+```
+
+If the compact check fails, keep its detailed report; do not enable extra
+recording and present that result as a fix to compact execution.
