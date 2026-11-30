@@ -46,12 +46,20 @@ facilities; their presence is not evidence of adapter validation.
 
 `run_hydro_pilot` starts a unit periodic box with density 1, pressure 0.05,
 zero velocity, gamma=5/3, no winds and no magnetic field. Defaults are 32³,
-five events over t=0–0.10, dt_max=0.005, driving velocity parameter 2,
+five events over t=0–0.10, configured dt_max=0.005, driving velocity parameter 2,
 seed 42, amplitude factor 1 and no automatic amplitude adjustment. This
 velocity parameter does not guarantee the achieved speed or Mach number.
 An adiabatic box heats as energy is injected, so its sound speed can evolve.
 The nominal driving turnover time is 0.25; this is a short startup test,
 not a stationary turbulent state or turbulence-scaling experiment.
+
+The per-step trace subsequently exposed that the current unsplit FV CFL branch
+does not apply `params.dt_max` (the split branch applies it conditionally).
+Consequently the configured value above is not an enforced step bound in this
+pilot. The separate driving half-interval cap, CFL and analysis schedule still
+limit steps. The 16³ CPU trace starts with dt=0.0125. This behavior is preserved
+for the paired diagnostic, not silently corrected while comparing the previous
+setup. Trace reports include observed maximum dt separately from the setting.
 
 The writer reuses primary surface catalogs, histograms and density/pressure
 slices with an explicitly empty source list. No central injection sphere is
@@ -211,3 +219,49 @@ cat outputs/hydro_turbulence_verification_iwr_n032/equivalence.json
 Read `evolving_states_match` and `identical_input_analysis_matches` separately,
 then the two repeatability flags and `findings`. A false overall result is a
 diagnostic outcome, not permission to relax the policy automatically.
+
+## Per-step evolution trace
+
+The copied GPU audit establishes different evolving inputs and matching analysis
+of identical inputs. It does not record intermediate step clocks or driver state.
+Use `--trace-evolution` with `--verify-offline --audit-verification` for the next
+bounded diagnostic (at most 32³ and nine events).
+
+An optional `step_observer` in the in-memory time integrator records, after each
+step, the actual start/end time, dt, OU pattern index, complete OU phases, driving
+key and amplitude, and unpadded gas arrays immediately after hydro and after the
+driving kick. The same observer is used for online and stored-state evolution,
+including the stored-state repeat. Ordered callbacks are synchronized before
+switching output directories. Without the observer, no per-step recording is
+added. No driving, hydro, shock-finding equation, or tolerance is changed.
+
+`step_trace/<workflow>/steps.csv` is a readable timestep history. Associated
+`step_*.npz` files retain the actual arrays, with hashes in
+`step_trace/manifest.json`. `step_trace_comparison.json` records schedule, pattern,
+driving-state, post-hydro and post-kick agreement separately, including the first
+nonexact step and the first step that fails the original tolerance. Step counts
+are also checked against the stored integrator iteration counts. The existing
+`equivalence.json` keeps its strict comparisons and includes a trace summary;
+its `passed` flag remains the existing state/product acceptance result.
+
+This observer changes the compiled recording graph. A passing trace cannot make
+the earlier uninstrumented run pass, and a first differing substep does not by
+itself identify a compiler optimization. In particular, equal event times do not
+prove equal intermediate timesteps, and equal OU indices do not prove equal OU
+phases or gas updates. The separate checks distinguish these possibilities.
+
+This is a short diagnostic, not a benchmark. It transfers and saves complete
+gas arrays each step, so its runtime, memory and disk usage must be excluded from
+compact-output and performance claims. Use a fresh output directory:
+
+```sh
+"$THESIS_PY" -m experiments.turbulence.run_hydro_pilot \
+  --num-cells 32 --num-analysis 5 --t-end 0.10 \
+  --verify-offline --audit-verification --trace-evolution --require-gpu \
+  --output-dir outputs/hydro_turbulence_step_trace_iwr_n032
+
+cat outputs/hydro_turbulence_step_trace_iwr_n032/equivalence.json
+```
+
+The comparison files are saved before the final strict assertion. Keep failed
+runs as evidence and inspect their trace rather than relaxing tolerances.

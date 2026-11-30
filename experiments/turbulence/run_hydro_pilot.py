@@ -47,6 +47,8 @@ def validate_args(args):
     if getattr(args, 'audit_verification', False) and (
             not args.verify_offline or args.num_cells > 32 or args.num_analysis > 9):
         raise ValueError('Verification audit requires --verify-offline, at most 32 cubed and nine events.')
+    if getattr(args, 'trace_evolution', False) and not getattr(args, 'audit_verification', False):
+        raise ValueError('Evolution tracing requires --audit-verification.')
 
 
 def build_problem(args):
@@ -143,14 +145,18 @@ def run(args):
         verification_only_full_state_capture=args.audit_verification,
         stored_solver_repetitions=(2 if args.audit_verification else 1) if args.verify_offline else 0,
         analyzer_replays_of_identical_online_states=2 if args.audit_verification else 0)
+    plan.update(validation_step_trace=args.trace_evolution, solver_split=base.split,
+                max_adaptive_timestep_option=base.use_max_adaptive_timestep)
     if args.preflight_only:
         print(json.dumps(plan, indent=2)); return plan
     args.output_dir.mkdir(parents=True, exist_ok=False)
     sources = [Path(__file__), Path('astronomix/time_stepping/time_integration.py'),
+        Path('astronomix/_finite_volume/_timestep_estimation/_timestep_estimator.py'),
         Path('astronomix/option_classes/simulation_config.py'), Path('astronomix/option_classes/simulation_params.py'),
         Path('experiments/shock/analyze_state.py'), Path('experiments/wind_bubble/run_online_bubble.py'),
         Path('experiments/wind_bubble/run_two_bubbles.py'), Path('experiments/wind_bubble/sparse_surfaces.py'),
         Path('experiments/turbulence/verification.py'), Path('experiments/turbulence/audit_pilot_comparison.py'),
+        Path('experiments/turbulence/step_trace.py'),
         *Path('astronomix/_modules/_turbulence_driving').glob('*'),
         *Path('astronomix/_physics_modules/_shock_finder').glob('*.py')]
     fingerprints = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources if p.is_file()}
@@ -164,6 +170,16 @@ def run(args):
     analysis = config._replace(activate_snapshot_callback=False)
     online = reference = replay = replay_repeat = None
     equivalence = None
+    trace = None
+    observer = None
+    if args.trace_evolution:
+        from experiments.turbulence.step_trace import StepTrace
+        trace = StepTrace(args.output_dir)
+
+        def observer(time, dt, driving, hydro, driven):
+            jax.debug.callback(trace.receive, time, time+dt, dt, driving.step,
+                driving.ou_phases, jax.random.key_data(driving.key), driving.amplitude_adjustment,
+                _unpad(hydro, config), _unpad(driven, config), ordered=True)
 
     def payload(physical):
         return (flow_summary(physical, base, params, rv),
@@ -182,7 +198,10 @@ def run(args):
         centers = np.asarray(helper.geometric_centers)
         online = PilotWriter(args.output_dir/'online', centers, config.grid_spacing,
                              capture_states=args.audit_verification)
-        final = time_integration(state, config, params, rv, snapshot_callable=callback)
+        if trace is not None:
+            trace.begin('online')
+        final = time_integration(state, config, params, rv, snapshot_callable=callback,
+                                 step_observer=observer)
         jax.block_until_ready(final); jax.effects_barrier(); online.close()
         np.testing.assert_allclose([r['time'] for r in online.flow], params.snapshot_timepoints, rtol=0, atol=1e-6)
         mass_error = max(abs(r['mass']/online.flow[0]['mass']-1) for r in online.flow)
@@ -194,8 +213,10 @@ def run(args):
                       mass_relative_error=mass_error, finite_positive_flow=True,
                       driven_motion_present=True, events=len(online.flow))
         if args.verify_offline:
-            stored = time_integration(state, base, params, rv)
-            jax.block_until_ready(stored)
+            if trace is not None:
+                trace.begin('offline_reference')
+            stored = time_integration(state, base, params, rv, step_observer=observer)
+            jax.block_until_ready(stored); jax.effects_barrier()
             reference = PilotWriter(args.output_dir/'offline_reference', centers, config.grid_spacing,
                                     capture_states=args.audit_verification)
             compiled = jax.jit(payload)
@@ -214,11 +235,20 @@ def run(args):
                     replay_repeat.receive_replay(time, physical, *compiled(jnp.asarray(physical)))
                 replay.close(); replay_repeat.close()
                 print('Checking a second stored-state solver run with the same compiled setup...', flush=True)
-                stored_repeat = time_integration(state, base, params, rv)
-                jax.block_until_ready(stored_repeat)
+                if trace is not None:
+                    trace.begin('stored_repeat')
+                stored_repeat = time_integration(state, base, params, rv, step_observer=observer)
+                jax.block_until_ready(stored_repeat); jax.effects_barrier()
                 variables = ['density', 'velocity_x', 'velocity_y', 'velocity_z', 'pressure']
                 equivalence = full_verification(args.output_dir, online, reference, replay, replay_repeat,
                     stored, stored_repeat, np.asarray(final), variables)
+                if trace is not None:
+                    from experiments.turbulence.step_trace import finish_trace
+                    trace_report = finish_trace(args.output_dir, trace,
+                                                (stored.num_iterations,stored_repeat.num_iterations))
+                    comparison = trace_report['independent_workflows']
+                    equivalence['step_trace'] = {k:v for k,v in comparison.items() if k!='steps'}
+                    equivalence['observed_step_counts'] = trace_report['step_counts']
             else:
                 equivalence = compare_outputs(online.primary, reference.primary)
                 for a, b in zip(online.flow, reference.flow):
@@ -239,6 +269,8 @@ def run(args):
     except Exception as exc:
         metadata.update(status='failed', error=str(exc)); raise
     finally:
+        if trace is not None:
+            trace.close()
         for writer in (online, reference, replay, replay_repeat):
             if writer is not None: writer.close()
         meta_path.write_text(json.dumps(metadata, indent=2)+'\n')
@@ -258,6 +290,8 @@ def argument_parser():
     parser.add_argument('--verify-offline', action='store_true')
     parser.add_argument('--audit-verification', action='store_true',
                         help='Save small validation states and separate evolution, identical-input analysis and repeatability checks.')
+    parser.add_argument('--trace-evolution', action='store_true',
+                        help='Validation-only per-step clocks, driving state, and gas before/after the driving kick; requires audit verification.')
     parser.add_argument('--preflight-only', action='store_true')
     parser.add_argument('--require-gpu', action='store_true')
     parser.add_argument('--output-dir', type=Path, default=Path('outputs/hydro_turbulence_pilot_n032'))
