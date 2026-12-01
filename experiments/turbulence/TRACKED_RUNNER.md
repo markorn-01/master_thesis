@@ -131,3 +131,11 @@ output. All fields retain the same meanings as the checked periodic replay.
 Per-group power, accumulated measured dissipated energy, delayed periodic
 support, improved object separation, mesh rendering and stationary-turbulence
 validation are not added by this connection.
+
+## Full-interval validation preparation
+
+The subsequent 81-event live-tracking experiment through t=0.50 and its
+saved-record animation are described in [ONLINE_LONG_RUN.md](ONLINE_LONG_RUN.md).
+The prepared physical settings and schedule match the earlier untracked
+81-event cadence run. The new visualization has been checked on the accepted
+25-event GPU32 output; the longer tracked GPU run remains pending.
