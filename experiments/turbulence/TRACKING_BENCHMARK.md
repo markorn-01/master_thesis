@@ -40,6 +40,11 @@ segments before a new GPU benchmark can establish any workflow speedup.
 
 ## The comparison
 
+The first opt-in batched-support candidate has now passed the frozen-reference
+saved-data check described in [BATCHED_SUPPORT.md](BATCHED_SUPPORT.md), with a
+4.13× local host tracker speedup. It is not selected by this benchmark yet;
+the recorded GPU result still describes the reference implementation.
+
 `benchmark_tracking.py` compares two complete workflows:
 
 1. **diagnostics:** evolve the periodic turbulent gas and write the established

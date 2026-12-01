@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "events": 81,
+  "adjacent_gate_records": 160,
+  "default_versus_frozen": {
+    "events": 81,
+    "complete_records_exact": 81,
+    "maximum_candidate_score_roundoff": 0.0,
+    "decisions_ids_statistics_exact": true,
+    "partitions_exact": true
+  },
+  "batched_versus_frozen": {
+    "events": 81,
+    "complete_records_exact": 81,
+    "maximum_candidate_score_roundoff": 0.0,
+    "decisions_ids_statistics_exact": true,
+    "partitions_exact": true
+  },
+  "final_counters_exact": true,
+  "group_observations": 144,
+  "segment_count": 54,
+  "tracking_relationships": 108,
+  "timing_repeats": 3,
+  "timing_order": [
+    "reference",
+    "batched",
+    "batched",
+    "reference",
+    "reference",
+    "batched"
+  ],
+  "host_tracker_seconds": {
+    "reference": [
+      18.929409664997365,
+      19.700774963013828,
+      18.85939758119639
+    ],
+    "batched": [
+      4.577967632678337,
+      4.614002662769053,
+      4.4747062068781815
+    ]
+  },
+  "host_median_seconds": {
+    "reference": 18.929409664997365,
+    "batched": 4.577967632678337
+  },
+  "local_host_tracker_speedup": 4.134893730981388,
+  "hostname": "Minhs-MacBook-Pro.local",
+  "python": "3.10.20",
+  "numpy": "2.2.5",
+  "recorded_reference_commit": "fa7a54089cd1528fa801e78468a6e3b4c42a3c8c",
+  "reference_source_sha256": {
+    "experiments/astrolink/event_tracking.py": "d17a9482a83b4a0b91ca36a3a43d78d4e94730af61f22903d659af35a09d168a",
+    "experiments/astrolink/expanded_event_tracking.py": "f9809aaf517ce43e244745be5ef6b799bb40b7acf98d72fb216771cf0ededcad"
+  },
+  "benchmark_sha256": "6636b8b1030a636e6db4a3fffbd56d0d86c98869c43ad5523751627477c47e5b",
+  "source_sha256": {
+    "/Users/minhn/Documents/Heidelberg University/fifth_semester/Thesis/master_thesis/experiments/turbulence/check_batched_support.py": "7d3d5cb8c97563d5711e5f81899e1dabd6cc46c25d2b3b2334da58107100a405",
+    "experiments/turbulence/batched_support.py": "189b6f562285c5a95a2fbe7f2ab023e3fbf11e57c24b5d79817bbcbe8caba1f7",
+    "experiments/astrolink/event_tracking.py": "f603862c865d903439333e5742c2d1b0ad1347c4369fcef43171acee73ceedda",
+    "experiments/astrolink/expanded_event_tracking.py": "2e38061cbb815e5e40c7387556e34ec991816e6b8ed203402b807987a6ba8601",
+    "tests/experiments/test_batched_periodic_support.py": "fd314c42cdeb4a863af000c36f3364ef6cec5fa66348afdbaf57741820facd1c"
+  },
+  "default_matcher_uses_batched_support": false,
+  "acceptance_rules_changed": false,
+  "gpu_workflow_speedup_measured": false,
+  "scope": "Uninstrumented host tracker push/finish on preloaded saved catalogs, excluding file reads/writes, hydro, device transfers and verification. Same warmup and alternating measured order. Historical code and GPU artifacts are preserved; not a new whole-workflow/GPU benchmark."
+}

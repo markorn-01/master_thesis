@@ -49,7 +49,7 @@ def select_events(candidates, parents, children, tie_tolerance=1e-8):
 
 def _event_candidates(pa,na,la,pb,nb,lb,gate,*,coverage=.5,exclusive_fraction=.1,
                       distance_weight=.25,max_partners=3,normal_angle=60.,tie_tolerance=1e-8,
-                      periodic_box=None):
+                      periodic_box=None,_support_builder=None):
     """Build the original candidates and reusable oriented point support.
 
     The expanded matcher extends these candidates using the same support,
@@ -68,17 +68,20 @@ def _event_candidates(pa,na,la,pb,nb,lb,gate,*,coverage=.5,exclusive_fraction=.1
     na/=np.linalg.norm(na,axis=1)[:,None];nb/=np.linalg.norm(nb,axis=1)[:,None]
     parents=sorted(map(int,np.unique(la[la>=0])));children=sorted(map(int,np.unique(lb[lb>=0])))
     sizes_p={p:int((la==p).sum()) for p in parents};sizes_c={c:int((lb==c).sum()) for c in children}
-    hits={};tree=cKDTree(pb) if box is None else cKDTree(np.mod(pb,box),boxsize=box)
-    for i in np.flatnonzero(la>=0):
-        near=np.asarray(tree.query_ball_point(pa[i] if box is None else np.mod(pa[i],box),gate),int)
-        if box is not None:near=np.sort(near)  # Stable row traversal across coordinate cuts.
-        near=near[(lb[near]>=0)&((nb[near]@na[i])>=np.cos(np.deg2rad(normal_angle)))]
-        distances=None if box is None else np.linalg.norm(minimum_image_displacement(pa[i]-pb[near],box),axis=1)
-        for number,j in enumerate(near):
-            key=(int(la[i]),int(lb[j]));a,b=hits.setdefault(key,({},{}))
-            distance=float(np.linalg.norm(pa[i]-pb[j])) if box is None else float(distances[number])
-            a[int(i)]=min(a.get(int(i),float('inf')),distance)
-            b[int(j)]=min(b.get(int(j),float('inf')),distance)
+    if _support_builder is not None:
+        hits=_support_builder(pa,na,la,pb,nb,lb,gate,normal_angle,box)
+    else:
+        hits={};tree=cKDTree(pb) if box is None else cKDTree(np.mod(pb,box),boxsize=box)
+        for i in np.flatnonzero(la>=0):
+            near=np.asarray(tree.query_ball_point(pa[i] if box is None else np.mod(pa[i],box),gate),int)
+            if box is not None:near=np.sort(near)  # Stable row traversal across coordinate cuts.
+            near=near[(lb[near]>=0)&((nb[near]@na[i])>=np.cos(np.deg2rad(normal_angle)))]
+            distances=None if box is None else np.linalg.norm(minimum_image_displacement(pa[i]-pb[near],box),axis=1)
+            for number,j in enumerate(near):
+                key=(int(la[i]),int(lb[j]));a,b=hits.setdefault(key,({},{}))
+                distance=float(np.linalg.norm(pa[i]-pb[j])) if box is None else float(distances[number])
+                a[int(i)]=min(a.get(int(i),float('inf')),distance)
+                b[int(j)]=min(b.get(int(j),float('inf')),distance)
     def support(p,c,side):return hits.get((p,c),({},{}))[side]
     candidates=[]
     def add(ps,cs,kind):
@@ -140,7 +143,7 @@ def _tracking_result(candidates,parents,children,parameters):
 
 def event_tracking(pa,na,la,pb,nb,lb,gate,*,coverage=.5,exclusive_fraction=.1,
                    distance_weight=.25,max_partners=3,normal_angle=60.,tie_tolerance=1e-8,
-                   periodic_box=None):
+                   periodic_box=None,_support_builder=None):
     """Build continuation/combination/separation hypotheses and optimize conflicts.
 
     A one-to-one candidate covers at least coverage of each group. For a
@@ -155,5 +158,6 @@ def event_tracking(pa,na,la,pb,nb,lb,gate,*,coverage=.5,exclusive_fraction=.1,
     candidates,parents,children,parameters,_,_,_=_event_candidates(
         pa,na,la,pb,nb,lb,gate,coverage=coverage,exclusive_fraction=exclusive_fraction,
         distance_weight=distance_weight,max_partners=max_partners,
-        normal_angle=normal_angle,tie_tolerance=tie_tolerance,periodic_box=periodic_box)
+        normal_angle=normal_angle,tie_tolerance=tie_tolerance,periodic_box=periodic_box,
+        _support_builder=_support_builder)
     return _tracking_result(candidates,parents,children,parameters)
