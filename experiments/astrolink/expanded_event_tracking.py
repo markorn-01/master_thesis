@@ -4,11 +4,11 @@ import numpy as np
 from experiments.astrolink.event_tracking import event_tracking,_event_candidates,_tracking_result
 
 
-def expanded_tracking(pa,na,la,pb,nb,lb,gate,*,max_partners=5):
+def expanded_tracking(pa,na,la,pb,nb,lb,gate,*,max_partners=5,periodic_box=None):
     if type(max_partners) is not int or max_partners not in (3,4,5):
         raise ValueError('This bounded experiment supports maximum arity 3, 4 or 5.')
-    if max_partners==3:return event_tracking(pa,na,la,pb,nb,lb,gate)
-    candidates,parents,children,p,hits,sizes_p,sizes_c=_event_candidates(pa,na,la,pb,nb,lb,gate)
+    if max_partners==3:return event_tracking(pa,na,la,pb,nb,lb,gate,periodic_box=periodic_box)
+    candidates,parents,children,p,hits,sizes_p,sizes_c=_event_candidates(pa,na,la,pb,nb,lb,gate,periodic_box=periodic_box)
     sizes=[sizes_p,sizes_c]
     def support(parent,child,side):return hits.get((parent,child),({},{}))[side]
     audits=[]

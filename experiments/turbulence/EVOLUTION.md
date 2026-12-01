@@ -165,4 +165,17 @@ tests pass. Group-colored spatial animations use frame-local size-rank colors,
 not temporal identities. At t=0.50, ordinary distances give 10 displayed groups
 and periodic distances give 4. At peak activity, the rule forms one large
 connected network, which must not be interpreted as one proven physical shock.
-Periodic temporal matching and the other tracking stages remain unported.
+Spatial grouping alone assigns no temporal relations. The adjacent-matching
+extension is described below; the remaining tracking stages are separate work.
+
+## Bounded periodic adjacent matching
+
+The adjacent-event matcher and maximum-five extension now accept explicit
+periodic geometry; see [`MATCHING.md`](MATCHING.md). Fifty-two focused/legacy
+tests, 35 saved-data translation checks and seven all-pairs support checks pass.
+At the original physical gates, five continuation decisions agree across both
+gates and twelve additional decisions pass the larger gate only. Unmatched
+groups remain explicit; persistent IDs are not assigned. The old delayed-motion
+stage rejects periodic results until it is ported. Spatial grouping plus
+adjacent matching should therefore not be described as a completed periodic
+temporal tracker.

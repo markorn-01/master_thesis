@@ -89,7 +89,11 @@ python -m experiments.turbulence.animate_groups \
   --fps 2 --output-dir outputs/periodic_group_animation_repeat
 ```
 
-No hydrodynamics, shock finding, sample properties, event times, smoothing or
-temporal association were changed. Periodic spatial grouping is now available
-explicitly; periodic temporal matching, delayed support, mesh reconstruction
-and per-group energy have not been ported or enabled by this step.
+No hydrodynamics, shock finding, sample properties, event times or smoothing
+were changed. Periodic spatial grouping is available explicitly. The adjacent
+temporal extension is described separately below; persistent IDs, delayed
+support, mesh reconstruction and per-group energy remain unported.
+
+Periodic adjacent-event matching is now available as a separate opt-in check;
+see [`MATCHING.md`](MATCHING.md). It does not yet enable persistent IDs or the
+full periodic streaming/delayed-support pipeline.
