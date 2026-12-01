@@ -1,0 +1,475 @@
+{
+  "copy_review_passed": true,
+  "run_commit": "4a4722eede675c08ff745ef9841a3a94c498fe53",
+  "backend": "gpu",
+  "saved_product_readback": {
+    "saved_products_pass_strict_policy": true,
+    "compared_fields": 980,
+    "structural_problems": 0,
+    "failed_fields": 0,
+    "histogram_and_discrete_fields_match": true,
+    "physics_or_tolerances_changed": false
+  },
+  "all_saved_fields_exact": true,
+  "source_checks": {
+    "experiments/turbulence/run_separated_pilot.py": true,
+    "experiments/turbulence/separate_evolution.py": true,
+    "experiments/shock/periodic.py": true,
+    "experiments/turbulence/run_hydro_pilot.py": true,
+    "experiments/turbulence/verification.py": true,
+    "experiments/turbulence/audit_pilot_comparison.py": true,
+    "astronomix/time_stepping/time_integration.py": true,
+    "astronomix/time_stepping/_time_loop.py": true,
+    "astronomix/_finite_volume/_timestep_estimation/_timestep_estimator.py": true,
+    "astronomix/option_classes/simulation_config.py": true,
+    "astronomix/option_classes/simulation_params.py": true,
+    "experiments/shock/analyze_state.py": true,
+    "experiments/wind_bubble/run_online_bubble.py": true,
+    "experiments/wind_bubble/run_two_bubbles.py": true,
+    "experiments/wind_bubble/sparse_surfaces.py": true,
+    "astronomix/_modules/_turbulence_driving/_turbulence_driving.py": true,
+    "astronomix/_modules/_turbulence_driving/_modes.py": true,
+    "astronomix/_modules/_turbulence_driving/__init__.py": true,
+    "astronomix/_modules/_turbulence_driving/LICENSE_Astronomix": true,
+    "astronomix/_modules/_turbulence_driving/_turbulence_driving_options.py": true,
+    "astronomix/_modules/_turbulence_driving/UPSTREAM.json": true,
+    "astronomix/_modules/_turbulence_driving/LICENSE_TurbGen": true,
+    "astronomix/_physics_modules/_shock_finder/_shock_zones.py": true,
+    "astronomix/_physics_modules/_shock_finder/_mhd_shock.py": true,
+    "astronomix/_physics_modules/_shock_finder/mhd_shock_finder.py": true,
+    "astronomix/_physics_modules/_shock_finder/_shock_surface.py": true,
+    "astronomix/_physics_modules/_shock_finder/_gradients.py": true,
+    "astronomix/_physics_modules/_shock_finder/_helpers.py": true,
+    "astronomix/_physics_modules/_shock_finder/_shock_mach.py": true,
+    "astronomix/_physics_modules/_shock_finder/__init__.py": true,
+    "astronomix/_physics_modules/_shock_finder/pfrommer_shock_finder.py": true,
+    "astronomix/_physics_modules/_shock_finder/_data_structures.py": true,
+    "astronomix/_physics_modules/_shock_finder/_energy_dissipation.py": true
+  },
+  "checked_source_files": 33,
+  "recorded_review_reproduced": true,
+  "review_input_hashes_match": true,
+  "solver_steps": 409,
+  "events": [
+    {
+      "event": 0,
+      "time": 0.0,
+      "surface_samples": 0,
+      "sampling_valid": 0,
+      "unknown_positions": 0,
+      "coordinates_passed": true,
+      "histograms_reconstructed": {
+        "mach": true,
+        "density_jump": true
+      }
+    },
+    {
+      "event": 1,
+      "time": 0.02500000037252903,
+      "surface_samples": 0,
+      "sampling_valid": 0,
+      "unknown_positions": 0,
+      "coordinates_passed": true,
+      "histograms_reconstructed": {
+        "mach": true,
+        "density_jump": true
+      }
+    },
+    {
+      "event": 2,
+      "time": 0.05000000074505806,
+      "surface_samples": 0,
+      "sampling_valid": 0,
+      "unknown_positions": 0,
+      "coordinates_passed": true,
+      "histograms_reconstructed": {
+        "mach": true,
+        "density_jump": true
+      }
+    },
+    {
+      "event": 3,
+      "time": 0.07500000298023224,
+      "surface_samples": 0,
+      "sampling_valid": 0,
+      "unknown_positions": 0,
+      "coordinates_passed": true,
+      "histograms_reconstructed": {
+        "mach": true,
+        "density_jump": true
+      }
+    },
+    {
+      "event": 4,
+      "time": 0.10000000149011612,
+      "surface_samples": 488,
+      "sampling_valid": 488,
+      "unknown_positions": 0,
+      "coordinates_passed": true,
+      "histograms_reconstructed": {
+        "mach": true,
+        "density_jump": true
+      }
+    },
+    {
+      "event": 5,
+      "time": 0.125,
+      "surface_samples": 2440,
+      "sampling_valid": 2440,
+      "unknown_positions": 0,
+      "coordinates_passed": true,
+      "histograms_reconstructed": {
+        "mach": true,
+        "density_jump": true
+      }
+    },
+    {
+      "event": 6,
+      "time": 0.15000000596046448,
+      "surface_samples": 4246,
+      "sampling_valid": 4246,
+      "unknown_positions": 0,
+      "coordinates_passed": true,
+      "histograms_reconstructed": {
+        "mach": true,
+        "density_jump": true
+      }
+    },
+    {
+      "event": 7,
+      "time": 0.17499999701976776,
+      "surface_samples": 5269,
+      "sampling_valid": 5259,
+      "unknown_positions": 0,
+      "coordinates_passed": true,
+      "histograms_reconstructed": {
+        "mach": true,
+        "density_jump": true
+      }
+    },
+    {
+      "event": 8,
+      "time": 0.20000000298023224,
+      "surface_samples": 5792,
+      "sampling_valid": 5787,
+      "unknown_positions": 0,
+      "coordinates_passed": true,
+      "histograms_reconstructed": {
+        "mach": true,
+        "density_jump": true
+      }
+    },
+    {
+      "event": 9,
+      "time": 0.22499999403953552,
+      "surface_samples": 6108,
+      "sampling_valid": 6104,
+      "unknown_positions": 0,
+      "coordinates_passed": true,
+      "histograms_reconstructed": {
+        "mach": true,
+        "density_jump": true
+      }
+    },
+    {
+      "event": 10,
+      "time": 0.25,
+      "surface_samples": 6272,
+      "sampling_valid": 6269,
+      "unknown_positions": 0,
+      "coordinates_passed": true,
+      "histograms_reconstructed": {
+        "mach": true,
+        "density_jump": true
+      }
+    },
+    {
+      "event": 11,
+      "time": 0.2750000059604645,
+      "surface_samples": 6087,
+      "sampling_valid": 6085,
+      "unknown_positions": 0,
+      "coordinates_passed": true,
+      "histograms_reconstructed": {
+        "mach": true,
+        "density_jump": true
+      }
+    },
+    {
+      "event": 12,
+      "time": 0.30000001192092896,
+      "surface_samples": 6078,
+      "sampling_valid": 6077,
+      "unknown_positions": 0,
+      "coordinates_passed": true,
+      "histograms_reconstructed": {
+        "mach": true,
+        "density_jump": true
+      }
+    },
+    {
+      "event": 13,
+      "time": 0.32499998807907104,
+      "surface_samples": 5934,
+      "sampling_valid": 5933,
+      "unknown_positions": 0,
+      "coordinates_passed": true,
+      "histograms_reconstructed": {
+        "mach": true,
+        "density_jump": true
+      }
+    },
+    {
+      "event": 14,
+      "time": 0.3499999940395355,
+      "surface_samples": 5509,
+      "sampling_valid": 5508,
+      "unknown_positions": 0,
+      "coordinates_passed": true,
+      "histograms_reconstructed": {
+        "mach": true,
+        "density_jump": true
+      }
+    },
+    {
+      "event": 15,
+      "time": 0.375,
+      "surface_samples": 5539,
+      "sampling_valid": 5537,
+      "unknown_positions": 0,
+      "coordinates_passed": true,
+      "histograms_reconstructed": {
+        "mach": true,
+        "density_jump": true
+      }
+    },
+    {
+      "event": 16,
+      "time": 0.4000000059604645,
+      "surface_samples": 5397,
+      "sampling_valid": 5396,
+      "unknown_positions": 0,
+      "coordinates_passed": true,
+      "histograms_reconstructed": {
+        "mach": true,
+        "density_jump": true
+      }
+    },
+    {
+      "event": 17,
+      "time": 0.42500001192092896,
+      "surface_samples": 4962,
+      "sampling_valid": 4962,
+      "unknown_positions": 0,
+      "coordinates_passed": true,
+      "histograms_reconstructed": {
+        "mach": true,
+        "density_jump": true
+      }
+    },
+    {
+      "event": 18,
+      "time": 0.44999998807907104,
+      "surface_samples": 4608,
+      "sampling_valid": 4608,
+      "unknown_positions": 0,
+      "coordinates_passed": true,
+      "histograms_reconstructed": {
+        "mach": true,
+        "density_jump": true
+      }
+    },
+    {
+      "event": 19,
+      "time": 0.4749999940395355,
+      "surface_samples": 4110,
+      "sampling_valid": 4110,
+      "unknown_positions": 0,
+      "coordinates_passed": true,
+      "histograms_reconstructed": {
+        "mach": true,
+        "density_jump": true
+      }
+    },
+    {
+      "event": 20,
+      "time": 0.5,
+      "surface_samples": 3790,
+      "sampling_valid": 3789,
+      "unknown_positions": 0,
+      "coordinates_passed": true,
+      "histograms_reconstructed": {
+        "mach": true,
+        "density_jump": true
+      }
+    }
+  ],
+  "findings": {
+    "kinetic_energy_initial": 0.0,
+    "kinetic_energy_final": 1.1838533878326416,
+    "internal_energy_initial": 0.75,
+    "internal_energy_final": 2.3605761528015137,
+    "gas_rms_local_mach_peak": {
+      "time": 0.25,
+      "value": 1.6686562299728394
+    },
+    "surface_sample_peak": {
+      "time": 0.25,
+      "value": 6272.0
+    },
+    "shock_mach_median_peak": {
+      "time": 0.20000000298023224,
+      "value": 2.6709845066070557
+    },
+    "density_jump_median_peak": {
+      "time": 0.20000000298023224,
+      "value": 3.5799782276153564
+    },
+    "final_surface_samples": 3790,
+    "final_valid_mach": 3789,
+    "final_mach_median": 1.8347138166427612,
+    "final_density_jump_median": 2.0183932781219482,
+    "density_min_over_run": 0.033513329923152924,
+    "density_max_over_run": 3.8644418716430664,
+    "pressure_min_over_run": 0.0019434354035183787
+  },
+  "recorded_final_gas_sha256": "d77a3c878d19f1fc847a9a63130c8e2caad697dce394f768724ccc48d0c53475",
+  "final_state_scope": "Exact final-state agreement recorded during the GPU run; full gas arrays were not saved, so no independent local full-state comparison is performed.",
+  "scope": "Copied-product and source integrity, local saved-field readback, histogram reconstruction and coordinate checks. No new hydro, stationarity or periodic tracking validation.",
+  "copied_files_sha256": {
+    "checks.json": "f66a387cdb4c757da235d15a8b75688f1f004f69ce67b1e56e944aedf938d82c",
+    "equivalence.json": "a2db416dbc45215de52ac817252f8b36f32fea1d7ae0558e36f8a343fb9ae9e5",
+    "metadata.json": "0adf41e5125ec024cb504b7a6d89c1c456a303a4623485f472a976b6a8991072",
+    "offline_reference/flow_history.csv": "bb18a1512939112d8b920be4ae93538cb66c8127306f4e095a4e1730882c313c",
+    "offline_reference/histograms_0000.npz": "48b98002aff33c99e83f9e54c77e15e88be70d26baea58be215950d465421c88",
+    "offline_reference/histograms_0001.npz": "3a56558f475d4beef0700eff0489a8c5438e297271cb83422d2fe91fc1a41930",
+    "offline_reference/histograms_0002.npz": "5208037f9bc31d9b7c4dfdd1c622dd9b848952bf91d26d126cffe08e1ac28801",
+    "offline_reference/histograms_0003.npz": "5705aa90750bdf771b941770387f57101476d620be349a459c8cef1d917550d1",
+    "offline_reference/histograms_0004.npz": "b44c942fdd999beec539d9e488b673ba4395d8ccc5761d29597fd7d71f1fdf9e",
+    "offline_reference/histograms_0005.npz": "e3061dddd63805994331fec16d84f6e7d59662a962234e3da5e1b4b91f91d674",
+    "offline_reference/histograms_0006.npz": "94ddfe5494d9d0a9bad0dcf8e02f83333bad0ea7e74c2aa26ab22098dd63681e",
+    "offline_reference/histograms_0007.npz": "90ce7d2e94afa417a04c878094ce7037cb44afbed8e62fa294f8e0cdc42e4e7a",
+    "offline_reference/histograms_0008.npz": "fcdb4b8f91d336911151010613200b620eb49d8a2c43ab5d4d7d87861d418b20",
+    "offline_reference/histograms_0009.npz": "90b4f508da792ad243a72a755903ea2abdd99f2f8400682b7f9924f03e3e246e",
+    "offline_reference/histograms_0010.npz": "7a30a07d22ab11d9486bb15fc4671f586a5862a8cd94cb98a777b2149420c504",
+    "offline_reference/histograms_0011.npz": "3632cabd4520faf713e26ae7bccda7ab2849c12880d536950019a7c86d1808e1",
+    "offline_reference/histograms_0012.npz": "f6dcfe6226ba5c4166cf4a315e8b14f66bb60782ab79bb123f51acfc025faa38",
+    "offline_reference/histograms_0013.npz": "ec2e5d20e8fb4633ffa716306ef7e1bad1e01771a6af473ea951113ba8beff8f",
+    "offline_reference/histograms_0014.npz": "a253f2dbe34294293acd4325e9d0f1264b056132014e291af0008ef6b82b5cef",
+    "offline_reference/histograms_0015.npz": "d8401c7bab23bc36d0a7afae862af46dae7171c29756b0f1adb8a9e12194f5c9",
+    "offline_reference/histograms_0016.npz": "7ea22a54e106dfba80ace4cf53f92e9d4e45766b5b691db73def889faccc2860",
+    "offline_reference/histograms_0017.npz": "cda6f3216eb149286000d5d04abff720bbb2737528a3e0ffbed69d1b76954f93",
+    "offline_reference/histograms_0018.npz": "d70e20d4e7d802fcdbb84779c28aad9b564a32a5722ae78c0dc659668e2a35ae",
+    "offline_reference/histograms_0019.npz": "ea2c565bc540156794109209aa893cac0db518186b3bef10780b1f58e8034081",
+    "offline_reference/histograms_0020.npz": "172d69cb496b913b4c0f1daf35eca562e0fedf65ccbdb2b15724654a468aba66",
+    "offline_reference/history.csv": "36189aa064382f29fc320f561f9e19d0fceba5c2151f75caf323da4636adffde",
+    "offline_reference/slice_0000.npz": "93194283671f0ac2fb971ba0d9a74292a9a036a9f20c5e051d70418d10a461d3",
+    "offline_reference/slice_0001.npz": "725ceade3965eb14e28a5b2bb394d7db423aac99efe65b7e325e14a37683f504",
+    "offline_reference/slice_0002.npz": "9c54349b18e17f19f7533eaa9a3801cabf0c6034006c50e451ca014d822cc474",
+    "offline_reference/slice_0003.npz": "e179e1bc8f89ad28d8d8b007205c56a25f663433ba7966683f7ba85cff49d3b6",
+    "offline_reference/slice_0004.npz": "037a8eb69e4ce3ba7225aa34f4c413afff9cc08b64a7cbb26f14c0ccc4132e96",
+    "offline_reference/slice_0005.npz": "4bcfb226e10798c2320d7545a97c087f2da686b9cd92a0c5c5323ebba69c22c2",
+    "offline_reference/slice_0006.npz": "79924fe025698f142e1b7f13e8e051f4a0526fa6cf5d7ea2ee87c00841e4d8fe",
+    "offline_reference/slice_0007.npz": "8052df455cbe995bd9fbc889ed0e2ab810d1428f6055b6b8bd768e46e19fe62a",
+    "offline_reference/slice_0008.npz": "90f86bcdecad5adeffd822d1cfc9b90fc762cb592e9f8fbd1cd31f9d7eac395a",
+    "offline_reference/slice_0009.npz": "d8dc0c3b7f1981a73d283b613b3362393a3029c8597a78f72344995ac68b659e",
+    "offline_reference/slice_0010.npz": "4d312dfbc4d7157b967d9895ebb916c8b3347bacf70f46b68adaf31848daa05a",
+    "offline_reference/slice_0011.npz": "7375891decfadd1a92e714e58e4c03a4aed9e938db666647db024ddae57066c2",
+    "offline_reference/slice_0012.npz": "509ffc01a4575f5125e13424c0460628bd1e3d7ae7e082617906f72f2a6bf25f",
+    "offline_reference/slice_0013.npz": "e5e0f9e8eca75cf6a85bf7b713af4f18dee56d4f7617f8493bc770299456d4fb",
+    "offline_reference/slice_0014.npz": "ad091168c9daeb37d462365f7c7fcaae12a38069015edb5b560befe89cdb990a",
+    "offline_reference/slice_0015.npz": "225aa77f5d8184eaa897577b2eb0d92208d528dff54cd1999cdb8506ceb8df6e",
+    "offline_reference/slice_0016.npz": "d057d9ce88cdc4e6bff7a57e5d37479e132c0271b6e8f89bbbde3a36c171d7c4",
+    "offline_reference/slice_0017.npz": "ab20fdf59c12c1e0a8a3f162d7ef5357095926e6c689c70212d123d2dccdf103",
+    "offline_reference/slice_0018.npz": "4e65254d3d3ee78ec8f356193f122d4189f76a6d71ff3d0cf53726e516f513e5",
+    "offline_reference/slice_0019.npz": "083e1be5674c1cf0e9ded0aba035eb0fba41c5098695b94c418d467c2a066ff0",
+    "offline_reference/slice_0020.npz": "0b7b7b30f6b74d5dab31448950212fcb1294b814c3365e8808fbeeb8958a3fec",
+    "offline_reference/surfaces_0000.npz": "1aa8a87a4af6e670432b1a233e798d9c99c744a699c42bfd545474389bb81dc1",
+    "offline_reference/surfaces_0001.npz": "20f294690179f55b848e1989da9e39aeac327e1f56bf5223aa2244bd9cd848f2",
+    "offline_reference/surfaces_0002.npz": "3004f9657fd9d9cba177f02878d589e81159de09ac9b0af8ab13ef9e4c7fa6f0",
+    "offline_reference/surfaces_0003.npz": "15a0e92632c005c8cd01b76421eb4a106804188ed36794f3698f50974d45380a",
+    "offline_reference/surfaces_0004.npz": "30b032eb5709e91e12d87c754a2b1766692125d2515a43a8808110eb51d14694",
+    "offline_reference/surfaces_0005.npz": "49d227e52c1236b4fa53e7e46f2f3bcc4a182a5ba5d54ce7ed049b27b35a24b7",
+    "offline_reference/surfaces_0006.npz": "82f64934ab25442b017b730d9c49672798802487432eed5559e3c0ce263b4b01",
+    "offline_reference/surfaces_0007.npz": "f0baefc6a624529cd8fbb2c27f57df2fcbf73095a4ce00c6c99b133cdaac61c4",
+    "offline_reference/surfaces_0008.npz": "bb011110ecb4c377c96f4b105a4894b55b7f11dd669deaa1d0a7b98ea6c3202f",
+    "offline_reference/surfaces_0009.npz": "40fee754db8f1ad97603f5f8d2643c974da03f6208b8c1fdd4bf3a3b81345292",
+    "offline_reference/surfaces_0010.npz": "e3945cf7b6c1a749d6140779f67f247e0fcaa3d4556765ad1454c34f66d6fc82",
+    "offline_reference/surfaces_0011.npz": "2afa247c35ec6453bcdff7bb49d1e1362ba0ba6fc0fc293be1097d35b9f8e9ed",
+    "offline_reference/surfaces_0012.npz": "ad1a4affc6e61e311edae325c9bdf10ea5c19c51c0d40b7e5402e05194a79ba4",
+    "offline_reference/surfaces_0013.npz": "9b1f9c921a1f0f14098b822462e1dc77368fb3d845415b2ed76c1af8559235ec",
+    "offline_reference/surfaces_0014.npz": "fc9cb4df9f26a729ad8e3470b12f7de550b1acd93f5dd9bbe233f31669a0cd86",
+    "offline_reference/surfaces_0015.npz": "c280e74a65a8bf2a2c7e8231dff91bd8872f8f5fcac7bf3b2af1dca3d4c5b21c",
+    "offline_reference/surfaces_0016.npz": "60e8918c8e1053739ead7a951fb8eaf52d2f47c1e5386a6977d2440da4a1d333",
+    "offline_reference/surfaces_0017.npz": "5b868c49b2c06ac84ca56ee22f4591ece5dbc4b2b681c371d83ca42f1c0398b6",
+    "offline_reference/surfaces_0018.npz": "f9bba925e63adc1809f44c774d66d746f61bb6316e250acf24dcbccd4181029a",
+    "offline_reference/surfaces_0019.npz": "ebad6cb3e6c4ddf29c88f488d406506688868f4874b642541c431d035bacf233",
+    "offline_reference/surfaces_0020.npz": "6dfbead797efbc6627c109860726ed76a2e2586f3545ef480ed579aa9f1f7e11",
+    "online/flow_history.csv": "bb18a1512939112d8b920be4ae93538cb66c8127306f4e095a4e1730882c313c",
+    "online/histograms_0000.npz": "48b98002aff33c99e83f9e54c77e15e88be70d26baea58be215950d465421c88",
+    "online/histograms_0001.npz": "3a56558f475d4beef0700eff0489a8c5438e297271cb83422d2fe91fc1a41930",
+    "online/histograms_0002.npz": "5208037f9bc31d9b7c4dfdd1c622dd9b848952bf91d26d126cffe08e1ac28801",
+    "online/histograms_0003.npz": "5705aa90750bdf771b941770387f57101476d620be349a459c8cef1d917550d1",
+    "online/histograms_0004.npz": "b44c942fdd999beec539d9e488b673ba4395d8ccc5761d29597fd7d71f1fdf9e",
+    "online/histograms_0005.npz": "e3061dddd63805994331fec16d84f6e7d59662a962234e3da5e1b4b91f91d674",
+    "online/histograms_0006.npz": "94ddfe5494d9d0a9bad0dcf8e02f83333bad0ea7e74c2aa26ab22098dd63681e",
+    "online/histograms_0007.npz": "90ce7d2e94afa417a04c878094ce7037cb44afbed8e62fa294f8e0cdc42e4e7a",
+    "online/histograms_0008.npz": "fcdb4b8f91d336911151010613200b620eb49d8a2c43ab5d4d7d87861d418b20",
+    "online/histograms_0009.npz": "90b4f508da792ad243a72a755903ea2abdd99f2f8400682b7f9924f03e3e246e",
+    "online/histograms_0010.npz": "7a30a07d22ab11d9486bb15fc4671f586a5862a8cd94cb98a777b2149420c504",
+    "online/histograms_0011.npz": "3632cabd4520faf713e26ae7bccda7ab2849c12880d536950019a7c86d1808e1",
+    "online/histograms_0012.npz": "f6dcfe6226ba5c4166cf4a315e8b14f66bb60782ab79bb123f51acfc025faa38",
+    "online/histograms_0013.npz": "ec2e5d20e8fb4633ffa716306ef7e1bad1e01771a6af473ea951113ba8beff8f",
+    "online/histograms_0014.npz": "a253f2dbe34294293acd4325e9d0f1264b056132014e291af0008ef6b82b5cef",
+    "online/histograms_0015.npz": "d8401c7bab23bc36d0a7afae862af46dae7171c29756b0f1adb8a9e12194f5c9",
+    "online/histograms_0016.npz": "7ea22a54e106dfba80ace4cf53f92e9d4e45766b5b691db73def889faccc2860",
+    "online/histograms_0017.npz": "cda6f3216eb149286000d5d04abff720bbb2737528a3e0ffbed69d1b76954f93",
+    "online/histograms_0018.npz": "d70e20d4e7d802fcdbb84779c28aad9b564a32a5722ae78c0dc659668e2a35ae",
+    "online/histograms_0019.npz": "ea2c565bc540156794109209aa893cac0db518186b3bef10780b1f58e8034081",
+    "online/histograms_0020.npz": "172d69cb496b913b4c0f1daf35eca562e0fedf65ccbdb2b15724654a468aba66",
+    "online/history.csv": "36189aa064382f29fc320f561f9e19d0fceba5c2151f75caf323da4636adffde",
+    "online/slice_0000.npz": "93194283671f0ac2fb971ba0d9a74292a9a036a9f20c5e051d70418d10a461d3",
+    "online/slice_0001.npz": "725ceade3965eb14e28a5b2bb394d7db423aac99efe65b7e325e14a37683f504",
+    "online/slice_0002.npz": "9c54349b18e17f19f7533eaa9a3801cabf0c6034006c50e451ca014d822cc474",
+    "online/slice_0003.npz": "e179e1bc8f89ad28d8d8b007205c56a25f663433ba7966683f7ba85cff49d3b6",
+    "online/slice_0004.npz": "037a8eb69e4ce3ba7225aa34f4c413afff9cc08b64a7cbb26f14c0ccc4132e96",
+    "online/slice_0005.npz": "4bcfb226e10798c2320d7545a97c087f2da686b9cd92a0c5c5323ebba69c22c2",
+    "online/slice_0006.npz": "79924fe025698f142e1b7f13e8e051f4a0526fa6cf5d7ea2ee87c00841e4d8fe",
+    "online/slice_0007.npz": "8052df455cbe995bd9fbc889ed0e2ab810d1428f6055b6b8bd768e46e19fe62a",
+    "online/slice_0008.npz": "90f86bcdecad5adeffd822d1cfc9b90fc762cb592e9f8fbd1cd31f9d7eac395a",
+    "online/slice_0009.npz": "d8dc0c3b7f1981a73d283b613b3362393a3029c8597a78f72344995ac68b659e",
+    "online/slice_0010.npz": "4d312dfbc4d7157b967d9895ebb916c8b3347bacf70f46b68adaf31848daa05a",
+    "online/slice_0011.npz": "7375891decfadd1a92e714e58e4c03a4aed9e938db666647db024ddae57066c2",
+    "online/slice_0012.npz": "509ffc01a4575f5125e13424c0460628bd1e3d7ae7e082617906f72f2a6bf25f",
+    "online/slice_0013.npz": "e5e0f9e8eca75cf6a85bf7b713af4f18dee56d4f7617f8493bc770299456d4fb",
+    "online/slice_0014.npz": "ad091168c9daeb37d462365f7c7fcaae12a38069015edb5b560befe89cdb990a",
+    "online/slice_0015.npz": "225aa77f5d8184eaa897577b2eb0d92208d528dff54cd1999cdb8506ceb8df6e",
+    "online/slice_0016.npz": "d057d9ce88cdc4e6bff7a57e5d37479e132c0271b6e8f89bbbde3a36c171d7c4",
+    "online/slice_0017.npz": "ab20fdf59c12c1e0a8a3f162d7ef5357095926e6c689c70212d123d2dccdf103",
+    "online/slice_0018.npz": "4e65254d3d3ee78ec8f356193f122d4189f76a6d71ff3d0cf53726e516f513e5",
+    "online/slice_0019.npz": "083e1be5674c1cf0e9ded0aba035eb0fba41c5098695b94c418d467c2a066ff0",
+    "online/slice_0020.npz": "0b7b7b30f6b74d5dab31448950212fcb1294b814c3365e8808fbeeb8958a3fec",
+    "online/surfaces_0000.npz": "06cef44e52bac42d342514609f38bd41bb4ed96f0c73e1bee221faee66b66717",
+    "online/surfaces_0001.npz": "f8d9891790e5e86f7218c10dfeeb085f1626e9a8cd312d6b51e8beab3f63acb2",
+    "online/surfaces_0002.npz": "1b1d370e004099bf8122fa5323c0f764d9b776b81a88e9a0d7c2a87318338854",
+    "online/surfaces_0003.npz": "514af7cf95c6cc2154442ff8cfa134aa64e31b2d74b8d29a357ed9e1f85f30c6",
+    "online/surfaces_0004.npz": "ccef9c9ad0ffd2083b5956976385ff424f189f6d19cf49013dbc899616bd98d4",
+    "online/surfaces_0005.npz": "96f4a975e50077bc7fb9fe3c565d2456056aa123f8fdc957c27f469af94b10b1",
+    "online/surfaces_0006.npz": "2275120fdc0126f6419960ae912fe4f46ff91f7af3d293c1040b7a805993cd06",
+    "online/surfaces_0007.npz": "2b920ccae969ed004076cd386fd6e59a46402f7fa3ffa1a65e45919a1966106b",
+    "online/surfaces_0008.npz": "f09dceb5efd98743664584ea8c0981a025209efc1af2f2877f5ecb5cf4e35a50",
+    "online/surfaces_0009.npz": "dc67e9faf9bda1f831c5c3eafd33dee88bfa97fc43e8cc564eb396e457cb4f10",
+    "online/surfaces_0010.npz": "56068756d23608661bbbd368b2c1e0cab5d1957ea21c101843b03ee18b180692",
+    "online/surfaces_0011.npz": "eed7deed4240df0b77213954c9741faed4f0adcb18d6ae4fdc8b99ebf119576e",
+    "online/surfaces_0012.npz": "9ed40b1a4296b145a69ce8f0892eec3f29e69617b6375d2f1c3e3ddba653885f",
+    "online/surfaces_0013.npz": "8360cc50cfbcb411015c118241b8be053536da127e88f3afbf13af32bbb775d0",
+    "online/surfaces_0014.npz": "7ab12e1f9ceb4b73dc19c05bd6c5e53e82447bcddc07f890e260baefc4e676de",
+    "online/surfaces_0015.npz": "dd4990a8ec4d741e91e621620b9dee0dab07a6e2d24cd86231649246653057be",
+    "online/surfaces_0016.npz": "e8b1c5b468d1ddba675544239e185773ad8b77a06d5a53adf59f100bb3b5068f",
+    "online/surfaces_0017.npz": "d24e1dc33f6d80083f58f7cdeb84790cc2dbb0148de804d38f8ebbc1a4d8ab38",
+    "online/surfaces_0018.npz": "ca2275e60ca1610a288b7f4d394f1890878b1a4ee06ee20d31ef52378759077e",
+    "online/surfaces_0019.npz": "d3e69e77b30082598763b05aedf9e88ed17e3b2801ff3eea4def7ee5530dd6f0",
+    "online/surfaces_0020.npz": "ccd2403fc410d6245efa4e195f516b9ff16394930aebb8790ae6095297d76482",
+    "verification_detailed.json": "44b84b5b5185e203e28715aa0cc8d5745ee93293332d679412bb03302ac20346"
+  }
+}

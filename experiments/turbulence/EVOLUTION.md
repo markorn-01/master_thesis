@@ -38,7 +38,8 @@ the t=0.10 GPU realization. Its 21-event CPU check passes all 980 saved-field
 comparisons (every saved field is exact), exact final gas/driving carry and 409
 matching solver steps. Maximum recorded relative mass error is about 5.48e-6,
 within the unchanged 1e-5 flow-health limit. No full intermediate online states
-were captured. GPU replication of this longer warmer control is still pending.
+were captured. GPU replication of this longer warmer control has now passed;
+the recorded result and local copy review are described below.
 
 ## Review figure
 
@@ -69,7 +70,7 @@ keeps increasing. This is measured evolution of an adiabatically heated box;
 it is not evidence of statistically stationary turbulence or the cause of
 every individual change in detection count.
 
-## Evidence and next GPU run
+## Evidence and GPU replication
 
 Curated reports, metadata and CSV histories are in
 `outputs/hydro_turbulence_extension_cpu/`. Complete raw CPU outputs are retained
@@ -102,3 +103,22 @@ cat outputs/hydro_turbulence_evolution_iwr_n032_t050_warm_control/equivalence.js
 Do not launch the original cold t=0.50 case as a validated long-run setup.
 Resolving its stability, periodic group tracking and performance measurement
 are separate outstanding tasks.
+
+The GPU run at revision `4a4722eede675c08ff745ef9841a3a94c498fe53` is recorded in
+`outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/`, with
+its overview in the corresponding `hydro_turbulence_evolution_review_...`
+directory. It passes all 980 saved-field comparisons, exact recorded final
+gas/driving carry and 409 matching steps. Local readback finds every saved
+field exactly equal, all 33 implementation fingerprints matching, canonical
+periodic coordinates and all histograms reconstructed from the sparse samples.
+The maximum mass-relative error over saved events is 5.96e-8. Complete
+intermediate online gas states remain unavailable.
+
+Measured GPU sample count peaks at 6272 at t=0.25 and ends at 3790. Median
+shock Mach peaks at about 2.671 at t=0.20 and falls to about 1.835 at t=0.50.
+The gas RMS local Mach peaks at about 1.669 at t=0.25 and ends at about 1.114,
+while internal gas energy rises from 0.750 to 2.361. These histories show
+evolution rather than established statistical stationarity. They do not prove
+physical shock completeness or identify the cause of each detection change.
+The next spatial review can use the saved density slices and surface catalogs
+without another simulation, before porting grouping/tracking across the seam.

@@ -528,3 +528,11 @@ The bounded extension and its stability controls are now documented in
 without shock analysis; a distinct warmer-pressure control completes to t=0.50
 on CPU. Use that document's explicit setup and validation scope rather than
 assuming the short startup pass establishes long-time gas stability.
+
+The distinct warmer 32³ control has also passed the 21-event t=0.50 GPU check
+and local copied-product review: all 980 saved fields match exactly, with exact
+recorded final gas/driving carry and 409 matching solver steps. Evidence is in
+`outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/` and its
+sibling evolution-review directory. The internal-energy increase and changing
+Mach/sample histories do not establish stationary turbulence; the cold-case
+instability and periodic grouping/tracking remain separate open work.
