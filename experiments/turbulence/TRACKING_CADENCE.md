@@ -72,9 +72,79 @@ every fourth event (six events). That smoke test compares 0.025 against 0.10,
 operation only. Its temporary products are under ignored
 `.codex-build/tracking_cadence_preflight_n032_final/`.
 
-The actual 81-event GPU experiment is still pending. No improvement conclusion
-has been obtained for that experiment. The frozen specification and preparation
-checks are in `outputs/hydro_tracking_cadence_preparation/`.
+The 81-event GPU experiment and local copy review have now completed, as
+reported below. The frozen specification and historical preparation checks
+remain in `outputs/hydro_tracking_cadence_preparation/`; their pending flags
+describe the preparation stage, not the current result.
+
+## GPU result and local copy review
+
+Data: `outputs/hydro_turbulence_cadence_iwr_n032_81events/`.
+Comparison: `outputs/hydro_turbulence_cadence_comparison_iwr_n032/`.
+The run used JAX 0.6.2, Python 3.12.16 and recorded revision
+`51214ee656169ad9f0885166e87d6e8c1c1b0422` on the GPU backend.
+
+All 3,680 saved online/offline fields pass the unchanged strict comparison;
+local copied-product readback finds every one exact. The recorded GPU
+verification reports exact final complete gas arrays and exact driving carry.
+Complete final and intermediate gas arrays are not retained for an independent
+local full-state comparison; the local review does not claim that check.
+
+| Measurement | All 81 events | Every fourth event (21) |
+| --- | ---: | ---: |
+| Event interval | 0.00625 | 0.025 |
+| Connections between common endpoint groups | 16 | 4 |
+| Common child-group observations connected | 16/36 (44.4%) | 4/36 (11.1%) |
+| Longest uninterrupted accepted segment duration | 0.375 | 0.050 |
+| Total group observations (different denominators) | 144 | 36 |
+| Inherited child observations (different denominators) | 90 | 4 |
+| Single-observation segments | 35 | 29 |
+| Shared geometric branch events | 3 | 0 |
+
+All four coarse endpoint pairs are also connected by dense uninterrupted
+chains. Dense sampling adds twelve endpoint pairs; there are no coarse-only
+pairs. No gate, normal, coverage, grouping or identity-inheritance threshold
+was changed. This supports a substantial cadence limitation under this fixed
+geometric method and realization. It does not show that an individual shock's
+physical identity is now correct, or that denser output solves every gap.
+
+The longest dense segment is T35, t=0.125–0.50: 61 observations joined by
+60 shared adjacent continuations. It contains 2,167–6,274 samples and accounts
+for about 90.1–100% of retained samples at each of those times. It therefore
+follows the dominant connected geometric network, which must not be called
+one independently validated physical shock. Smaller fragments remain difficult:
+35 of 54 dense segments have one observation, and the median duration among
+continued dense segments is only one short interval (about 0.00625).
+
+The three shared branches are geometric combinations at child events 18 and
+19 (t≈0.1125 and 0.11875). They stay explicit and start new child IDs. They do
+not establish physical shock mergers. No score-tied candidates occur in this
+saved realization. The absence of ties is not independent ancestry evidence.
+
+`local_review.json` records 468 input/source/product fingerprint checks,
+validation of all 81 periodic partitions, local recomputation of 200 gate
+results, exact segment graphs/summaries and reproduction of all 20 endpoint
+table rows. All accepted/ambiguous/unmatched decisions and coverage fractions
+reproduce. Of the 200 complete matcher records, 192 are fully exact; eight
+have only floating-point score/exclusion-gap differences, at most about
+3.56e-15. The existing reproduction comparison allows 1e-12; matcher acceptance
+and its 1e-8 score-tie rule are unchanged. The review maps only the recorded
+remote checkout prefix to the local checkout when checking source files; it
+does not edit the GPU manifests. The copied comparison figure was inspected.
+
+The top panel of `cadence_comparison.png` compares connections at identical
+endpoint times. Its lines connect count summaries, not physical shock
+trajectories. The middle and bottom panels show segment ID versus time for
+the two cadences. Horizontal runs indicate accepted continuation; isolated
+points have no accepted interval. Segment numbers are assigned independently
+between the two panels and should not be paired by their numerical values.
+
+Conclusion for the next implementation: retain the 0.00625 cadence for the
+next tracking review of this 32³ setup, while keeping short/unresolved
+histories explicit. The bounded cadence experiment is complete; it does not
+justify silently promoting gate-specific matches or claiming complete
+turbulent shock tracking. No additional hydro run is needed to review these
+histories and branches.
 
 ## Commands
 

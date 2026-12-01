@@ -192,3 +192,17 @@ unsupported intervals disconnected. Thirty-six focused/legacy tests pass;
 all 21 causal prefixes and original-row accounting checks pass. This adds a
 reviewable saved-data history, not complete physical shock tracking or a
 validated periodic online energy workflow.
+
+## Cadence sensitivity result
+
+The new warmer 32³ GPU sequence has 81 events at interval 0.00625. All 3,680
+saved online/offline field comparisons pass and are exact on local readback.
+Tracking all observations is compared with every fourth observation of this
+same trajectory, using identical spatial partitions at common times. There
+are 16 common-endpoint connections with dense sampling versus four with
+decimation, including all four coarse pairs and twelve additional dense pairs.
+The longest accepted span grows from about 0.050 to 0.375. This establishes
+cadence sensitivity under the fixed method; it does not establish physical
+shock identity. The long segment is the dominant connected network, while
+many small segments remain short. See [`TRACKING_CADENCE.md`](TRACKING_CADENCE.md)
+and the copied comparison's `local_review.json` for checks and limitations.

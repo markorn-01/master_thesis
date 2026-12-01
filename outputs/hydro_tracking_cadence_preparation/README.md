@@ -15,5 +15,9 @@ six-event subset, so its intervals are 0.025 and 0.10. It does not answer the
 proposed experiment's cadence question. Temporary complete smoke products
 remain under ignored `.codex-build/tracking_cadence_preflight_n032_final/`.
 
-Actual GPU simulation, equivalence verification and common-endpoint cadence
-comparison remain pending. No claim of improved physical tracking is made.
+At preparation time, GPU simulation and cadence comparison were pending. These
+historical flags in `verification.json` are preserved. The experiment is now
+complete and locally reviewed: see
+[`TRACKING_CADENCE.md`](../../experiments/turbulence/TRACKING_CADENCE.md)
+and `../hydro_turbulence_cadence_comparison_iwr_n032/local_review.json`.
+No claim of validated physical shock identities is made.

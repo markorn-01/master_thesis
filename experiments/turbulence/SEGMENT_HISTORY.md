@@ -124,6 +124,9 @@ The assembly is currently an offline consumer of saved associations. It does
 not connect the old nonperiodic delayed-support or streaming tracker to the
 turbulence runner, nor change the hydrodynamic solver or shock-finder physics.
 
-The next prepared experiment tests analysis cadence using one denser sequence
-and its every-fourth-event subset; see [`TRACKING_CADENCE.md`](TRACKING_CADENCE.md).
-The actual 81-event GPU run and its cadence conclusion are pending.
+The subsequent cadence experiment is complete; see
+[`TRACKING_CADENCE.md`](TRACKING_CADENCE.md). One 81-event GPU sequence and its
+every-fourth-event subset give 16 versus four connections between the same
+endpoint groups. The longest dense segment spans t=0.125–0.50 and follows the
+dominant connected network; it is not established physical shock identity.
+This separate new result does not replace the original 21-event evidence above.
