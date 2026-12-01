@@ -153,3 +153,16 @@ The renderer uses canonical periodic sample positions, draws no connecting
 edges and assigns no temporal identities. The next grouping work must use
 periodic neighbor distances before adapting the existing temporal tracker;
 this movie does not enable that functionality.
+
+## Periodic spatial grouping
+
+The next bounded step is now implemented and checked on the saved sequence;
+see [`GROUPING.md`](GROUPING.md). The existing signed-normal graph accepts an
+explicit periodic box while retaining its Euclidean default and frozen
+1.5-cell/60°/20-sample settings. All 105 translation checks pass, and independent
+all-pairs edge checks pass at t=0.10, 0.25 and 0.50. Twenty-seven focused/legacy
+tests pass. Group-colored spatial animations use frame-local size-rank colors,
+not temporal identities. At t=0.50, ordinary distances give 10 displayed groups
+and periodic distances give 4. At peak activity, the rule forms one large
+connected network, which must not be interpreted as one proven physical shock.
+Periodic temporal matching and the other tracking stages remain unported.
