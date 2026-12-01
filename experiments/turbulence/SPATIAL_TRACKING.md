@@ -112,3 +112,8 @@ python -m experiments.turbulence.animate_cadence_tracking \
 This completes the saved-data spatial review. It does not integrate a tracker
 into simulation execution or add periodic meshing, per-group power, energy
 integration, stationary-turbulence validation or physical shock identities.
+
+The next incremental replay milestone has now passed; see
+[`PERIODIC_STREAMING.md`](PERIODIC_STREAMING.md). The same partitions, IDs,
+branches and statistics are reproduced one event at a time. Connecting that
+tracker to the turbulence runner remains a separate next step.
