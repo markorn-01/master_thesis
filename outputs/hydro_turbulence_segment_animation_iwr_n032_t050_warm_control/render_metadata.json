@@ -1,0 +1,477 @@
+{
+  "passed": true,
+  "events": 21,
+  "decoded_frames": 21,
+  "fps": 2,
+  "frame_size": [
+    1540,
+    935
+  ],
+  "frame_durations_ms": [
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500
+  ],
+  "total_duration_ms": 10500,
+  "physical_identity_established": false,
+  "inherited_connections": 5,
+  "persistent_segment_colors": true,
+  "future_measurements_displayed": false,
+  "gap_bridging": false,
+  "all_detected_samples_displayed": true,
+  "frame_accounting": [
+    {
+      "event": 0,
+      "time": 0.0,
+      "current_segments": [],
+      "displayed_samples": 0,
+      "visible_history_observations": 0,
+      "visible_relationships": 0,
+      "current_gate_specific_relationships": 0
+    },
+    {
+      "event": 1,
+      "time": 0.02500000037252903,
+      "current_segments": [],
+      "displayed_samples": 0,
+      "visible_history_observations": 0,
+      "visible_relationships": 0,
+      "current_gate_specific_relationships": 0
+    },
+    {
+      "event": 2,
+      "time": 0.05000000074505806,
+      "current_segments": [],
+      "displayed_samples": 0,
+      "visible_history_observations": 0,
+      "visible_relationships": 0,
+      "current_gate_specific_relationships": 0
+    },
+    {
+      "event": 3,
+      "time": 0.07500000298023224,
+      "current_segments": [],
+      "displayed_samples": 0,
+      "visible_history_observations": 0,
+      "visible_relationships": 0,
+      "current_gate_specific_relationships": 0
+    },
+    {
+      "event": 4,
+      "time": 0.10000000149011612,
+      "current_segments": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "displayed_samples": 488,
+      "visible_history_observations": 5,
+      "visible_relationships": 0,
+      "current_gate_specific_relationships": 0
+    },
+    {
+      "event": 5,
+      "time": 0.125,
+      "current_segments": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "displayed_samples": 2440,
+      "visible_history_observations": 10,
+      "visible_relationships": 0,
+      "current_gate_specific_relationships": 0
+    },
+    {
+      "event": 6,
+      "time": 0.15000000596046448,
+      "current_segments": [
+        10
+      ],
+      "displayed_samples": 4246,
+      "visible_history_observations": 11,
+      "visible_relationships": 1,
+      "current_gate_specific_relationships": 1
+    },
+    {
+      "event": 7,
+      "time": 0.17499999701976776,
+      "current_segments": [
+        11
+      ],
+      "displayed_samples": 5269,
+      "visible_history_observations": 12,
+      "visible_relationships": 2,
+      "current_gate_specific_relationships": 1
+    },
+    {
+      "event": 8,
+      "time": 0.20000000298023224,
+      "current_segments": [
+        11
+      ],
+      "displayed_samples": 5792,
+      "visible_history_observations": 13,
+      "visible_relationships": 3,
+      "current_gate_specific_relationships": 0
+    },
+    {
+      "event": 9,
+      "time": 0.22499999403953552,
+      "current_segments": [
+        11
+      ],
+      "displayed_samples": 6108,
+      "visible_history_observations": 14,
+      "visible_relationships": 4,
+      "current_gate_specific_relationships": 0
+    },
+    {
+      "event": 10,
+      "time": 0.25,
+      "current_segments": [
+        12
+      ],
+      "displayed_samples": 6272,
+      "visible_history_observations": 15,
+      "visible_relationships": 5,
+      "current_gate_specific_relationships": 1
+    },
+    {
+      "event": 11,
+      "time": 0.2750000059604645,
+      "current_segments": [
+        13
+      ],
+      "displayed_samples": 6087,
+      "visible_history_observations": 16,
+      "visible_relationships": 6,
+      "current_gate_specific_relationships": 1
+    },
+    {
+      "event": 12,
+      "time": 0.30000001192092896,
+      "current_segments": [
+        13
+      ],
+      "displayed_samples": 6078,
+      "visible_history_observations": 17,
+      "visible_relationships": 7,
+      "current_gate_specific_relationships": 0
+    },
+    {
+      "event": 13,
+      "time": 0.32499998807907104,
+      "current_segments": [
+        14
+      ],
+      "displayed_samples": 5934,
+      "visible_history_observations": 18,
+      "visible_relationships": 8,
+      "current_gate_specific_relationships": 1
+    },
+    {
+      "event": 14,
+      "time": 0.3499999940395355,
+      "current_segments": [
+        15,
+        16,
+        17
+      ],
+      "displayed_samples": 5509,
+      "visible_history_observations": 21,
+      "visible_relationships": 9,
+      "current_gate_specific_relationships": 1
+    },
+    {
+      "event": 15,
+      "time": 0.375,
+      "current_segments": [
+        15,
+        18
+      ],
+      "displayed_samples": 5539,
+      "visible_history_observations": 23,
+      "visible_relationships": 10,
+      "current_gate_specific_relationships": 0
+    },
+    {
+      "event": 16,
+      "time": 0.4000000059604645,
+      "current_segments": [
+        19,
+        20
+      ],
+      "displayed_samples": 5397,
+      "visible_history_observations": 25,
+      "visible_relationships": 11,
+      "current_gate_specific_relationships": 1
+    },
+    {
+      "event": 17,
+      "time": 0.42500001192092896,
+      "current_segments": [
+        21,
+        22,
+        23
+      ],
+      "displayed_samples": 4962,
+      "visible_history_observations": 28,
+      "visible_relationships": 13,
+      "current_gate_specific_relationships": 2
+    },
+    {
+      "event": 18,
+      "time": 0.44999998807907104,
+      "current_segments": [
+        24
+      ],
+      "displayed_samples": 4608,
+      "visible_history_observations": 29,
+      "visible_relationships": 14,
+      "current_gate_specific_relationships": 1
+    },
+    {
+      "event": 19,
+      "time": 0.4749999940395355,
+      "current_segments": [
+        25,
+        26,
+        27
+      ],
+      "displayed_samples": 4110,
+      "visible_history_observations": 32,
+      "visible_relationships": 15,
+      "current_gate_specific_relationships": 1
+    },
+    {
+      "event": 20,
+      "time": 0.5,
+      "current_segments": [
+        26,
+        28,
+        29,
+        30
+      ],
+      "displayed_samples": 3790,
+      "visible_history_observations": 36,
+      "visible_relationships": 17,
+      "current_gate_specific_relationships": 1
+    }
+  ],
+  "color_by_segment": {
+    "0": [
+      0.75,
+      0.23999999999999996,
+      0.23999999999999996
+    ],
+    "1": [
+      0.23999999999999996,
+      0.38881599442532155,
+      0.75
+    ],
+    "2": [
+      0.5376319888506432,
+      0.75,
+      0.23999999999999996
+    ],
+    "3": [
+      0.75,
+      0.23999999999999996,
+      0.6864479832759648
+    ],
+    "4": [
+      0.23999999999999996,
+      0.75,
+      0.6647360222987136
+    ],
+    "5": [
+      0.75,
+      0.515920027873392,
+      0.23999999999999996
+    ],
+    "6": [
+      0.3671040334480704,
+      0.23999999999999996,
+      0.75
+    ],
+    "7": [
+      0.26171196097725113,
+      0.75,
+      0.23999999999999996
+    ],
+    "8": [
+      0.75,
+      0.23999999999999996,
+      0.41052795540257275
+    ],
+    "9": [
+      0.23999999999999996,
+      0.5593439498278944,
+      0.75
+    ],
+    "10": [
+      0.708159944253216,
+      0.75,
+      0.23999999999999996
+    ],
+    "11": [
+      0.6430240613214624,
+      0.23999999999999996,
+      0.75
+    ],
+    "12": [
+      0.23999999999999996,
+      0.75,
+      0.4942080668961408
+    ],
+    "13": [
+      0.75,
+      0.34539207247081916,
+      0.23999999999999996
+    ],
+    "14": [
+      0.23999999999999996,
+      0.2834239219545023,
+      0.75
+    ],
+    "15": [
+      0.432239916379824,
+      0.75,
+      0.23999999999999996
+    ],
+    "16": [
+      0.75,
+      0.23999999999999996,
+      0.5810559108051455
+    ],
+    "17": [
+      0.23999999999999996,
+      0.7298719052304672,
+      0.75
+    ],
+    "18": [
+      0.75,
+      0.6213121003442112,
+      0.23999999999999996
+    ],
+    "19": [
+      0.4724961059188896,
+      0.23999999999999996,
+      0.75
+    ],
+    "20": [
+      0.23999999999999996,
+      0.75,
+      0.323680111493568
+    ],
+    "21": [
+      0.75,
+      0.23999999999999996,
+      0.30513588293175353
+    ],
+    "22": [
+      0.23999999999999996,
+      0.4539518773570751,
+      0.75
+    ],
+    "23": [
+      0.6027678717823968,
+      0.75,
+      0.23999999999999996
+    ],
+    "24": [
+      0.7484161337922817,
+      0.23999999999999996,
+      0.75
+    ],
+    "25": [
+      0.23999999999999996,
+      0.75,
+      0.5996001393669601
+    ],
+    "26": [
+      0.75,
+      0.45078414494163843,
+      0.23999999999999996
+    ],
+    "27": [
+      0.3019681505163222,
+      0.23999999999999996,
+      0.75
+    ],
+    "28": [
+      0.32684784390900473,
+      0.75,
+      0.23999999999999996
+    ],
+    "29": [
+      0.75,
+      0.23999999999999996,
+      0.4756638383343318
+    ],
+    "30": [
+      0.23999999999999996,
+      0.6244798327596479,
+      0.75
+    ]
+  },
+  "fixed_camera": {
+    "elevation": 24,
+    "azimuth": 35
+  },
+  "fixed_box": [
+    1.1002516401411506,
+    1.1002516401411506,
+    1.1002516401411506
+  ],
+  "fixed_time_limits": [
+    0.0,
+    0.5
+  ],
+  "fixed_count_limits": [
+    0,
+    6876.1
+  ],
+  "fixed_mach_limits": [
+    0,
+    5.434536647796631
+  ],
+  "history_directory": "outputs/hydro_turbulence_segment_history_iwr_n032_t050_warm_control",
+  "history_verification_sha256": "1b11ab5d818fcb642c134240e546ec8488aab60a1ccc235f125615c679410563",
+  "source_sha256": {
+    "/Users/minhn/Documents/Heidelberg University/fifth_semester/Thesis/master_thesis/experiments/turbulence/animate_segment_history.py": "c5950e216feb9a3d909bfa453b514c98e76f37b8a8dade9554505b6bc8b839dc"
+  },
+  "output_sha256": {
+    "preview_0020.png": "426eb885f1c9e365930b2b811efca6ee52f3b2985db2dd255ef02455a7729c4a",
+    "preview_0000.png": "61ab8e0d760647d7bebcc84b1650c93e94fb6abea9d830d78a1b7a3427c617af",
+    "preview_0017.png": "8f77cfdf9c3139548384ede7471de37e49cdf197fe9c168e3c0b4f887b9c8aa8",
+    "periodic_segment_histories.gif": "d9b5f53aa4fe213118d79697d0b3d54bfe7417db15b264034b1897028fa73c5d",
+    "preview_0010.png": "974df98b4ec50c4585805372e37788d2f6ce09edd75f481b14f062d6252c234a",
+    "preview_0004.png": "e2748748070286e5f359f52c15fefa59213f0cc9757f7eb404d82abfe38ddd15",
+    "segment_history_overview.png": "8afe453bbea2ff4b6ee50d74e51a0280214f6381a3eb38c8f031da00b33760dc"
+  },
+  "scope": "Saved-data visualization of checked conservative geometric segments. No new simulation, full online tracking, delayed support, energy or physical identity validation."
+}

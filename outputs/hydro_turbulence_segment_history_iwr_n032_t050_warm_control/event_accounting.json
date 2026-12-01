@@ -1,0 +1,212 @@
+[
+  {
+    "event": 0,
+    "time": 0.0,
+    "detected_samples": 0,
+    "retained_samples": 0,
+    "unretained_samples": 0,
+    "retained_groups": 0,
+    "all_upstream_source_overlaps": 0,
+    "all_downstream_source_overlaps": 0
+  },
+  {
+    "event": 1,
+    "time": 0.02500000037252903,
+    "detected_samples": 0,
+    "retained_samples": 0,
+    "unretained_samples": 0,
+    "retained_groups": 0,
+    "all_upstream_source_overlaps": 0,
+    "all_downstream_source_overlaps": 0
+  },
+  {
+    "event": 2,
+    "time": 0.05000000074505806,
+    "detected_samples": 0,
+    "retained_samples": 0,
+    "unretained_samples": 0,
+    "retained_groups": 0,
+    "all_upstream_source_overlaps": 0,
+    "all_downstream_source_overlaps": 0
+  },
+  {
+    "event": 3,
+    "time": 0.07500000298023224,
+    "detected_samples": 0,
+    "retained_samples": 0,
+    "unretained_samples": 0,
+    "retained_groups": 0,
+    "all_upstream_source_overlaps": 0,
+    "all_downstream_source_overlaps": 0
+  },
+  {
+    "event": 4,
+    "time": 0.10000000149011612,
+    "detected_samples": 488,
+    "retained_samples": 428,
+    "unretained_samples": 60,
+    "retained_groups": 5,
+    "all_upstream_source_overlaps": 0,
+    "all_downstream_source_overlaps": 0
+  },
+  {
+    "event": 5,
+    "time": 0.125,
+    "detected_samples": 2440,
+    "retained_samples": 2383,
+    "unretained_samples": 57,
+    "retained_groups": 5,
+    "all_upstream_source_overlaps": 0,
+    "all_downstream_source_overlaps": 0
+  },
+  {
+    "event": 6,
+    "time": 0.15000000596046448,
+    "detected_samples": 4246,
+    "retained_samples": 4221,
+    "unretained_samples": 25,
+    "retained_groups": 1,
+    "all_upstream_source_overlaps": 0,
+    "all_downstream_source_overlaps": 0
+  },
+  {
+    "event": 7,
+    "time": 0.17499999701976776,
+    "detected_samples": 5269,
+    "retained_samples": 5252,
+    "unretained_samples": 17,
+    "retained_groups": 1,
+    "all_upstream_source_overlaps": 0,
+    "all_downstream_source_overlaps": 0
+  },
+  {
+    "event": 8,
+    "time": 0.20000000298023224,
+    "detected_samples": 5792,
+    "retained_samples": 5775,
+    "unretained_samples": 17,
+    "retained_groups": 1,
+    "all_upstream_source_overlaps": 0,
+    "all_downstream_source_overlaps": 0
+  },
+  {
+    "event": 9,
+    "time": 0.22499999403953552,
+    "detected_samples": 6108,
+    "retained_samples": 6078,
+    "unretained_samples": 30,
+    "retained_groups": 1,
+    "all_upstream_source_overlaps": 0,
+    "all_downstream_source_overlaps": 0
+  },
+  {
+    "event": 10,
+    "time": 0.25,
+    "detected_samples": 6272,
+    "retained_samples": 6251,
+    "unretained_samples": 21,
+    "retained_groups": 1,
+    "all_upstream_source_overlaps": 0,
+    "all_downstream_source_overlaps": 0
+  },
+  {
+    "event": 11,
+    "time": 0.2750000059604645,
+    "detected_samples": 6087,
+    "retained_samples": 6064,
+    "unretained_samples": 23,
+    "retained_groups": 1,
+    "all_upstream_source_overlaps": 0,
+    "all_downstream_source_overlaps": 0
+  },
+  {
+    "event": 12,
+    "time": 0.30000001192092896,
+    "detected_samples": 6078,
+    "retained_samples": 6037,
+    "unretained_samples": 41,
+    "retained_groups": 1,
+    "all_upstream_source_overlaps": 0,
+    "all_downstream_source_overlaps": 0
+  },
+  {
+    "event": 13,
+    "time": 0.32499998807907104,
+    "detected_samples": 5934,
+    "retained_samples": 5894,
+    "unretained_samples": 40,
+    "retained_groups": 1,
+    "all_upstream_source_overlaps": 0,
+    "all_downstream_source_overlaps": 0
+  },
+  {
+    "event": 14,
+    "time": 0.3499999940395355,
+    "detected_samples": 5509,
+    "retained_samples": 5435,
+    "unretained_samples": 74,
+    "retained_groups": 3,
+    "all_upstream_source_overlaps": 0,
+    "all_downstream_source_overlaps": 0
+  },
+  {
+    "event": 15,
+    "time": 0.375,
+    "detected_samples": 5539,
+    "retained_samples": 5473,
+    "unretained_samples": 66,
+    "retained_groups": 2,
+    "all_upstream_source_overlaps": 0,
+    "all_downstream_source_overlaps": 0
+  },
+  {
+    "event": 16,
+    "time": 0.4000000059604645,
+    "detected_samples": 5397,
+    "retained_samples": 5357,
+    "unretained_samples": 40,
+    "retained_groups": 2,
+    "all_upstream_source_overlaps": 0,
+    "all_downstream_source_overlaps": 0
+  },
+  {
+    "event": 17,
+    "time": 0.42500001192092896,
+    "detected_samples": 4962,
+    "retained_samples": 4902,
+    "unretained_samples": 60,
+    "retained_groups": 3,
+    "all_upstream_source_overlaps": 0,
+    "all_downstream_source_overlaps": 0
+  },
+  {
+    "event": 18,
+    "time": 0.44999998807907104,
+    "detected_samples": 4608,
+    "retained_samples": 4560,
+    "unretained_samples": 48,
+    "retained_groups": 1,
+    "all_upstream_source_overlaps": 0,
+    "all_downstream_source_overlaps": 0
+  },
+  {
+    "event": 19,
+    "time": 0.4749999940395355,
+    "detected_samples": 4110,
+    "retained_samples": 4037,
+    "unretained_samples": 73,
+    "retained_groups": 3,
+    "all_upstream_source_overlaps": 0,
+    "all_downstream_source_overlaps": 0
+  },
+  {
+    "event": 20,
+    "time": 0.5,
+    "detected_samples": 3790,
+    "retained_samples": 3706,
+    "unretained_samples": 84,
+    "retained_groups": 4,
+    "all_upstream_source_overlaps": 0,
+    "all_downstream_source_overlaps": 0
+  }
+]

@@ -112,5 +112,9 @@ python -m experiments.turbulence.review_matches \
   outputs/periodic_matches_repeat --output-dir outputs/periodic_match_review_repeat
 ```
 
-Periodic adjacent results are not passed into the unported old streaming,
-delayed-support, mesh or energy stages. These remain separate next steps.
+Periodic adjacent results are now consumed by a conservative saved-data segment
+assembly and persistent-color review; see [`SEGMENT_HISTORY.md`](SEGMENT_HISTORY.md).
+Only the five continuations shared by both gates inherit IDs. The twelve
+gate-specific links remain separate, producing 31 geometric segments from
+36 observations. The old streaming, delayed-support, mesh and energy stages
+are still not connected to these periodic associations.

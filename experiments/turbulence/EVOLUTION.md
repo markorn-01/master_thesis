@@ -175,7 +175,20 @@ periodic geometry; see [`MATCHING.md`](MATCHING.md). Fifty-two focused/legacy
 tests, 35 saved-data translation checks and seven all-pairs support checks pass.
 At the original physical gates, five continuation decisions agree across both
 gates and twelve additional decisions pass the larger gate only. Unmatched
-groups remain explicit; persistent IDs are not assigned. The old delayed-motion
+groups remain explicit; this matching stage alone assigns no persistent IDs. The old delayed-motion
 stage rejects periodic results until it is ported. Spatial grouping plus
 adjacent matching should therefore not be described as a completed periodic
 temporal tracker.
+
+## Conservative segment review
+
+The checked saved associations now feed conservative T segment IDs and
+sample-count/Mach histories; see [`SEGMENT_HISTORY.md`](SEGMENT_HISTORY.md).
+Only one-to-one continuations accepted at both gates inherit IDs. The 36
+group observations produce 31 segments: four segments have accepted temporal
+intervals, and 27 have only one observation. The longest spans three events.
+The 21-frame animation retains persistent segment colors and explicitly leaves
+unsupported intervals disconnected. Thirty-six focused/legacy tests pass;
+all 21 causal prefixes and original-row accounting checks pass. This adds a
+reviewable saved-data history, not complete physical shock tracking or a
+validated periodic online energy workflow.
