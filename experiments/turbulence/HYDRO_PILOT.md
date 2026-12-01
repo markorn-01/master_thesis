@@ -20,9 +20,10 @@ This closes the startup execution mismatch for this new runner/configuration,
 not the earlier callback workflow. Those failed runs and the failed compiler
 barrier remain preserved below. It is not stationary turbulence, physical
 convergence, periodic shock completeness, grouping/tracking validation, an
-energy-budget result or a performance benchmark. Before longer box runs, audit
-how periodic grid boundaries affect shock detection and sampling. The current
-unsplit configured-dt_max limitation remains separately documented.
+energy-budget result or a performance benchmark. The static periodic-boundary
+audit below now confirms missing/biased samples; opt-in correction and validation
+are needed before longer box runs. The unsplit configured-dt_max limitation
+remains separately documented.
 
 ## Scope and provenance
 
@@ -397,3 +398,44 @@ cat outputs/hydro_separated_compact_iwr_n032/equivalence.json
 
 If the compact check fails, keep its detailed report; do not enable extra
 recording and present that result as a fix to compact execution.
+
+## Periodic-boundary shock audit
+
+`experiments.turbulence.audit_periodic_shocks` tests one known Mach-5 planar RH
+jump with a smooth expansive return, creating a consistent periodic initial
+field. It does not evolve hydro or claim a global steady solution. A second
+case broadens the jump over two cells as a controlled numerical profile. The
+test rolls these fields across all three axes and the periodic seam, including
+transverse translations. It checks zones, surface masks, normals, refined
+positions, primary profile Mach, sampled pressure/density, sampling distances
+and thermalization flux at the original domain cells.
+
+The 32³ CPU audit compares 42 native cases with 42 wrapped-halo controls. All
+positive controls pass, and five targeted unit tests pass. The unchanged native
+finder misses the sharp shock at the seam. Even an interior plane has only
+900 samples instead of 1024, because its transverse outermost cells are removed.
+For a two-cell ramp one cell from the seam, median Mach is 1.96968 instead of 5.
+A sharp shock near the opposite edge can have correct Mach but a half-cell
+position error. Native masks fail translation equivalence as well.
+
+The halo control periodically copies twelve cells around the field, uses the
+unchanged primary analyzer at the same spacing, and crops back to the original
+box. It recovers 1024 samples, the known refined plane, Mach 5 and sampled
+density ratio 25/7 in all cases; translated masks and primary surface fields
+agree. Two halo widths also agree in a broadened-seam unit check. This control
+does not yet modify the production analyzer, exported endpoints, grouping or
+tracking. It is not validation for arbitrary oblique/curved shocks, mixed
+boundaries, stationary turbulence, alternative Mach estimators or performance.
+
+Evidence and inspected figure: `outputs/periodic_shock_audit_cpu_n032/`.
+Reproduce on CPU:
+
+```sh
+python -m unittest tests.experiments.test_periodic_shock_audit
+python -m experiments.turbulence.audit_periodic_shocks \
+  --resolutions 32 --output-dir outputs/periodic_shock_audit_new
+```
+
+Next: add explicitly opt-in periodic handling to the shared primary analyzer,
+including cropping and consistent sample-coordinate wrapping, preserve existing
+open-boundary behavior, then test on saved pilot states before a longer run.

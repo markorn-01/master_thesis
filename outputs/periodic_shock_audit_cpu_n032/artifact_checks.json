@@ -1,0 +1,24 @@
+{
+  "audit_completed": true,
+  "positive_controls_passed": true,
+  "targeted_tests_passed": 5,
+  "checked_cases": 84,
+  "native_cases": 42,
+  "halo_control_cases": 42,
+  "source_fingerprints_verified": 15,
+  "figure_dimensions": [
+    1980,
+    1260
+  ],
+  "production_method_changed": false,
+  "simulation_evolved": false,
+  "no_gpu_run_needed_for_this_static_check": true,
+  "files_sha256": {
+    "audit.json": "92d82fa59e092cb113299e85cf68a878703cc5a7964b228e3b507f3ca9e5f6dc",
+    "README.md": "485e94c7befab8162f68a32f363b84bf305878b16676f0e615af6f229476aadc",
+    "n032/reference_profile.csv": "87d86c7338238a08b2c26014a7de641b8f87843ba0193c015c779e018abf53c0",
+    "n032/cases.csv": "09731fe034db27bddd23764f986f8bd2d923d97e6c4d7f94d588eb58a12aaa1c",
+    "n032/periodic_boundary_audit.png": "109b451b8e7e47460b449447225427717a833145e2058c7cd5d52c89546240ec",
+    "n032/details.json": "49c0c8581c81e77ee0ba7bc3ce885af56437d92cdf8d4655b6f93b6def419a19"
+  }
+}
