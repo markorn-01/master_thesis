@@ -502,3 +502,23 @@ the duration or resolution. Use a fresh output directory:
 
 cat outputs/hydro_periodic_compact_iwr_n032/equivalence.json
 ```
+
+### Accepted periodic GPU startup check
+
+`outputs/hydro_periodic_compact_iwr_compgpu1_n032/` records the successful normal
+compact run on compgpu1 GPU 1, revision
+`1cb98838cb9daec3f92d4a6a16ff7a5f9c2d6f34`, JAX 0.6.2. All 260 saved-field
+comparisons pass; local readback finds every saved field exactly equal. The
+recorded final gas and driving carry are exact, and both workflows use interval
+step counts `[3,6,8,10]`. The reported 11 targeted GPU tests passed. All 33
+recorded implementation fingerprints match local sources after copying.
+Histograms reconstruct from the catalogs, and periodic coordinates obey the
+stored wrapping convention. There are 1495 final surface samples, including
+137 in the outermost layer, with valid sampling and known endpoint positions.
+
+This completes the small GPU execution/output check of the periodic option.
+It does not establish stationary turbulence or physical completeness. Complete
+intermediate online gas states were not captured; the local copy review does
+not independently repeat the recorded final full-state comparison. Before
+adding periodic grouping/tracking, extend the source-free pilot duration at
+fixed resolution and inspect flow histories and the evolving shock population.
