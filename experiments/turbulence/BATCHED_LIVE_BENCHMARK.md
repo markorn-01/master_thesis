@@ -1,5 +1,42 @@
 # Live batched-support integration and GPU comparison
 
+## Completed GPU result
+
+The three-worker GPU32 experiment and copied-data review are complete:
+
+- Raw run: `outputs/hydro_tracking_batched_benchmark_iwr_n032_81events/`.
+- Review, table and figure:
+  `outputs/hydro_tracking_batched_benchmark_review_iwr_n032_81events/`.
+
+On compgpu1's NVIDIA TITAN Xp (JAX 0.6.2), the median execution times are
+11.797 s for diagnostics, 83.813 s for reference tracking and 27.654 s for
+batched tracking. Batched support yields a **3.031× complete-workflow speedup**
+over reference tracking and reduces workflow time by **67.01%**. The added
+cost above diagnostics decreases from 72.016 s to 15.857 s (77.98% reduction),
+but still represents 134.42% overhead above diagnostics. These comparisons
+use the three modes measured in the same experiment, not an earlier baseline.
+
+All 3,201 copied input fingerprints and all worker source fingerprints pass
+readback. All eight primary-product comparisons are exact (3,680 fields each).
+Repeated reference/batched tracking and the 81-event reference replay agree;
+the local replay's candidate-score roundoff is at most 3.553e-15, below the
+existing reproduction tolerance. Decisions, IDs, partitions and statistics
+are unchanged. Recorded warmup/trial gas/driving hashes, actual times and
+segment iteration counts agree exactly across all modes. Full arrays are not
+retained for an independent later complete-state comparison.
+
+Tracking output is essentially unchanged (38.422 MB per measured run including
+primary products), sampled GPU peaks are 686 MiB in every mode, and host RSS
+peaks are about 1.16 GB. These whole-worker/sampled measures do not establish
+equal instantaneous allocations or an isolated tracker-memory saving.
+
+This bounded performance-validation step is **complete for the tested setup**.
+The reference path remains the default; the verified candidate is selectable
+explicitly. This result accelerates the same geometric model, preserving its
+short-fragment and connected-network limitations. It does not establish
+physical shock identity, stationarity, high-resolution convergence or general
+scaling. Fixed worker order and shared-machine/filesystem effects remain.
+
 ## Explicit choices
 
 The normal runner keeps reference support by default. To select the tested
@@ -72,7 +109,9 @@ Preparation artifacts: `outputs/hydro_batched_live_preparation/`.
 Raw CPU controls remain under ignored `.codex-build/`; curated reports and
 source fingerprints are preserved in the preparation folder. Their Git
 revision predates the uncommitted integration changes; file hashes identify
-the tested code. GPU execution of the three-worker comparison is pending.
+the tested code. GPU execution was pending when the preparation artifacts
+were written; those historical reports are preserved. The completed result
+and copied-data review are recorded above.
 
 The earlier frozen-reference validation in `BATCHED_SUPPORT.md` belongs to
 optimization revision `0cba23eb098f1b9585c0dbd883ca1b16be2cc7bc`. Its strict
@@ -107,7 +146,7 @@ cat outputs/hydro_tracking_batched_benchmark_iwr_n032_81events/summary.csv
 "$THESIS_PY" -c 'import json; d=json.load(open("outputs/hydro_tracking_batched_benchmark_iwr_n032_81events/benchmark.json")); print(json.dumps({k:v for k,v in d["verification"].items() if k not in ("input_sha256","primary_comparisons")}, indent=2))'
 ```
 
-The step is complete when this GPU comparison and its copied-data review
-pass. The previous 4.13× local tracker-only speedup is not a measured complete
-workflow/GPU speedup. Short fragments and connected-network grouping remain
-unchanged limitations; this implementation change targets computational cost.
+The GPU comparison and copied-data review have passed, as recorded above.
+The previous 4.13× local tracker-only speedup is separate from the newly
+measured 3.031× complete-workflow improvement. Short fragments and connected
+networks remain unchanged limitations; this implementation targets cost.

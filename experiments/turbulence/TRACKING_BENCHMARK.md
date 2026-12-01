@@ -46,6 +46,11 @@ saved-data check described in [BATCHED_SUPPORT.md](BATCHED_SUPPORT.md), with a
 `--compare-batched-support` option described in
 [BATCHED_LIVE_BENCHMARK.md](BATCHED_LIVE_BENCHMARK.md). Reference remains the
 default, and the recorded first GPU result still describes that implementation.
+The subsequent three-worker GPU result is now complete: batched tracking
+reduces the median workflow time from 83.813 s to 27.654 s (3.031×), with
+all correctness checks passing. See the live-benchmark document and
+`outputs/hydro_tracking_batched_benchmark_review_iwr_n032_81events/` for the
+fresh diagnostics/reference/candidate comparison and scope limits.
 
 `benchmark_tracking.py` compares two complete workflows:
 
