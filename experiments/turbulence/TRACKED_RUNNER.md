@@ -134,8 +134,10 @@ validation are not added by this connection.
 
 ## Full-interval validation preparation
 
-The subsequent 81-event live-tracking experiment through t=0.50 and its
+The completed 81-event live-tracking experiment through t=0.50 and its
 saved-record animation are described in [ONLINE_LONG_RUN.md](ONLINE_LONG_RUN.md).
-The prepared physical settings and schedule match the earlier untracked
-81-event cadence run. The new visualization has been checked on the accepted
-25-event GPU32 output; the longer tracked GPU run remains pending.
+The physical settings and schedule match the earlier untracked 81-event
+cadence run. All 3,680 saved primary fields and all grouping decisions,
+IDs and statistics reproduce on local readback. The 81-frame animation has
+been decoded and visually inspected. Historical preparation reports retain
+their original pending status; the subsequent completed result is separate.

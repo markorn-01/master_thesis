@@ -1,5 +1,30 @@
 # Full-interval online periodic tracking check
 
+## Completed GPU result
+
+The compgpu1 GPU32 run is complete in
+`outputs/hydro_periodic_tracking_iwr_n032_t050_81events/`.
+Its 81-event primary/tracking comparisons pass. Local readback finds all
+3,680 saved primary fields exact and reproduces all partitions, IDs,
+relationships and statistics. The original GPU comparison reports all 81
+tracking records exact; local replay has four candidate-score records with
+roundoff ≤3.553e-15, below the existing reproduction tolerance. No tracking
+acceptance rule changed.
+
+The local review is in
+`outputs/hydro_periodic_tracking_review_iwr_n032_t050_81events/`.
+The completed animation is in
+`outputs/hydro_periodic_tracking_animation_iwr_n032_t050_81events/`:
+81 decoded frames at 2 fps, duration 40.5 seconds. Initial, combination and
+final previews were visually inspected. This bounded integration/visualization
+step is complete for the tested configuration.
+
+There are 144 group observations across 54 segments: 19 have continuations
+and 35 appear at one event only. T35 is observed continuously from t=0.125
+to 0.50 (61 observations). It represents the dominant connected geometric
+network, not one independently established physical shock. Per-group power,
+energy measurements and tracking performance remain outside this check.
+
 ## Bounded objective
 
 Extend the accepted live-tracking integration from 25 events through t=0.15
@@ -10,8 +35,8 @@ rules remain unchanged. No power/energy measurement or new clustering is added.
 
 The prepared schedule and the physical settings checked in
 `outputs/hydro_online_tracking_long_run_preparation/setup_comparison.json`
-match the accepted untracked 81-event cadence experiment. This is setup
-agreement, not a result of the pending live-tracking GPU experiment.
+match the accepted untracked 81-event cadence experiment. This preparation
+comparison establishes setup agreement; the completed result is recorded above.
 
 ## Preparation completed
 
@@ -96,11 +121,11 @@ driving-carry, iteration-count and saved-tracking replay checks pass, and the
 copied-data review and decoded animation pass visual inspection. No prescribed
 number of groups, combinations or inherited IDs is required.
 
-GPU execution of the new 81-event tracked run is **pending** at preparation
-time. The earlier untracked 81-event run and the new 25-event rendering check
-do not replace it. Full gas-array equality is checked at the final state
-during the GPU run; compact output does not retain those arrays for independent
-local rechecking or establish equality of all intermediate gas states.
+GPU execution was pending when the preparation artifacts were written; those
+historical files are preserved. The run, local review and animation are now
+complete as recorded above. Final gas arrays and driving carry were compared
+exactly during GPU execution. Compact output does not retain those arrays for
+independent local rechecking or establish equality of all intermediate gas states.
 
 This check validates workflow agreement over the longer interval. It does not
 prove physical shock identities, shock completeness, stationary turbulence,
