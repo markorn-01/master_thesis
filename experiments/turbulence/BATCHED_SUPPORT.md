@@ -84,8 +84,11 @@ python -m experiments.turbulence.check_batched_support \
 
 ## Remaining bounded step
 
-Expose the candidate explicitly in the live runner/benchmark, retaining the
-reference option and recording the selected implementation. Then rerun the
-GPU correctness/cost comparison before claiming a complete-workflow speedup.
-Running the current benchmark unchanged still measures the reference path;
-this offline-validation step does not supply a candidate GPU command.
+The subsequent live integration is now available explicitly through
+`run_tracked_pilot --support-backend batched` and
+`benchmark_tracking --compare-batched-support`. See
+[BATCHED_LIVE_BENCHMARK.md](BATCHED_LIVE_BENCHMARK.md) for the passed local
+integration checks and pending GPU command. Reference remains the default.
+The frozen-source experiment above is reproducible at optimization revision
+`0cba23eb098f1b9585c0dbd883ca1b16be2cc7bc`; its source guards intentionally
+reject later adapter changes. Historical evidence is not rewritten.

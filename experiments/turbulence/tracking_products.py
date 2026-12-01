@@ -19,6 +19,7 @@ GROUP_FIELDS=('node_id','event','time','group','segment_id','previous_group','in
 
 def tracking_source_files():
     return [Path(__file__),Path('experiments/turbulence/streaming_history.py'),
+        Path('experiments/turbulence/batched_support.py'),
         Path('experiments/turbulence/build_segment_history.py'),Path('experiments/turbulence/animate_spatial.py'),
         *[Path('experiments/astrolink')/(name+'.py') for name in ('streaming_history','continuation_segments',
           'surface_history','shock_connectivity','event_tracking','expanded_event_tracking','periodic_geometry')],
@@ -31,16 +32,17 @@ class PeriodicTrackingProducts:
     Emitted deltas are written/discarded. Only the incremental tracker retains
     previous geometry. close(success=False) marks incomplete products failed.
     """
-    def __init__(self,directory,*,catalog_input='current_in_memory_catalog'):
+    def __init__(self,directory,*,catalog_input='current_in_memory_catalog',support_backend='reference'):
         if catalog_input not in ('current_in_memory_catalog','saved_catalog_verification_replay'):
             raise ValueError('Specify the actual input path for tracking provenance.')
+        self.tracker=PeriodicStreamingShockHistory(support_backend=support_backend)
         self.directory=Path(directory);self.directory.mkdir(parents=True,exist_ok=False)
-        self.tracker=PeriodicStreamingShockHistory()
         self.events=0;self.groups=0;self.closed=False;self.failed=False
         self.stream=(self.directory/'group_history.csv').open('x',newline='')
         self.csv=csv.DictWriter(self.stream,fieldnames=GROUP_FIELDS);self.csv.writeheader()
         self.metadata=dict(status='running',mode='periodic_adjacent_two_gate_incremental',events=0,group_observations=0,
             catalog_input=catalog_input,input_catalogs_read_from_disk=catalog_input=='saved_catalog_verification_replay',
+            support_backend=support_backend,
             settings=asdict(self.tracker.settings),future_event_latency=0,delayed_support_enabled=False,
             physical_identity_established=False,energy_integration_enabled=False,
             source_sha256={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in tracking_source_files()})
@@ -89,7 +91,9 @@ def verify_saved_replay(root):
     meta=json.loads((online/'metadata.json').read_text())
     if meta['status']!='complete' or meta['input_catalogs_read_from_disk']:
         raise ValueError('Require completed in-memory online tracking.')
-    reference=PeriodicTrackingProducts(root/'offline_tracking_reference',catalog_input='saved_catalog_verification_replay')
+    # Verify both online backends against the reference support implementation.
+    reference=PeriodicTrackingProducts(root/'offline_tracking_reference',catalog_input='saved_catalog_verification_replay',
+        support_backend='reference')
     succeeded=False
     try:
         for i in range(meta['events']):
@@ -129,6 +133,7 @@ def verify_saved_replay(root):
         for p in directory.iterdir():
             if p.is_file():source_hashes[str(p)]=hashlib.sha256(p.read_bytes()).hexdigest()
     result=dict(passed=True,streaming_tracking_match=True,tracking_saved_replay_match=True,
+        online_support_backend=meta.get('support_backend','reference'),replay_support_backend='reference',
         compared_tracking_events=meta['events'],compared_group_observations=meta['group_observations'],
         tracking_full_records_exact=exact==meta['events'],exact_event_records=exact,
         maximum_record_roundoff=maximum,reproduction_score_atol=1e-12,acceptance_rules_changed=False,

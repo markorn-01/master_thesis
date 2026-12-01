@@ -21,10 +21,27 @@ import tempfile
 import time
 
 from experiments.wind_bubble.benchmark_online_analysis import parse_gpu_rows, planned_memory
-from experiments.wind_bubble.benchmark_tracking_workflow import summarize
+from experiments.wind_bubble.benchmark_tracking_workflow import summarize as summarize_two_modes
 
 ROOT = Path(__file__).resolve().parents[2]
 MODES = ('diagnostics', 'tracked')
+ALL_MODES = (*MODES, 'batched')
+
+
+def selected_modes(args):
+    return ALL_MODES if getattr(args,'compare_batched_support',False) else MODES
+
+
+def support_backend_for_mode(mode):
+    return None if mode=='diagnostics' else ('batched' if mode=='batched' else 'reference')
+
+
+def summarize(results):
+    rows=summarize_two_modes(results)
+    if 'batched' in results:
+        candidate=summarize_two_modes(dict(diagnostics=results['diagnostics'],tracked=results['batched']))[-1]
+        candidate['mode']='batched';rows.append(candidate)
+    return rows
 
 
 def file_hash(path):
@@ -46,7 +63,7 @@ def experiment_plan(args):
     return dict(num_cells=args.num_cells, num_analysis=args.num_analysis, t_end=args.t_end,
         pressure=args.pressure, cfl=args.cfl, seed=args.seed, driving_velocity=args.driving_velocity,
         dt_max=args.dt_max, periodic_analysis=True, mhd=False, winds=False,
-        modes=list(MODES), repeats=args.repeats, warmups_per_worker=1,
+        modes=list(selected_modes(args)), repeats=args.repeats, warmups_per_worker=1,
         in_memory_catalog_tracking=True, delayed_support=False, energy_integration=False)
 
 
@@ -98,8 +115,8 @@ def worker(args):
         try:
             directory.mkdir(parents=True, exist_ok=False)
             output = PilotWriter(directory/'products', centers, base.grid_spacing, periodic_box=tuple(base.box_size))
-            if args.mode == 'tracked':
-                attach_tracker(output)
+            if args.mode != 'diagnostics':
+                attach_tracker(output,support_backend=support_backend_for_mode(args.mode))
             constructed = time.perf_counter()
             evolved = evolve_events(engine, times, consume=lambda t,s:output.receive(t, *analyze(s)))
             jax.block_until_ready(evolved.final_carry); jax.effects_barrier()
@@ -146,6 +163,7 @@ def worker(args):
         raise AssertionError('Sources changed while the worker was running.')
     rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     result = dict(status='complete', mode=args.mode, source=sources, plan=experiment_plan(args),
+        tracking_support_backend=support_backend_for_mode(args.mode),
         hostname=platform.node(), python=platform.python_version(), jax=jax.__version__, numpy=np.__version__,
         backend=jax.default_backend(), device_kinds=[d.device_kind for d in jax.devices()],
         cuda_visible_devices=os.environ.get('CUDA_VISIBLE_DEVICES'),
@@ -167,6 +185,8 @@ def worker_command(args, mode, directory):
     command.extend(['--output-dir', str(directory)])
     if args.require_gpu:
         command.append('--require-gpu')
+    if getattr(args,'compare_batched_support',False):
+        command.append('--compare-batched-support')
     return command
 
 
@@ -225,12 +245,17 @@ def check_consistency(results):
     if not baseline['trials']:
         raise AssertionError('Require at least one measured repetition.')
     first = baseline['trials'][0]
+    modes=tuple(baseline['plan']['modes'])
+    if modes not in (MODES,ALL_MODES) or set(results)!=set(modes):
+        raise AssertionError('Require every declared benchmark mode exactly once.')
     fields = ('source', 'plan', 'hostname', 'backend', 'device_kinds', 'cuda_visible_devices',
         'preallocate', 'python', 'jax', 'numpy', 'requested_times')
-    for mode in MODES:
+    for mode in modes:
         result = results[mode]
         if result['mode'] != mode or any(result[k] != baseline[k] for k in fields):
             raise AssertionError('Sources, experiment settings, hardware or environment differ.')
+        if result.get('tracking_support_backend',None if mode=='diagnostics' else 'reference')!=support_backend_for_mode(mode):
+            raise AssertionError('Worker tracking support backend differs from its declared mode.')
         if len(result['trials']) != baseline['plan']['repeats']:
             raise AssertionError('Measured repetition count differs.')
         for trial in [result['warmup']]+result['trials']:
@@ -299,15 +324,17 @@ def verify(directory, results):
     check_consistency(results)
     repeats = len(results['tracked']['trials']); primary_checks = []
     reference = 'diagnostics/trial_00/products'
-    for mode in MODES:
+    modes=tuple(results['diagnostics']['plan']['modes'])
+    for mode in modes:
         for index in range(repeats):
             side = f'{mode}/trial_{index:02d}/products'
             check_product_events(directory/side, results[mode]['trials'][index]['actual_times'])
-            if mode == 'tracked':
+            if mode != 'diagnostics':
                 meta = json.loads((directory/side/'tracking/metadata.json').read_text())
                 if (meta['status'] != 'complete' or meta['input_catalogs_read_from_disk']
                         or meta['events'] != results[mode]['num_analysis']
-                        or meta['group_observations'] != results[mode]['trials'][index]['group_observations']):
+                        or meta['group_observations'] != results[mode]['trials'][index]['group_observations']
+                        or meta.get('support_backend','reference') != support_backend_for_mode(mode)):
                     raise AssertionError('Tracking metadata does not describe complete in-memory tracking.')
             if side == reference: continue
             report = compare_saved(directory, actual_side=side, reference_side=reference)
@@ -317,10 +344,13 @@ def verify(directory, results):
                 exact_fields=sum(r['exact'] for r in report['comparisons'])))
     first = directory/'tracked/trial_00/products'; events = results['tracked']['num_analysis']
     maximum = 0.
-    for index in range(1, repeats):
-        maximum = max(maximum, compare_tracking(directory/'tracked'/f'trial_{index:02d}/products/tracking',
-            first/'tracking', events))
-    tracker = PeriodicStreamingShockHistory()
+    for mode in modes:
+        if mode=='diagnostics':continue
+        for index in range(repeats):
+            if mode=='tracked' and index==0:continue
+            maximum=max(maximum,compare_tracking(directory/mode/f'trial_{index:02d}/products/tracking',
+                first/'tracking',events))
+    tracker = PeriodicStreamingShockHistory(support_backend='reference')
     for index in range(events):
         with np.load(first/f'surfaces_{index:04d}.npz', allow_pickle=False) as archive:
             delta = tracker.push({key:archive[key].copy() for key in archive.files})
@@ -337,7 +367,7 @@ def verify(directory, results):
     if tracker.finish() != json.loads((first/'tracking/finish.json').read_text()):
         raise AssertionError('Saved-catalog replay final counters differ.')
     paths = []
-    for mode in MODES:
+    for mode in modes:
         for index in range(repeats):
             paths.extend(p for p in (directory/mode/f'trial_{index:02d}/products').rglob('*') if p.is_file())
         paths.extend([directory/mode/'result.json', directory/mode/'gpu_memory_samples.csv'])
@@ -346,6 +376,8 @@ def verify(directory, results):
         segment_iterations_exact=True, repeated_tracking_products_match=True, tracking_saved_replay_match=True,
         compared_replay_events=events, maximum_candidate_score_roundoff=maximum, reproduction_score_atol=1e-12,
         scalar_rtol=1e-6, scalar_atol=1e-8, physical_identity_established=False,
+        support_backends_compared={mode:support_backend_for_mode(mode) for mode in modes},
+        batched_tracking_matches_reference=True if 'batched' in modes else None,
         input_sha256={str(p.relative_to(directory)):file_hash(p) for p in sorted(paths)})
 
 
@@ -362,10 +394,12 @@ def argument_parser():
     parser.add_argument('--repeats', type=int, default=3)
     parser.add_argument('--sample-interval', type=float, default=.2)
     parser.add_argument('--require-gpu', action='store_true')
+    parser.add_argument('--compare-batched-support',action='store_true',
+        help='Add a third fresh worker using batched support, checked against reference tracking.')
     parser.add_argument('--preflight-only', action='store_true')
     parser.add_argument('--output-dir', type=Path, required=True)
     parser.add_argument('--worker', action='store_true', help=argparse.SUPPRESS)
-    parser.add_argument('--mode', choices=MODES, help=argparse.SUPPRESS)
+    parser.add_argument('--mode', choices=ALL_MODES, help=argparse.SUPPRESS)
     return parser
 
 
@@ -380,13 +414,14 @@ def main():
         print(json.dumps(experiment_plan(args), indent=2)); return
     if args.worker:
         if args.mode is None: parser.error('--worker requires --mode')
+        if args.mode not in selected_modes(args):parser.error('Batched worker requires --compare-batched-support.')
         worker(args); return
     args.output_dir.mkdir(parents=True, exist_ok=False)
-    payload = dict(status='running', plan=experiment_plan(args), mode_order=list(MODES))
+    payload = dict(status='running', plan=experiment_plan(args), mode_order=list(selected_modes(args)))
     path = args.output_dir/'benchmark.json'
     try:
         results = {}
-        for mode in MODES:
+        for mode in selected_modes(args):
             print(f'Benchmarking {mode} in a fresh process: compile, one warmup, {args.repeats} measured runs...', flush=True)
             payload['current_mode'] = mode; path.write_text(json.dumps(payload, indent=2)+'\n')
             results[mode] = launch(args, mode)
@@ -402,6 +437,8 @@ def main():
             memory_scope='Whole-worker host RSS and sampled exact-PID GPU allocations including compilation, warmup and caches. Sampled GPU peaks are lower bounds; not tracker-array sizes.',
             output_scope='Primary histories, histograms, sparse catalogs and density/pressure slices; tracked mode also writes tracking metadata, candidate records, partitions and group histories. No full gas snapshots; worker/benchmark logs and reports excluded.',
             limitations='Fixed mode order, shared machine, cached filesystem without fsync. Same geometric model replay, not independent physical identity or general scaling validation.')
+        if 'batched' in results:
+            payload['batched_workflow_speedup_vs_reference']=rows[1]['median_workflow_seconds']/rows[2]['median_workflow_seconds']
         path.write_text(json.dumps(payload, indent=2)+'\n')
         for row in rows:
             print(f"{row['mode']}: median={row['median_workflow_seconds']:.3f}s; output={row['median_output_payload_bytes']} bytes; sampled GPU peak={row['sampled_peak_gpu_process_mib']}", flush=True)

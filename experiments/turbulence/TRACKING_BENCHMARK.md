@@ -42,8 +42,10 @@ segments before a new GPU benchmark can establish any workflow speedup.
 
 The first opt-in batched-support candidate has now passed the frozen-reference
 saved-data check described in [BATCHED_SUPPORT.md](BATCHED_SUPPORT.md), with a
-4.13× local host tracker speedup. It is not selected by this benchmark yet;
-the recorded GPU result still describes the reference implementation.
+4.13× local host tracker speedup. It is now available through the explicit
+`--compare-batched-support` option described in
+[BATCHED_LIVE_BENCHMARK.md](BATCHED_LIVE_BENCHMARK.md). Reference remains the
+default, and the recorded first GPU result still describes that implementation.
 
 `benchmark_tracking.py` compares two complete workflows:
 

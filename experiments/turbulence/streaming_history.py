@@ -41,7 +41,10 @@ class PeriodicStreamingShockHistory:
     push is transactional with respect to validation/algorithm failures.
     No periodic delayed-support model is introduced.
     """
-    def __init__(self,settings=None):
+    def __init__(self,settings=None,*,support_backend='reference'):
+        if support_backend not in ('reference','batched'):
+            raise ValueError('support_backend must be reference or batched.')
+        self.support_backend=support_backend
         self.settings=HistorySettings(max_partners=5) if settings is None else settings
         if self.settings.max_partners!=5:
             raise ValueError('Require the checked maximum-five adjacent model.')
@@ -84,7 +87,11 @@ class PeriodicStreamingShockHistory:
         if self._previous is not None:
             a=self._previous['geometry']
             for number,gate in enumerate(self.settings.association_gates):
-                result=expanded_tracking(a['positions'],a['normals'],a['labels'],
+                matcher=expanded_tracking
+                if self.support_backend=='batched':
+                    from experiments.turbulence.batched_support import batched_expanded_tracking
+                    matcher=batched_expanded_tracking
+                result=matcher(a['positions'],a['normals'],a['labels'],
                     geometry['positions'],geometry['normals'],geometry['labels'],gate,
                     max_partners=5,periodic_box=box)
                 records.append(dict(parent_event=index-1,child_event=index,gate_index=number,

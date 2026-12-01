@@ -30,12 +30,12 @@ def validate_tracking_mode(args):
         raise ValueError('The tracked pilot uses compact verification, without full-state audit/trace/barrier modes.')
 
 
-def attach_tracker(writer):
+def attach_tracker(writer,*,support_backend='reference'):
     """Use the existing host-catalog hook, without enabling its legacy tracker."""
     primary=writer.primary
     if primary.periodic_box is None or primary.tracking is not None:
         raise ValueError('Require a periodic source-free writer with no existing tracker.')
-    primary.tracking=PeriodicTrackingProducts(primary.directory/'tracking')
+    primary.tracking=PeriodicTrackingProducts(primary.directory/'tracking',support_backend=support_backend)
     return writer
 
 
@@ -54,7 +54,10 @@ def source_files():
 
 
 def run(args):
-    if not args.track_shocks:return untracked_run(args)
+    support_backend=getattr(args,'support_backend','reference')
+    if not args.track_shocks:
+        if support_backend!='reference':raise ValueError('--support-backend batched requires --track-shocks.')
+        return untracked_run(args)
     validate_tracking_mode(args)
     state,base,params,registry=build_problem(args)
     if args.require_gpu and jax.default_backend()!='gpu':
@@ -71,6 +74,7 @@ def run(args):
         same_hydro_executable_reused=True,driving_carry_preserved=True,
         periodic_analysis=True,analysis_halo_cells=16,group_tracking_enabled=True,
         tracking_mode='periodic_adjacent_two_gate_incremental',tracking_catalog_input='current_in_memory_catalog',
+        tracking_support_backend=support_backend,
         tracking_delayed_support=False,tracking_physical_identity_established=False,
         tracking_energy_integration=False,stationary_turbulence_established=False,
         validation_step_trace=False,hydro_driving_barrier=False,verification_only_full_state_capture=False,
@@ -97,7 +101,7 @@ def run(args):
         def writer(side,tracked=False):
             result=PilotWriter(args.output_dir/side,centers,base.grid_spacing,periodic_box=tuple(base.box_size))
             writers.append(result)
-            return attach_tracker(result) if tracked else result
+            return attach_tracker(result,support_backend=support_backend) if tracked else result
         def record(output,time,physical):output.receive(time,*analyze(physical))
         online=writer('online',tracked=True)
         evolved=evolve_events(engine,times,consume=lambda t,s:record(online,t,s))
@@ -119,6 +123,7 @@ def run(args):
             counts_equal=evolved.segment_iterations==retained.segment_iterations
             tracking=verify_saved_replay(args.output_dir)
             equivalence.update(shared_hydro_executable=True,driving_carry_matches=driver['passed'],driving_carry_exact=driver['exact'],
+                online_support_backend=tracking['online_support_backend'],replay_support_backend=tracking['replay_support_backend'],
                 segment_iteration_counts_match=counts_equal,online_segment_iterations=evolved.segment_iterations,
                 reference_segment_iterations=retained.segment_iterations,
                 streaming_tracking_match=tracking['streaming_tracking_match'],tracking_saved_replay_match=tracking['tracking_saved_replay_match'],
@@ -155,6 +160,8 @@ def run(args):
 def argument_parser():
     parser=base_parser()
     parser.add_argument('--track-shocks',action='store_true',help='Opt in to checked periodic host-catalog tracking during analysis events.')
+    parser.add_argument('--support-backend',choices=('reference','batched'),default='reference',
+        help='Periodic matching support implementation; batched is opt-in and requires --track-shocks.')
     return parser
 
 

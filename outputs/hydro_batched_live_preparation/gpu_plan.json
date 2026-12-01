@@ -1,0 +1,23 @@
+{
+  "num_cells": 32,
+  "num_analysis": 81,
+  "t_end": 0.5,
+  "pressure": 0.5,
+  "cfl": 0.4,
+  "seed": 42,
+  "driving_velocity": 2.0,
+  "dt_max": 0.005,
+  "periodic_analysis": true,
+  "mhd": false,
+  "winds": false,
+  "modes": [
+    "diagnostics",
+    "tracked",
+    "batched"
+  ],
+  "repeats": 3,
+  "warmups_per_worker": 1,
+  "in_memory_catalog_tracking": true,
+  "delayed_support": false,
+  "energy_integration": false
+}
