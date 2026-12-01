@@ -146,6 +146,12 @@ justify silently promoting gate-specific matches or claiming complete
 turbulent shock tracking. No additional hydro run is needed to review these
 histories and branches.
 
+The synchronized spatial review of the dense graph is now available; see
+[`SPATIAL_TRACKING.md`](SPATIAL_TRACKING.md). It pairs persistent-color 3D
+samples, the saved density slice, sample counts and Mach histories across all
+81 events, with three combination close-ups and one unresolved-fragment view.
+It consumes the existing decisions without rerunning or modifying matching.
+
 ## Commands
 
 Commit and push preparation, then use a working free GPU and the known Python
