@@ -123,3 +123,7 @@ python -m experiments.turbulence.animate_segment_history \
 The assembly is currently an offline consumer of saved associations. It does
 not connect the old nonperiodic delayed-support or streaming tracker to the
 turbulence runner, nor change the hydrodynamic solver or shock-finder physics.
+
+The next prepared experiment tests analysis cadence using one denser sequence
+and its every-fourth-event subset; see [`TRACKING_CADENCE.md`](TRACKING_CADENCE.md).
+The actual 81-event GPU run and its cadence conclusion are pending.

@@ -1,0 +1,30 @@
+{
+  "preparation_passed": true,
+  "gpu_experiment_completed": false,
+  "cadence_improvement_established": false,
+  "tests_passed": 32,
+  "new_cadence_controls": 8,
+  "simulation_preflight_passed": true,
+  "saved_data_smoke": {
+    "events_dense": 21,
+    "events_coarse": 6,
+    "dense_interval": 0.025,
+    "coarse_interval": 0.1,
+    "proposed_81_event_experiment": false,
+    "full_matcher_results_exact_to_previous_checks": 40,
+    "segment_graph_exact_to_previous_checked_graph": true,
+    "source_directory": ".codex-build/tracking_cadence_preflight_n032_final",
+    "scope": "Pipeline check only; not the proposed dense cadence experiment."
+  },
+  "source_sha256": {
+    "experiments/turbulence/compare_tracking_cadence.py": "83a6a91324a1f782a0565fd34b2e50c04bd67248e15b01b397dc07deae24081a",
+    "tests/experiments/test_tracking_cadence.py": "4f912600258f28f4778e6a8c03302825aeada2551f35c17bdbd6bdfda50ad61d"
+  },
+  "smoke_comparison_sha256": "a0ef08116b2424ed20855a23092bd63091925cfc6f59baa668c52a2ef66a14e0",
+  "planned_snapshot_array_bytes": 53084160,
+  "remaining": [
+    "Run 81-event GPU simulation and strict online/offline verification.",
+    "Compare all saved events with the every-fourth-event subset of that same run.",
+    "Review common-endpoint pairs and accepted time spans before drawing a conclusion."
+  ]
+}
