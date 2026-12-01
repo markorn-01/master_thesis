@@ -122,3 +122,34 @@ evolution rather than established statistical stationarity. They do not prove
 physical shock completeness or identify the cause of each detection change.
 The next spatial review can use the saved density slices and surface catalogs
 without another simulation, before porting grouping/tracking across the seam.
+
+## Synchronized spatial review
+
+`experiments.turbulence.animate_spatial` now pairs a 3D detected-sample view with
+the saved XY density slice and nearby shock samples. The 21-event warmer GPU
+animation is in
+`outputs/hydro_turbulence_spatial_iwr_compgpu1_n032_t050_warm_control/`.
+It has 21 decoded frames at 2 fps, fixed box/camera/color scales and previews at
+t=0, 0.10, 0.25 and 0.50. No simulation or shock finder was rerun. Thirteen
+focused spatial-selection and evolution-review tests pass.
+
+The right overlay selects a periodic slab within ±0.5 cell of the saved plane
+z=0.515625, not a projection of all 3D points or an exact mesh intersection.
+The grayscale background uses the actual saved density slice, without display
+smoothing. Shared Mach colors saturate above 6, with clipped-color counts
+reported; values are not removed from the data. Invalid Mach remains visible
+as magenta crosses. Every surface sample is displayed for this run.
+The peak full-box event has 6272 samples and 170 selected slab samples; the
+final event has 3790 and 136 respectively. Those different populations must
+not be compared as if the slice contained all detections.
+
+```sh
+python -m experiments.turbulence.animate_spatial \
+  outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control \
+  --fps 2 --output-dir outputs/hydro_turbulence_spatial_repeat
+```
+
+The renderer uses canonical periodic sample positions, draws no connecting
+edges and assigns no temporal identities. The next grouping work must use
+periodic neighbor distances before adapting the existing temporal tracker;
+this movie does not enable that functionality.
