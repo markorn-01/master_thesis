@@ -1,0 +1,104 @@
+# Longer periodic hydro evolution
+
+## Purpose
+
+Extend the accepted 32³ periodic startup check from t=0.10 to t=0.50, retaining
+the 0.025 analysis interval (21 events). Keep ideal adiabatic hydrodynamics,
+seed 42, driving velocity parameter 2, the same imported driver and primary
+shock analyzer. The nominal driving correlation time is
+`L/(k_driving * velocity) = 1/(2*2) = 0.25`; it is not a measurement of the
+evolving flow's eddy time. Two such times do not establish stationarity.
+
+## CPU preflight findings
+
+| Case | Initial pressure | CFL | Outcome |
+| --- | ---: | ---: | --- |
+| 16³ coarse smoke test | 0.05 | 0.4 | Nonfinite flow before the t=0.20 output |
+| 32³ intended extension | 0.05 | 0.4 | Nonfinite flow before the t=0.25 output |
+| 32³ smaller-timestep control | 0.05 | 0.2 | Nonfinite flow before the t=0.25 output |
+| 32³ warmer control | 0.50 | 0.4 | Completes t=0.50; all 980 saved-field comparisons pass |
+
+A separate hydro-only reproduction, with the same initial conditions and
+analysis-event boundaries but no shock-finder calls, also becomes nonfinite at
+the t=0.25 target. The last valid recorded state is at t≈0.225. This establishes
+that the failure occurs without shock analysis; it does not identify the first
+invalid internal update or establish a precise stability mechanism. The
+configured dt_max still has the previously documented unsplit-branch limitation.
+
+`--cfl` now exposes the existing solver's CFL safety factor. Its default remains
+0.4, and its actual value is recorded. No pressure floors, positivity switches,
+driving equations, solver algorithms, detector thresholds or acceptance
+tolerances were changed. Lowering CFL alone did not solve this cold-case
+failure. The earlier short GPU startup pass remains valid within its scope.
+
+The warmer control changes the physical initial pressure by a factor of ten;
+its initial sound speed is higher by sqrt(10). It is a different, less strongly
+supersonic setup, not a repair of the cold setup or a matching continuation of
+the t=0.10 GPU realization. Its 21-event CPU check passes all 980 saved-field
+comparisons (every saved field is exact), exact final gas/driving carry and 409
+matching solver steps. Maximum recorded relative mass error is about 5.48e-6,
+within the unchanged 1e-5 flow-health limit. No full intermediate online states
+were captured. GPU replication of this longer warmer control is still pending.
+
+## Review figure
+
+`python -m experiments.turbulence.review_evolution RUN --output-dir NEW_DIR`
+reads histories and histogram files without running hydro. It checks matching
+event times, finite positive gas measurements, missing-value conventions,
+sample accounting, fixed histogram bins and the existing mass-health limit.
+It writes a six-panel PNG and a JSON summary with input hashes:
+
+1. Whole-box kinetic and internal gas energies. Internal energy contains
+   reversible compression and heating; it is not the measured shock-flux integral.
+2. Gas RMS local Mach, `sqrt(mean(v² rho/(gamma P)))`, with volume weighting.
+3. Minimum and maximum gas density, showing the developing density contrast.
+4. Detected surface-cell samples and numerically valid distribution samples.
+5. Median and 16th–84th percentile shock Mach values.
+6. Median and 16th–84th percentile directly sampled density ratios.
+
+The last two panels count surface samples equally; they are not area weighted
+or error bars. Missing measurements stay missing. Positive density ratios
+above the uniform ideal-gas RH compression limit are not silently removed:
+these remain direct ratios from the existing sampler in an inhomogeneous,
+unsteady flow, not proof of an individually resolved RH shock. Histogram range
+overflow is checked separately and remains included in percentile summaries.
+
+The warmer CPU example has a peak of 6272 detected samples, declining to 3790
+at t=0.50. Gas RMS local Mach peaks and then decreases while gas internal energy
+keeps increasing. This is measured evolution of an adiabatically heated box;
+it is not evidence of statistically stationary turbulence or the cause of
+every individual change in detection count.
+
+## Evidence and next GPU run
+
+Curated reports, metadata and CSV histories are in
+`outputs/hydro_turbulence_extension_cpu/`. Complete raw CPU outputs are retained
+locally under ignored `.codex-build/turbulence_evolution_runs/`; they are not
+included in the curated reports. The recorded full saved-product comparisons
+were performed before curation. Reproduce into fresh directories to regenerate
+raw sparse catalogs, slices and histogram files.
+
+Figures and summaries:
+
+- `outputs/hydro_turbulence_evolution_review_iwr_n032_t010/`: accepted short GPU run.
+- `outputs/hydro_turbulence_evolution_review_cpu_n032_t050_warm_control/`: longer CPU control.
+
+After committing/pushing and selecting a free GPU, replicate the warmer case:
+
+```sh
+"$THESIS_PY" -m experiments.turbulence.run_separated_pilot \
+  --num-cells 32 --num-analysis 21 --t-end 0.50 \
+  --pressure 0.50 --cfl 0.4 \
+  --periodic-analysis --verify-offline --require-gpu \
+  --output-dir outputs/hydro_turbulence_evolution_iwr_n032_t050_warm_control
+
+cat outputs/hydro_turbulence_evolution_iwr_n032_t050_warm_control/equivalence.json
+
+"$THESIS_PY" -m experiments.turbulence.review_evolution \
+  outputs/hydro_turbulence_evolution_iwr_n032_t050_warm_control \
+  --output-dir outputs/hydro_turbulence_evolution_review_iwr_n032_t050_warm_control
+```
+
+Do not launch the original cold t=0.50 case as a validated long-run setup.
+Resolving its stability, periodic group tracking and performance measurement
+are separate outstanding tasks.

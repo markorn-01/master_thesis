@@ -49,9 +49,17 @@ class HydroTurbulencePilotTests(unittest.TestCase):
     def test_bad_pilot_settings_rejected(self):
         for flags in (['--num-cells', '7'], ['--num-analysis', '2'], ['--pressure', '0'],
                       ['--t-end', 'nan'], ['--driving-velocity', '-1'], ['--dt-max', '0'],
-                      ['--num-cells', '128', '--verify-offline']):
+                      ['--num-cells', '128', '--verify-offline'],['--cfl','0'],['--cfl','nan'],['--cfl','1.1']):
             with self.subTest(flags=flags), self.assertRaises(ValueError):
                 validate_args(argument_parser().parse_args(flags))
+
+    def test_explicit_cfl_changes_only_the_requested_step_safety_factor(self):
+        args=argument_parser().parse_args(['--num-cells','8','--cfl','.2'])
+        _,config,params,_=build_problem(args)
+        self.assertEqual(params.C_cfl,.2)
+        self.assertFalse(config.positivity_config.default_positivity_protection)
+        self.assertEqual(params.turbulence_driving_params.velocity,2.)
+        self.assertEqual(argument_parser().parse_args([]).cfl,.4)
 
 
 if __name__ == '__main__':

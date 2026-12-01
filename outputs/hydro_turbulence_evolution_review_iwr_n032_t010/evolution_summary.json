@@ -1,0 +1,41 @@
+{
+  "review_passed": true,
+  "events": 5,
+  "time_start": 0.0,
+  "time_end": 0.10000000149011612,
+  "num_cells": 32,
+  "backend": "gpu",
+  "mass_max_relative_error": 0.0,
+  "nominal_driving_time": null,
+  "nominal_driving_times_elapsed": null,
+  "internal_energy_change": 0.007293350994586945,
+  "peak_surface_samples": 1495,
+  "final": {
+    "kinetic_energy": 0.33073678612709045,
+    "internal_energy": 0.08229335397481918,
+    "velocity_rms": 0.8172597885131836,
+    "rms_local_mach": 2.8409035205841064,
+    "surface_samples": 1495,
+    "mach_valid_samples": 1495,
+    "density_jump_valid_samples": 1495,
+    "mach_median": 1.795771598815918,
+    "density_jump_median": 2.1442630290985107
+  },
+  "histogram_accounting_passed": true,
+  "finite_positive_flow": true,
+  "gas_mach_definition": "sqrt(volume mean(v^2 rho / (gamma P)))",
+  "shock_summary_weighting": "one count per finite positive detected surface sample; not area weighted",
+  "stationarity_assessed": false,
+  "scope": "Saved histories and histogram accounting only; no new hydro, shock completeness, periodic grouping, stationarity or energy-budget validation.",
+  "input_sha256": {
+    "metadata.json": "be35b5fb914116c6859a4260e8c28b5c4dc343b698e6cbf98198dc2e99f34dfd",
+    "online/flow_history.csv": "fe50cb85242a4a50bace08a069ebc8a2fc8ab05a355ee81761f838fbc94b9a3c",
+    "online/history.csv": "4e09e6f52106e055708e0083047cf333490baf4e42d0a16c6b9cf1f11b8fae67",
+    "online/histograms_0000.npz": "48b98002aff33c99e83f9e54c77e15e88be70d26baea58be215950d465421c88",
+    "online/histograms_0001.npz": "3a56558f475d4beef0700eff0489a8c5438e297271cb83422d2fe91fc1a41930",
+    "online/histograms_0002.npz": "5208037f9bc31d9b7c4dfdd1c622dd9b848952bf91d26d126cffe08e1ac28801",
+    "online/histograms_0003.npz": "0826c469b4350a9077dab7f988973a611c7bc437ad44a95c92abfac5522d8b3a",
+    "online/histograms_0004.npz": "1eaea19d2853e2108b07f0df1839101c2c5c70aab9aaa6fa10c37253db6c54bf"
+  },
+  "review_source_sha256": "423fe32631ee1020131bdd31f995ead393ecbff1f72b286a0ce9444dfe7ac0d8"
+}

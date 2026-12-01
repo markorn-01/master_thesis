@@ -39,9 +39,11 @@ def validate_args(args):
         raise ValueError('num-cells must be a multiple of eight and at least eight.')
     if args.num_analysis < 3:
         raise ValueError('At least three analysis events are required.')
-    values = [args.t_end, args.dt_max, args.driving_velocity, args.pressure]
+    values = [args.t_end, args.dt_max, args.driving_velocity, args.pressure,args.cfl]
     if not np.isfinite(values).all() or min(values) <= 0:
-        raise ValueError('Time, step limit, driving velocity and pressure must be finite and positive.')
+        raise ValueError('Time, step limit, driving velocity, pressure and CFL number must be finite and positive.')
+    if args.cfl>1:
+        raise ValueError('The CFL number must not exceed one.')
     if args.verify_offline and args.num_cells > 64:
         raise ValueError('Stored-state verification is limited to 64 cubed.')
     if getattr(args, 'audit_verification', False) and (
@@ -66,7 +68,7 @@ def build_problem(args):
     state = construct_primitive_state(config=config, registered_variables=rv, density=ones,
         velocity_x=0*ones, velocity_y=0*ones, velocity_z=0*ones, gas_pressure=args.pressure*ones)
     config = finalize_config(config, state.shape)
-    params = SimulationParams(t_end=args.t_end, dt_max=args.dt_max, gamma=5/3,
+    params = SimulationParams(t_end=args.t_end, dt_max=args.dt_max, gamma=5/3,C_cfl=args.cfl,
         snapshot_timepoints=jnp.asarray(np.linspace(0, args.t_end, args.num_analysis), dtype=state.dtype),
         turbulence_driving_params=TurbulenceDrivingParams(velocity=args.driving_velocity))
     return state, config, params, rv
@@ -135,7 +137,7 @@ def run(args):
         raise RuntimeError('A GPU was required but JAX selected another backend.')
     plan = dict(scope='Pinned upstream driving imported into thesis hydro core; not a full upstream upgrade.',
         upstream_commit='09ca814980ec1f170f94febbfcd577b06ae762d3',
-        num_cells=args.num_cells, mhd=False, winds=False, equation_of_state='ideal_gas', gamma=5/3,
+        num_cells=args.num_cells, mhd=False, winds=False, equation_of_state='ideal_gas', gamma=5/3,cfl=float(params.C_cfl),
         boundary='periodic', seed=args.seed, t_end=args.t_end, dt_max=args.dt_max,
         requested_times=np.asarray(params.snapshot_timepoints).tolist(), initial_pressure=args.pressure,
         driving_velocity=args.driving_velocity, solenoidal_weight=.5, amplitude_auto_adjust=False,
@@ -282,6 +284,7 @@ def argument_parser():
     parser.add_argument('--num-analysis', type=int, default=5)
     parser.add_argument('--t-end', type=float, default=.1)
     parser.add_argument('--dt-max', type=float, default=.005)
+    parser.add_argument('--cfl',type=float,default=.4,help='Hydrodynamic CFL safety factor; default preserves the original pilot.')
     parser.add_argument('--driving-velocity', type=float, default=2.)
     parser.add_argument('--pressure', type=float, default=.05)
     parser.add_argument('--seed', type=int, default=42)

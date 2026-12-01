@@ -522,3 +522,9 @@ intermediate online gas states were not captured; the local copy review does
 not independently repeat the recorded final full-state comparison. Before
 adding periodic grouping/tracking, extend the source-free pilot duration at
 fixed resolution and inspect flow histories and the evolving shock population.
+
+The bounded extension and its stability controls are now documented in
+[`EVOLUTION.md`](EVOLUTION.md). The cold setup fails locally near t=0.25 even
+without shock analysis; a distinct warmer-pressure control completes to t=0.50
+on CPU. Use that document's explicit setup and validation scope rather than
+assuming the short startup pass establishes long-time gas stability.

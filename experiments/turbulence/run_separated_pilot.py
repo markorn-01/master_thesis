@@ -13,6 +13,7 @@ import jax
 import numpy as np
 
 from astronomix import get_helper_data
+from astronomix._modules._turbulence_driving import turnover_time,update_interval
 from experiments.turbulence.run_hydro_pilot import (
     argument_parser as base_argument_parser,build_problem,flow_summary,PilotWriter)
 from experiments.wind_bubble.run_online_bubble import diagnostic_payload
@@ -32,8 +33,12 @@ def run(args):
     times=np.asarray(params.snapshot_timepoints)
     plan=dict(execution='separate_compiled_hydro_and_analysis',num_cells=args.num_cells,
         upstream_commit='09ca814980ec1f170f94febbfcd577b06ae762d3',
-        requested_times=times.tolist(),t_end=args.t_end,configured_dt_max=args.dt_max,
+        requested_times=times.tolist(),t_end=args.t_end,configured_dt_max=args.dt_max,cfl=float(params.C_cfl),
         seed=args.seed,initial_pressure=args.pressure,driving_velocity=args.driving_velocity,
+        driving_wave_number=float(params.turbulence_driving_params.k_driving),
+        turnover_time=float(turnover_time(base.turbulence_driving_config,params.turbulence_driving_params)),
+        pattern_update_interval=float(update_interval(base.turbulence_driving_config,params.turbulence_driving_params)),
+        equation_of_state='adiabatic_ideal_gas',
         gamma=5/3,mhd=False,winds=False,boundary='periodic',
         same_hydro_executable_reused=True,driving_carry_preserved=True,
         validation_step_trace=False,hydro_driving_barrier=False,
