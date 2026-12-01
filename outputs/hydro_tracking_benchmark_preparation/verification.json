@@ -1,0 +1,58 @@
+{
+  "preparation_passed": true,
+  "tests_passed": 17,
+  "new_fairness_controls": 8,
+  "cpu_smoke_passed": true,
+  "cpu_num_cells": 16,
+  "cpu_events": 25,
+  "cpu_end_time": 0.15,
+  "cpu_measured_repetitions_per_mode": 3,
+  "cpu_fresh_workers": 2,
+  "cpu_warmups_per_worker": 1,
+  "cpu_primary_comparisons": [
+    {
+      "side": "diagnostics/trial_01/products",
+      "fields": 1160,
+      "exact_fields": 1160
+    },
+    {
+      "side": "diagnostics/trial_02/products",
+      "fields": 1160,
+      "exact_fields": 1160
+    },
+    {
+      "side": "tracked/trial_00/products",
+      "fields": 1160,
+      "exact_fields": 1160
+    },
+    {
+      "side": "tracked/trial_01/products",
+      "fields": 1160,
+      "exact_fields": 1160
+    },
+    {
+      "side": "tracked/trial_02/products",
+      "fields": 1160,
+      "exact_fields": 1160
+    }
+  ],
+  "cpu_tracking_replay_events": 25,
+  "cpu_input_fingerprints_checked": 625,
+  "cpu_sources_match_current_files": true,
+  "cpu_run_from_uncommitted_working_tree": true,
+  "gpu_argument_preflight_passed": true,
+  "gpu32_benchmark_completed": false,
+  "numerical_kernels_or_acceptance_rules_changed": false,
+  "raw_cpu_run": ".codex-build/hydro_tracking_benchmark_cpu16_repeated",
+  "source_sha256": {
+    "experiments/turbulence/benchmark_tracking.py": "16f4db2d355066de63e96b9a941b2ee2411a7c4badc3c154a5369b9637c26f62",
+    "tests/experiments/test_turbulence_tracking_benchmark.py": "5e35c5be6f8bc9a58f871096b1fd016383d72e30eef4a3113dc852955eaeca2e"
+  },
+  "remaining": "Commit/push, then benchmark GPU32 with 81 events through t=0.50, one warmup and three measured repetitions per mode.",
+  "input_sha256": {
+    "outputs/hydro_tracking_benchmark_preparation/cpu16_benchmark.json": "9c12b30cf70d85c174bd84efbbb33c2434548e5dc1f06a3c1525d6c554a90a66",
+    "outputs/hydro_tracking_benchmark_preparation/cpu16_summary.csv": "ced2e9efac831f8799cd432c2a645c9e937950d85b7137747a51efa452085c6a",
+    "outputs/hydro_tracking_benchmark_preparation/gpu_plan.json": "b59f4d5f5bf37dfabe5459967aaac88ed8fb45dfb94c4a272565a0914e2914d7"
+  },
+  "cpu_repeated_tracking_products_match": true
+}

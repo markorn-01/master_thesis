@@ -25,6 +25,11 @@ to 0.50 (61 observations). It represents the dominant connected geometric
 network, not one independently established physical shock. Per-group power,
 energy measurements and tracking performance remain outside this check.
 
+The next bounded measurement compares diagnostics alone with diagnostics plus
+live tracking on this same setup. See [TRACKING_BENCHMARK.md](TRACKING_BENCHMARK.md)
+for the prepared benchmark, verification policy and GPU command. GPU timing
+results remain pending; the CPU smoke test is a functional check only.
+
 ## Bounded objective
 
 Extend the accepted live-tracking integration from 25 events through t=0.15
