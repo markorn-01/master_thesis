@@ -1,5 +1,43 @@
 # Cost added by periodic live tracking
 
+## Completed GPU measurement and local profile
+
+The compgpu1 NVIDIA TITAN Xp measurement is complete in
+`outputs/hydro_tracking_benchmark_iwr_n032_81events_retry/`.
+Median execution time increases from 11.781 s to 85.644 s: +73.863 s,
++626.95%, or 7.269 times the diagnostics-only workflow. Output increases
+from 34.763 MB to 38.422 MB (+3.658 MB, +10.52%). Sampled GPU peaks are
+686 MiB in both modes; whole-worker host RSS peaks are 1.158 and 1.167 GB.
+The equal sampled GPU peaks do not establish equal instantaneous memory use.
+
+The copied-data review checks all 1,969 recorded input fingerprints,
+reproduces the summary and sampled GPU peaks, and repeats all five primary
+product comparisons (3,680 fields each, all exact). Repeated tracking products
+and saved-catalog replay pass. Warmup/trial gas and driving hash agreement
+remains recorded execution evidence; the full arrays are not retained for an
+independent later comparison. Local replay candidate scores differ only by
+roundoff ≤3.553e-15, below the existing reproduction tolerance.
+
+The review table and figure are in
+`outputs/hydro_tracking_benchmark_review_iwr_n032_81events/`.
+This completes the planned GPU cost measurement for the tested configuration.
+
+A separate local Mac saved-catalog profile in
+`outputs/hydro_tracking_host_profile_n032_81events/` reproduces the measured
+tracking products without evolving gas. Two-gate temporal matching takes
+92.2% of its instrumented receive time; spatial grouping takes 2.3%. Within
+matching, neighbor support and candidate construction dominate. Conflict
+selection is small in this test. cProfile and stage timers add overhead, and
+the Mac/software environment differs from the GPU host: these percentages
+identify a local optimization target and do not allocate the GPU experiment's
+added 73.863 seconds directly.
+
+The next bounded optimization target is the per-sample periodic neighbor
+support calculation, including repeated geometry validation and pointwise
+queries. Grouping and matching acceptance rules remain frozen. An optimized
+implementation must first reproduce the saved candidates/decisions and
+segments before a new GPU benchmark can establish any workflow speedup.
+
 ## The comparison
 
 `benchmark_tracking.py` compares two complete workflows:
@@ -131,7 +169,9 @@ cat outputs/hydro_tracking_benchmark_iwr_n032_81events/summary.csv
 
 Use a fresh output directory. Detailed stdout/stderr is captured in each
 mode's `worker.log`; memory polls and worker results are also saved there.
-The first GPU32 measurement remains pending at preparation time.
+The first GPU32 measurement was pending at preparation time. The completed
+measurement and copied-data review are recorded above; preparation artifacts
+retain their original historical status.
 
 The step is complete when the GPU benchmark's checks pass and its costs are
 reviewed with these definitions. Results apply to this setup/cadence and

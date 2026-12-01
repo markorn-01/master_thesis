@@ -27,8 +27,10 @@ energy measurements and tracking performance remain outside this check.
 
 The next bounded measurement compares diagnostics alone with diagnostics plus
 live tracking on this same setup. See [TRACKING_BENCHMARK.md](TRACKING_BENCHMARK.md)
-for the prepared benchmark, verification policy and GPU command. GPU timing
-results remain pending; the CPU smoke test is a functional check only.
+for the benchmark, verification policy and GPU command. The first GPU cost
+measurement and its local host profile are now complete, as recorded there;
+the next target is speeding up neighbor-support construction without changing
+the accepted model.
 
 ## Bounded objective
 
