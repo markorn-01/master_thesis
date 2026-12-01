@@ -115,5 +115,6 @@ integration, stationary-turbulence validation or physical shock identities.
 
 The next incremental replay milestone has now passed; see
 [`PERIODIC_STREAMING.md`](PERIODIC_STREAMING.md). The same partitions, IDs,
-branches and statistics are reproduced one event at a time. Connecting that
-tracker to the turbulence runner remains a separate next step.
+branches and statistics are reproduced one event at a time. The subsequent
+opt-in runner connection is described in [`TRACKED_RUNNER.md`](TRACKED_RUNNER.md);
+local CPU integration checks are complete and GPU validation remains pending.

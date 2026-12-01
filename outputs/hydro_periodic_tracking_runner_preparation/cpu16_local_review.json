@@ -1,0 +1,14 @@
+{
+  "review_passed": true,
+  "compared_saved_fields": 1160,
+  "saved_fields_exact": 1160,
+  "online_in_memory_tracking_events": 25,
+  "group_observations": 23,
+  "final_gas_state_recorded_exact": true,
+  "driving_carry_recorded_exact": true,
+  "tracking_records_exact": true,
+  "physical_identity_established": false,
+  "source_and_input_fingerprints_match": true,
+  "raw_directory": ".codex-build/periodic_tracking_runner_cpu_n016_t015",
+  "scope": "Local CPU16 integration control only. Recorded final arrays are not retained for a new independent full-state readback. GPU32 validation remains pending."
+}

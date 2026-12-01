@@ -1,0 +1,22 @@
+{
+  "control_completed": true,
+  "scope": "Rejected CPU32 preflight and matching untracked control; not an accepted hydro run or full-state equality test.",
+  "tracked_status": "failed",
+  "untracked_status": "failed",
+  "primary_product_files_byte_exact": 65,
+  "mass_max_relative_error": 2.1219253540039062e-05,
+  "mass_limit": 1e-05,
+  "maximum_error_event": 1,
+  "maximum_error_time": 0.0062500000931322575,
+  "tolerance_changed": false,
+  "physics_changed": false,
+  "tracking_introduced_primary_product_differences": false,
+  "input_sha256": {
+    ".codex-build/periodic_tracking_runner_cpu_n032_t0125/metadata.json": "6fa58fbf7c56ad287dd56634430d41c34ff76d94fecb840abc2b57ddcf40d633",
+    ".codex-build/periodic_tracking_runner_cpu_n032_t0125/online/flow_history.csv": "daae9cd68a7b1f4b17f0e58c30e76d05ab5f497474e42da1ee6bce8381d6865c",
+    ".codex-build/periodic_tracking_runner_cpu_n032_t0125/online/history.csv": "18b6513ecf17f76b39b2ab5d763ac74550809b22785359a39d23812c0bc26464",
+    ".codex-build/periodic_tracking_untracked_control_cpu_n032_t0125/metadata.json": "b4187e9ed125cdc5fb533bfbcae83e495f75605e7e3f1680ab78be3e34a4c2ae",
+    ".codex-build/periodic_tracking_untracked_control_cpu_n032_t0125/online/flow_history.csv": "daae9cd68a7b1f4b17f0e58c30e76d05ab5f497474e42da1ee6bce8381d6865c",
+    ".codex-build/periodic_tracking_untracked_control_cpu_n032_t0125/online/history.csv": "18b6513ecf17f76b39b2ab5d763ac74550809b22785359a39d23812c0bc26464"
+  }
+}

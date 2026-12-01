@@ -5,8 +5,10 @@
 `PeriodicStreamingShockHistory` now processes source-free periodic catalogs
 one event at a time and reproduces the checked dense-cadence batch histories.
 It is a host-side consumer of sparse schema-4 catalogs, not hydrodynamic states.
-This completes the independent replay stage. It is **not yet connected to the
-turbulence runner**, and no new GPU simulation was performed for this check.
+This completes the independent replay stage, with no new GPU simulation for
+that check. A subsequent opt-in runner connection is now implemented and
+CPU16-tested; see [`TRACKED_RUNNER.md`](TRACKED_RUNNER.md). Its GPU32 validation
+is still pending and is separate from the replay result below.
 
 The input is the accepted warmer 32³ GPU sequence with 81 events over t=0–0.50.
 Replay results are in `outputs/hydro_periodic_streaming_replay_iwr_n032_81events/`.
@@ -128,7 +130,8 @@ geometry counts. `finish.json` records final counters/release, `replay.json`
 records independent replay provenance and `equivalence.json` records the
 subsequent batch comparison.
 
-Next is an opt-in connection to the turbulence runner followed by a small
-in-simulation agreement check. The replay alone does not establish GPU runner
+The opt-in runner connection and local CPU control are described in
+[`TRACKED_RUNNER.md`](TRACKED_RUNNER.md); a small GPU integration check remains
+outstanding. The replay alone does not establish GPU runner
 integration, physical shock identity, completeness, stationary turbulence,
 power/energy accuracy or general runtime scaling.
