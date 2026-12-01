@@ -11,6 +11,26 @@ import numpy as np
 SCHEMA_VERSION = 2
 
 
+def wrap_periodic_catalog(catalog,box_size):
+    """Canonical coordinates plus the original ray image; do not filter rows."""
+    lengths=np.asarray(box_size,dtype=float)
+    if lengths.shape!=(3,) or not np.isfinite(lengths).all() or (lengths<=0).any():
+        raise ValueError('Periodic catalog needs three positive finite box lengths.')
+    result=dict(catalog)
+    for name in ('positions','upstream_positions','downstream_positions'):
+        values=np.asarray(catalog[name])
+        if values.ndim!=2 or values.shape[1]!=3:
+            raise ValueError('Periodic coordinates must be arrays of three-vectors.')
+        result[name+'_unwrapped']=values.copy()
+        with np.errstate(invalid='ignore'):
+            result[name]=np.mod(values,lengths)
+    result.update(schema_version=np.asarray(4,dtype=np.int32),
+        catalog_kind=np.asarray('periodic_unlabeled_surface_samples'),
+        periodic_box_size=lengths,
+        coordinate_convention=np.asarray('wrapped half-open [0,L); *_unwrapped retains the local ray image'))
+    return result
+
+
 def source_overlap_flags(upstream_radii, downstream_radii, positions_valid, injection_radius):
     """Classify known endpoints; false flags alone do not imply known geometry."""
     up, down = np.asarray(upstream_radii), np.asarray(downstream_radii)

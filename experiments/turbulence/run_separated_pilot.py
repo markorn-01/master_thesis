@@ -14,7 +14,7 @@ import numpy as np
 
 from astronomix import get_helper_data
 from experiments.turbulence.run_hydro_pilot import (
-    argument_parser,build_problem,flow_summary,PilotWriter)
+    argument_parser as base_argument_parser,build_problem,flow_summary,PilotWriter)
 from experiments.wind_bubble.run_online_bubble import diagnostic_payload
 from experiments.turbulence.separate_evolution import HydroAdvance,evolve_events,compare_driving_histories
 from experiments.turbulence.verification import compact_verification,full_verification
@@ -24,6 +24,9 @@ def run(args):
     if args.trace_evolution or args.hydro_driving_barrier:
         raise ValueError('Separated execution does not use the step observer or barrier candidate.')
     state,base,params,registry=build_problem(args)
+    periodic=bool(getattr(args,'periodic_analysis',False))
+    if periodic and args.num_cells<16:
+        raise ValueError('Periodic analysis needs at least 16 cells per axis.')
     if args.require_gpu and jax.default_backend()!='gpu':
         raise RuntimeError('A GPU was required but JAX selected another backend.')
     times=np.asarray(params.snapshot_timepoints)
@@ -36,12 +39,15 @@ def run(args):
         validation_step_trace=False,hydro_driving_barrier=False,
         verification_only_full_state_capture=args.audit_verification,
         stationary_turbulence_established=False,group_tracking_enabled=False,
-        shock_boundary_scope='Existing nonwrapping finder; complete periodic shock detection is not established.',
+        periodic_analysis=periodic,analysis_halo_cells=16 if periodic else 0,
+        shock_boundary_scope=('Opt-in wrapped halo, cropped primary diagnostics and canonical periodic catalogs; no periodic tracking.'
+                              if periodic else 'Existing nonwrapping finder; complete periodic shock detection is not established.'),
+        boundary_clearance_meaning='Distance to the coordinate cut, not a physical wall.' if periodic else 'Native array-edge clearance.',
         dt_max_scope='Existing unsplit CFL branch does not enforce configured dt_max; driving/CFL/event limits remain.')
     if args.preflight_only:
         print(json.dumps(plan,indent=2));return plan
     args.output_dir.mkdir(parents=True,exist_ok=False)
-    sources=[Path(__file__),Path('experiments/turbulence/separate_evolution.py'),
+    sources=[Path(__file__),Path('experiments/turbulence/separate_evolution.py'),Path('experiments/shock/periodic.py'),
         Path('experiments/turbulence/run_hydro_pilot.py'),Path('experiments/turbulence/verification.py'),
         Path('experiments/turbulence/audit_pilot_comparison.py'),
         Path('astronomix/time_stepping/time_integration.py'),Path('astronomix/time_stepping/_time_loop.py'),
@@ -65,12 +71,13 @@ def run(args):
         analysis_config=base._replace(return_snapshots=False,activate_snapshot_callback=False)
         def payload(physical):
             return (flow_summary(physical,base,params,registry),
-                *diagnostic_payload(physical,analysis_config,registry,helper,sampling_quality=True),
+                *diagnostic_payload(physical,analysis_config,registry,helper,sampling_quality=True,periodic=periodic),
                 physical[registry.density_index,:,:,args.num_cells//2],
                 physical[registry.pressure_index,:,:,args.num_cells//2])
         analyze=jax.jit(payload)
         def writer(side,capture=False):
-            result=PilotWriter(args.output_dir/side,centers,base.grid_spacing,capture_states=capture)
+            result=PilotWriter(args.output_dir/side,centers,base.grid_spacing,capture_states=capture,
+                               periodic_box=tuple(base.box_size) if periodic else None)
             writers.append(result);return result
         def record(output,time,physical):
             if output.state_directory is None:
@@ -140,6 +147,13 @@ def run(args):
         meta_path.write_text(json.dumps(metadata,indent=2)+'\n')
     print(json.dumps(equivalence or checks,indent=2),flush=True)
     return equivalence or checks
+
+
+def argument_parser():
+    parser=base_argument_parser()
+    parser.add_argument('--periodic-analysis',action='store_true',
+                        help='Opt-in periodic halo analysis and wrapped source-free catalogs; no periodic group tracking.')
+    return parser
 
 
 if __name__=='__main__':

@@ -86,8 +86,8 @@ def flow_summary(state, config, params, rv):
 
 
 class PilotWriter:
-    def __init__(self, path, centers, spacing, *, capture_states=False):
-        self.primary = CollisionWriter(path, centers, spacing, sources=())
+    def __init__(self, path, centers, spacing, *, capture_states=False,periodic_box=None):
+        self.primary = CollisionWriter(path, centers, spacing, sources=(),periodic_box=periodic_box)
         self.path = Path(path)
         self.flow = []
         self.states = []

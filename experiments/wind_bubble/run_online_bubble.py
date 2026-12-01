@@ -252,12 +252,16 @@ def verify_products(online, offline):
     return verification
 
 
-def diagnostic_payload(physical, config, registry, helper, *, sampling_quality=False):
+def diagnostic_payload(physical, config, registry, helper, *, sampling_quality=False, periodic=False):
     """Shared fixed-shape primary fields for online and benchmark workflows."""
-    result, mach, flux, samples = analyze_shock_state_device(physical, config, registry, helper)
-    _, _, rho2, rho1, valid, post, pre = samples
+    result, mach, flux, samples = analyze_shock_state_device(physical, config, registry, helper,periodic=periodic)
+    _, _, rho2, rho1, valid, post, pre = samples[:7]
     payload = (result.shock_surface_cells, result.shock_surface_offsets,
             result.shock_direction, mach, flux, rho2, rho1, valid)
+    if periodic:
+        if not sampling_quality:
+            raise ValueError('Periodic payload requires sampling distances and actual query coordinates.')
+        return (*payload,post,pre,*samples[7:10])
     return (*payload, post, pre) if sampling_quality else payload
 
 

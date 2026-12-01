@@ -312,6 +312,7 @@ def get_profile_aware_post_pre_shock_values(
     center_offsets=None,
     step_size=0.25,
     outside_offsets=(0.25, 0.5, 0.75, 1.0, 1.25, 1.5),
+    return_coordinates=False,
 ):
     """Select upstream and downstream states from short pressure profiles.
 
@@ -338,7 +339,9 @@ def get_profile_aware_post_pre_shock_values(
 
     Distances and offsets are measured in grid-cell units.  The return layout
     matches :func:`get_adaptive_post_pre_shock_values` so callers can compare
-    the two estimators directly.
+    the two estimators directly. With ``return_coordinates=True``, append the
+    actual center, downstream and upstream interpolation coordinates in array
+    index units. This records the queries without changing sample selection.
     """
     ndim = pressure.ndim
     if shock_direction.shape[0] != ndim:
@@ -374,6 +377,7 @@ def get_profile_aware_post_pre_shock_values(
         field_b_samples = []
         valid_samples = []
         distance_samples = []
+        coordinate_samples = []
         for offset in outside_offsets:
             distance = exit_distance + jnp.asarray(
                 offset, dtype=coordinate_dtype
@@ -411,18 +415,23 @@ def get_profile_aware_post_pre_shock_values(
             field_b_samples.append(field_b_sample)
             valid_samples.append(valid)
             distance_samples.append(distance)
-        return (
+            if return_coordinates:
+                coordinate_samples.append(sample_coordinates)
+        profiles = (
             jnp.stack(pressure_samples, axis=0),
             jnp.stack(field_b_samples, axis=0),
             jnp.stack(valid_samples, axis=0),
             jnp.stack(distance_samples, axis=0),
         )
+        if return_coordinates:
+            profiles = (*profiles,jnp.stack(coordinate_samples,axis=0))
+        return profiles
 
     post_profiles = sample_candidates(-1.0, post_exit_distance, post_limit)
     pre_profiles = sample_candidates(1.0, pre_exit_distance, pre_limit)
 
     def select_profile(profiles, select_largest):
-        pressure_samples, field_b_samples, valid_samples, distances = profiles
+        pressure_samples, field_b_samples, valid_samples, distances = profiles[:4]
         fill_value = -jnp.inf if select_largest else jnp.inf
         selectable_pressure = jnp.where(
             valid_samples, pressure_samples, fill_value
@@ -436,19 +445,26 @@ def get_profile_aware_post_pre_shock_values(
         def gather(values):
             return jnp.take_along_axis(values, gather_index, axis=0)[0]
 
-        return (
+        selected = (
             gather(pressure_samples),
             gather(field_b_samples),
             gather(distances),
             jnp.any(valid_samples, axis=0),
         )
+        if return_coordinates:
+            indices=jnp.broadcast_to(selected_index[jnp.newaxis,jnp.newaxis,...],
+                                     (1,ndim,*pressure.shape))
+            selected=(*selected,jnp.take_along_axis(profiles[4],indices,axis=0)[0])
+        return selected
 
-    pressure_post, field_b_post, post_distance, post_valid = select_profile(
+    post_selected = select_profile(
         post_profiles, select_largest=True
     )
-    pressure_pre, field_b_pre, pre_distance, pre_valid = select_profile(
+    pre_selected = select_profile(
         pre_profiles, select_largest=False
     )
+    pressure_post, field_b_post, post_distance, post_valid = post_selected[:4]
+    pressure_pre, field_b_pre, pre_distance, pre_valid = pre_selected[:4]
     valid = (
         post_valid
         & pre_valid
@@ -457,7 +473,7 @@ def get_profile_aware_post_pre_shock_values(
         & (field_b_pre > 0.0)
     )
 
-    return (
+    values = (
         pressure_post,
         pressure_pre,
         field_b_post,
@@ -466,6 +482,7 @@ def get_profile_aware_post_pre_shock_values(
         post_distance,
         pre_distance,
     )
+    return (*values,coordinates,post_selected[4],pre_selected[4]) if return_coordinates else values
 
 
 def get_plateau_aware_post_pre_shock_values(

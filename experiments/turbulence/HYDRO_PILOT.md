@@ -436,6 +436,69 @@ python -m experiments.turbulence.audit_periodic_shocks \
   --resolutions 32 --output-dir outputs/periodic_shock_audit_new
 ```
 
-Next: add explicitly opt-in periodic handling to the shared primary analyzer,
-including cropping and consistent sample-coordinate wrapping, preserve existing
-open-boundary behavior, then test on saved pilot states before a longer run.
+## Opt-in periodic analysis
+
+The separated runner now accepts `--periodic-analysis`. It periodically copies
+sixteen cells around the physical state before running the existing detector
+and bounded samplers, then crops every output grid back to the physical box.
+Surface counts are recomputed after cropping, so halo copies are not counted.
+The halo covers the current ray searches, candidate offsets and interpolation
+probes; changes to those stencil bounds require reviewing the halo bound.
+Hydro evolution and forcing are unchanged. The old nonwrapping analysis remains
+the default, including for the existing wind-bubble runners.
+
+This mode currently requires an unpadded Cartesian 3D hydro grid with at least
+16 cells per axis, periodic gas boundaries on all axes and no wind sources.
+The device helper returns the primary Mach/flux and sampled states; its periodic
+sample tuple additionally includes the actual center, downstream and upstream
+query coordinates in padded array-index units. The host adapter also crops its
+existing diagnostic alternatives and uses minimum-image radial distances.
+Those alternatives have not received the same periodic validation as the
+primary estimator. No Mach relation or detection threshold was changed.
+
+Periodic catalogs use schema 4. Positions and sampling endpoints are wrapped
+into `[0,L)` on each axis, with `*_unwrapped` fields preserving the local ray
+image. They use the sampler's actual float32 query coordinates, converted to
+float64 before subtracting the halo origin. Rebuilding endpoints from distances
+on the CPU introduced small coordinate errors; the initial failed readback is
+retained alongside the corrected report. Numerical sampling validity remains
+separate from geometry validity. No rows are removed merely for crossing the
+coordinate cut. The history's boundary-clearance field is distance to that cut,
+not distance to a physical wall.
+
+Six new targeted tests and the existing regression checks cover seam and
+corner translations, all three axes, sharp/broadened planar jumps, physical-grid
+cropping, endpoint interpolation and the unchanged legacy analyzer interface.
+On one saved 32³ pilot state at t=0.10, native analysis finds 1382 samples and
+periodic analysis finds 1495, including 137 in the outermost grid layer. These
+are detected sample counts, not counts of physical shock objects. Independent
+NumPy interpolation at all 1495 valid exported endpoints recovers pressure and
+density within the unchanged relative/absolute tolerances `1e-6`/`1e-8`.
+The input is from the earlier GPU step-trace experiment, not a full state from
+the accepted compact run (which did not save complete intermediate states).
+See `outputs/periodic_analysis_saved_pilot_cpu_n032/`.
+
+The 16³ CPU separated compact run passes all 260 saved-field comparisons, exact
+histogram counts, exact final gas and driving carry, and equal interval step
+counts `[2,3,4,5]`. Its final gas hash also matches the earlier native-analysis
+CPU control. Complete intermediate online states were not recorded. Evidence:
+`outputs/hydro_periodic_compact_cpu_n016/`. This is startup workflow validation,
+not stationary turbulence, physical convergence or performance validation.
+
+This halo implementation has a temporary memory cost: at 32³, the analyzer
+operates on 64³ grids. Nine additional fixed-shape coordinate grids transfer to
+the host before sparse packing. Periodic grouping, tracking, meshing and
+per-group energy remain unported; the writer rejects periodic tracking/power
+requests rather than silently applying Euclidean distances across the seam.
+
+After committing and pushing, run one normal compact GPU check before extending
+the duration or resolution. Use a fresh output directory:
+
+```sh
+"$THESIS_PY" -m experiments.turbulence.run_separated_pilot \
+  --num-cells 32 --num-analysis 5 --t-end 0.10 \
+  --periodic-analysis --verify-offline --require-gpu \
+  --output-dir outputs/hydro_periodic_compact_iwr_n032
+
+cat outputs/hydro_periodic_compact_iwr_n032/equivalence.json
+```
