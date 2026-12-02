@@ -32,10 +32,12 @@ class PeriodicTrackingProducts:
     Emitted deltas are written/discarded. Only the incremental tracker retains
     previous geometry. close(success=False) marks incomplete products failed.
     """
+    _tracker_type=PeriodicStreamingShockHistory
+
     def __init__(self,directory,*,catalog_input='current_in_memory_catalog',support_backend='reference'):
         if catalog_input not in ('current_in_memory_catalog','saved_catalog_verification_replay'):
             raise ValueError('Specify the actual input path for tracking provenance.')
-        self.tracker=PeriodicStreamingShockHistory(support_backend=support_backend)
+        self.tracker=self._tracker_type(support_backend=support_backend)
         self.directory=Path(directory);self.directory.mkdir(parents=True,exist_ok=False)
         self.events=0;self.groups=0;self.closed=False;self.failed=False
         self.stream=(self.directory/'group_history.csv').open('x',newline='')
@@ -83,7 +85,7 @@ def load_delta(directory,index):
     with gzip.open(Path(directory)/f'event_{index:04d}.json.gz','rt') as stream:return json.load(stream)
 
 
-def verify_saved_replay(root):
+def verify_saved_replay(root,*,_products_type=PeriodicTrackingProducts):
     """Verification phase only: replay offline-reference catalogs after hydro."""
     from experiments.turbulence.check_periodic_streaming import reproduction_difference
     from experiments.turbulence.group_periodic import sorted_edges
@@ -92,7 +94,7 @@ def verify_saved_replay(root):
     if meta['status']!='complete' or meta['input_catalogs_read_from_disk']:
         raise ValueError('Require completed in-memory online tracking.')
     # Verify both online backends against the reference support implementation.
-    reference=PeriodicTrackingProducts(root/'offline_tracking_reference',catalog_input='saved_catalog_verification_replay',
+    reference=_products_type(root/'offline_tracking_reference',catalog_input='saved_catalog_verification_replay',
         support_backend='reference')
     succeeded=False
     try:

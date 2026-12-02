@@ -1,0 +1,139 @@
+# One wind source in driven hydrodynamic turbulence
+
+## Bounded objective and status
+
+Develop turbulence, activate one stationary source, and keep the driving
+running while recording periodic shock diagnostics and geometric histories.
+This follows the spin-up/activation pattern in the pinned upstream example
+`examples/gallery/stellar_wind/turbulent_stellar_wind.py`, but uses the thesis
+finite-volume hydrodynamic solver and existing EI injection. It is not a full
+upstream solver upgrade or the magnetized finite-difference example.
+
+Local integration is complete; the GPU pilot is pending. Preparation evidence
+is in `outputs/wind_turbulence_preparation/`. Fifty-three focused tests pass,
+including eight new source/geometry/activation controls and existing
+source-free, matching, source-activation and bubble regressions. The final
+16³ CPU smoke has nine events over t=0–0.10, activation at t≈0.03 (between
+output events), and radius 0.125. All 458 saved primary fields, final gas and
+driving carry, and all nine batched/reference tracking records match exactly.
+The smoke includes nine nonempty group observations; it does not establish
+long-lived group continuity. The recorded mass error against prescribed
+injection is 2.1142e-6 relative to initial box mass, below the existing 1e-5
+flow-health threshold. No tolerance or matching rule was relaxed.
+
+## Prepared GPU setup
+
+- 32³ cells; periodic hydrodynamics; no magnetic fields or cooling.
+- Initial density 1, pressure 0.50, gamma 5/3, CFL 0.4.
+- Driving velocity 2, seed 42, continuing throughout the run.
+- 61 events over t=0–0.375, nominal interval 0.00625.
+- One source at (0.5, 0.5, 0.5), enabled at t=0.25.
+- Injection radius 0.0625 (two cells), mass parameter 0.1 and terminal velocity
+  10 in dimensionless code units. This is a deliberately bounded integration
+  experiment, not a physically calibrated stellar model.
+- Batched online tracking, checked by reference saved-catalog replay.
+
+At this resolution, the existing radius-minus-half-cell injection mask
+contains eight cells. Analytic-volume EI normalization therefore gives a
+discrete mass rate of 0.02387324 and a prescribed mechanical-power coefficient
+of 1.19366207. These differ from the nominal mass parameter and nominal
+luminosity. The mechanical coefficient is evaluated before the existing
+state-dependent pressure conversion; it is not measured net gas-energy input.
+A later resolution comparison must account for the discrete source budget.
+
+The wind phase lasts 0.125 time units. The spin-up lasts one nominal driving
+time in this setup; developed motion does not imply statistical stationarity.
+There is no required bubble radius, shock count or group count for acceptance.
+
+## What changed
+
+`run_wind_pilot.py` is an explicit new runner; the existing source-free runners
+and their restrictions remain. `WindHydroAdvance` uses the existing integration
+core and scheduled EI source. It creates the initial loop carry once and
+passes that complete carry between analysis intervals, including across wind
+activation. It never restarts from gas alone or reseeds the turbulent driver.
+The existing source-aware timestep and activation limiter determine injection
+timing, including when activation falls between diagnostic events.
+
+The analysis-only configuration disables injection while evaluating the
+physical gas with the unchanged periodic halo analyzer. No injection is run
+on the enlarged halo. Source filtering and overlap flags use the original
+physical coordinates and actual exported sampling endpoints on the host.
+Activation times and source positions are stored in solver precision so the
+host geometry flags use the same gate as the numerical source.
+
+Wind catalogs use a distinct schema 5:
+
+- Before activation, retain all detected surface samples, including those
+  inside the future source location; source-overlap flags are false.
+- At and after activation, select refined surface positions outside the
+  nominal injection sphere. At the activation instant, the source is enabled
+  but its integrated input is still zero.
+- Retain upstream and downstream endpoint-overlap flags, using minimum-image
+  periodic distances. A surface outside injection can still sample inside it.
+- Record source position, start time, active flag, radius, distances, canonical
+  coordinates and unwrapped local query images. Unknown endpoint geometry
+  remains distinct from a known endpoint outside the source.
+
+The wind-aware tracker validates this metadata and preserves the overlap
+statistics. Proximity, signed-normal grouping, association gates and segment
+assignment are unchanged. This introduces no shock ownership by the source,
+forward/reverse radial identity, new clustering, per-group power or energy.
+The original source-free tracker still rejects wind catalogs.
+
+Three small extension hooks connect the new adapters to the existing catalog
+writer, catalog validator dispatch and tracking product writer/replay. Existing
+source-free and bubble behavior is covered by the focused regression checks.
+
+## Verification
+
+Periodic total mass is no longer constant: the health check compares measured
+mass with initial mass plus the discrete injection rate times active duration.
+`source_history.csv` records the enabled state, active duration, expected mass
+and prescribed accumulated mechanical input. That last column is a source
+prescription, not accumulated measured dissipated energy or total gas energy.
+
+With `--verify-offline`, online and retained-state paths reuse the same hydro
+executable. The existing strict product/final-state policy, full driving-carry
+comparison, interval step counts and reference tracking replay must pass. No
+complete intermediate online gas states are captured. These are execution and
+data-handling checks, not independent validation of physical shock identities
+or causal separation of wind-generated shocks from background turbulent shocks.
+
+The prepared source-free visualizers intentionally reject wind runs. Wind
+readback and visualization are the next task after copying a successful GPU
+pilot; do not relabel schema 5 as source-free to bypass those checks.
+
+## Run on a selected free GPU
+
+Commit and push this preparation, then on the GPU host:
+
+```sh
+cd ~/master_thesis
+git stash push -u -m "Preserve GPU outputs before wind turbulence pilot" -- outputs/
+git switch phase6/hydro-turbulence
+git pull --ff-only
+
+export THESIS_PY="$HOME/.venvs/master-thesis-py312/bin/python"
+export XLA_PYTHON_CLIENT_PREALLOCATE=false
+# Set CUDA_VISIBLE_DEVICES to the free GPU index you selected.
+"$THESIS_PY" -m experiments.wind_bubble.check_gpu_environment &&
+"$THESIS_PY" -m experiments.turbulence.run_wind_pilot \
+  --num-cells 32 --num-analysis 61 --t-end 0.375 \
+  --pressure 0.50 --cfl 0.4 --seed 42 --driving-velocity 2 \
+  --wind-start 0.25 --wind-position 0.5 0.5 0.5 \
+  --wind-radius 0.0625 --wind-mass-rate 0.1 --wind-velocity 10 \
+  --periodic-analysis --track-shocks --support-backend batched \
+  --verify-offline --require-gpu \
+  --output-dir outputs/wind_turbulence_pilot_iwr_n032
+
+cat outputs/wind_turbulence_pilot_iwr_n032/equivalence.json
+cat outputs/wind_turbulence_pilot_iwr_n032/checks.json
+```
+
+Keep failed output and reports; use a new directory on a justified retry. Do
+not weaken tolerances or modify parameters silently to obtain a pass.
+
+Finish this combined pilot when GPU checks, copied source/product/geometry
+readback and an inspected animation all pass. Further sources, longer runs,
+smooth periodic meshes and power/energy integration are separate tasks.

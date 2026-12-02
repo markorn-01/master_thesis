@@ -30,7 +30,8 @@ The animation decodes to 81 frames at 2 fps, lasting 40.5 s. Initial,
 combination, middle and final previews were visually inspected. This bounded
 higher-resolution execution/output/tracking check is complete. There is no
 new timing, stationarity, completeness, periodic energy or convergence claim.
-Wind-in-turbulence integration is the subsequent task.
+Wind-in-turbulence integration is the subsequent task. Its explicit new runner,
+local checks and pending GPU command are in [WIND_PILOT.md](WIND_PILOT.md).
 
 The preparation record is retained below for reproducibility.
 `outputs/hydro_tracking_n064_preparation/` contains the two configuration plans

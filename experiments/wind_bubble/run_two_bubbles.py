@@ -107,15 +107,18 @@ class CollisionWriter:
                 self.stream.close()
                 raise
 
+    def _make_catalog(self, time, fields):
+        return make_catalog(time, fields[:10], self.centers, self.dx, self.sources,
+                            periodic_box=self.periodic_box,
+                            sample_coordinates=fields[10:13] if self.periodic_box is not None else None)
+
     def receive(self, time, *fields):
         if self.rows and float(time) <= self.rows[-1]['time']:
             raise ValueError('Analysis times must increase strictly.')
         expected=15 if self.periodic_box is not None else 12
         if len(fields) != expected:
             raise ValueError(f'Expected {expected} fields including primary grids, optional periodic query coordinates and two background slices.')
-        catalog, total = make_catalog(time, fields[:10], self.centers, self.dx, self.sources,
-                                      periodic_box=self.periodic_box,
-                                      sample_coordinates=fields[10:13] if self.periodic_box is not None else None)
+        catalog, total = self._make_catalog(time, fields)
         count = len(catalog['positions'])
         mh, mi = distribution(catalog['mach'], MACH_EDGES)
         rh, ri = distribution(catalog['density_jump'], DENSITY_EDGES)

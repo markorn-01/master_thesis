@@ -70,9 +70,12 @@ class PeriodicStreamingShockHistory:
             max_processing_geometry_catalogs=self._max_processing_catalogs,
             max_processing_geometry_bytes=self._max_processing_geometry_bytes)
 
+    def _prepare_catalog(self,catalog):
+        return owned_periodic_catalog(catalog)
+
     def push(self,catalog):
         if self._closed:raise ValueError('Tracker is closed.')
-        data=owned_periodic_catalog(catalog)
+        data=self._prepare_catalog(catalog)
         time,spacing,box,shape=(data[k] for k in ('time','grid_spacing','periodic_box_size','grid_shape'))
         if self._previous is not None and time<=self._previous['time']:
             raise ValueError('Events must arrive in strictly increasing actual time order.')
