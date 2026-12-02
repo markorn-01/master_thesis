@@ -73,8 +73,43 @@ denser smoke closes this gap without changing association rules or tolerances.
 
 The 61-event check reproduces every previously accepted postprocessed energy
 row exactly. Both inputs are explicitly marked as saved replay; it is not
-presented as a new live 32³ simulation. The matching 32³ GPU run remains the
-next validation action.
+presented as a new live 32³ simulation. The subsequent matching 32³ GPU run
+has now passed and its copied products have been independently read back.
+
+## Accepted 32³ GPU result
+
+`outputs/wind_turbulence_live_energy_iwr_n032/` contains the completed 61-event
+GPU run with 101 retained group observations. All 2,902 online/offline primary
+fields match exactly. The GPU reports exact final gas/driving states, tracking
+records and energy rows, with unchanged acceptance rules and tolerances.
+
+Local readback validates the original source/product fingerprints, source
+geometry and mass ledger, tracking partitions/decisions, energy metadata and
+CSV records. Fresh local power/energy calculations reproduce every saved
+energy row exactly. Independent batch checks pass for 58 usable-surface
+intervals, 23 strict intervals and three accepted combinations. Fifteen
+distance-specific relationships carry no energy. Four local tracking candidate
+score records differ only by at most 3.55e-15; all decisions, identities and
+statistics reproduce exactly under the existing 1e-12 replay bound.
+
+T35 accumulates 0.91087393 measured usable-surface energy from t=0.125 to
+0.375; its strict integral is 0.09634578. Usable included-time coverage is
+100%, strict included-time coverage 12.5%, and integrated usable estimated-area
+coverage 99.8896%. This network predates wind activation, so its energy is not
+wind-only heating. T42 has only one observation and no integrated interval.
+
+The recorded GPU final-state equality is not independently recomputed locally:
+full final arrays were not copied. Local verification covers saved products,
+recorded evidence and scalar/graph reproduction. It evolves no gas and makes
+no additional physical or energy-budget claim.
+
+See [the local review](../../outputs/wind_turbulence_live_energy_review_iwr_n032/README.md).
+
+```sh
+python -m experiments.turbulence.review_live_energy \
+  outputs/wind_turbulence_live_energy_iwr_n032 \
+  --output-dir NEW_LOCAL_REVIEW_DIRECTORY
+```
 
 Artifacts:
 
@@ -133,4 +168,4 @@ python -m experiments.turbulence.check_wind_energy_hook \
 
 The existing accepted output directories and fingerprints remain unchanged.
 A spatial animation synchronized with the new energy products is a later
-presentation task after the matching GPU result is accepted.
+presentation task; the matching GPU result and copied-data review are accepted.

@@ -222,5 +222,6 @@ The separate `run_wind_energy_pilot --measure-group-energy` entry point now
 connects those same measurements to the current in-memory catalog and emitted
 tracking delta. The original runner is unchanged. Local 16³ hydro checks,
 including nonzero energy intervals and a combination, and exact 61-event
-saved-energy hook reproduction pass. Matching 32³ GPU validation is pending.
+saved-energy hook reproduction pass. Matching 32³ GPU validation and copied
+product/source readback now also pass for 61 events and 101 group observations.
 See [LIVE_ENERGY.md](LIVE_ENERGY.md) for the controls and run command.

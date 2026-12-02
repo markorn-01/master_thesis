@@ -100,6 +100,6 @@ time-cadence convergence or a conserved gas-energy budget. Live power/energy
 output and a synchronized spatial/energy animation remain separate tasks.
 
 The subsequent opt-in [live-energy adapter](LIVE_ENERGY.md) has now passed
-local hydro and saved-data hook controls. It reuses this scalar accumulator;
-the matching 32³ GPU run remains pending. These accepted saved-data artifacts
-and their source files remain unchanged.
+local hydro and saved-data hook controls, followed by the matching 32³ GPU
+run and copied-data verification. It reuses this scalar accumulator. These
+accepted saved-data artifacts and their source files remain unchanged.
