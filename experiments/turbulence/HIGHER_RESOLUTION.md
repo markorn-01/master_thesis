@@ -7,7 +7,32 @@ median complete-workflow time from 83.813 s to 27.654 s while preserving the
 reference results. This next step checks the same workflow on a more detailed
 flow. It is one validation run, not another optimization or timing benchmark.
 
-Preparation is complete; GPU execution and visualization are pending.
+The GPU run, copied-data review and animation are complete. The run is in
+`outputs/hydro_periodic_tracking_batched_iwr_n064_t050_81events/`; the review
+and animation are in its sibling `hydro_periodic_tracking_batched_review_...`
+and `hydro_periodic_tracking_batched_animation_...` directories.
+
+All 3,680 primary fields match exactly in local readback. All 537 reviewed
+fingerprints match, and reference replay reproduces partitions, decisions,
+IDs and statistics. Candidate-score roundoff is at most 1.777e-15, below the
+unchanged 1e-12 reproduction precision. The GPU run records exact final gas
+and driving carry, equal interval iteration counts and all 81 tracking records
+exact. The recorded maximum mass relative error is 1.1921e-7.
+
+There are 348 group observations across 129 segments: 73 have continuations
+and 56 appear at one event only. T40 persists from t≈0.175 to 0.50 and is the
+dominant connected network, not an independently established single physical
+shock. At the final event, 21,706 of 21,840 samples belong to 14 retained
+groups; 134 remain outside retained groups. Different counts from 32³ do not
+establish convergence or improved physical identities.
+
+The animation decodes to 81 frames at 2 fps, lasting 40.5 s. Initial,
+combination, middle and final previews were visually inspected. This bounded
+higher-resolution execution/output/tracking check is complete. There is no
+new timing, stationarity, completeness, periodic energy or convergence claim.
+Wind-in-turbulence integration is the subsequent task.
+
+The preparation record is retained below for reproducibility.
 `outputs/hydro_tracking_n064_preparation/` contains the two configuration plans
 and their comparison. Only `num_cells` differs between the current 32³ and
 64³ plans. Eighteen focused existing runner, backend-integration and batched
