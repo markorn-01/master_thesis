@@ -215,3 +215,12 @@ combination and separation rules. Exact online/offline accumulation and an
 independent scalar batch check pass for the 61-event pilot. This remains a
 saved-data analysis; no live runner hook, source ownership or gas-energy-budget
 claim is added. See the [energy result](../../outputs/wind_turbulence_periodic_energy_iwr_n032/README.md).
+
+## Optional live power and energy
+
+The separate `run_wind_energy_pilot --measure-group-energy` entry point now
+connects those same measurements to the current in-memory catalog and emitted
+tracking delta. The original runner is unchanged. Local 16³ hydro checks,
+including nonzero energy intervals and a combination, and exact 61-event
+saved-energy hook reproduction pass. Matching 32³ GPU validation is pending.
+See [LIVE_ENERGY.md](LIVE_ENERGY.md) for the controls and run command.

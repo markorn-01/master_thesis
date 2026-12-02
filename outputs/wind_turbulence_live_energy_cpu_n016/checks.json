@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "finite_positive_flow": true,
+  "driven_motion_present": true,
+  "events": 9,
+  "mass_expected_injection_max_relative_error": 1.3709068298339844e-06,
+  "expected_final_mass": 1.0011936620909763,
+  "final_mass": 1.0011935234069824,
+  "scope": "Flow health and prescribed discrete mass budget; not shock or gas-energy-budget validation."
+}
