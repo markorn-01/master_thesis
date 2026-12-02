@@ -9,7 +9,7 @@ This follows the spin-up/activation pattern in the pinned upstream example
 finite-volume hydrodynamic solver and existing EI injection. It is not a full
 upstream solver upgrade or the magnetized finite-difference example.
 
-Local integration is complete; the GPU pilot is pending. Preparation evidence
+The GPU pilot, copied-data review and animation are complete. Preparation evidence
 is in `outputs/wind_turbulence_preparation/`. Fifty-three focused tests pass,
 including eight new source/geometry/activation controls and existing
 source-free, matching, source-activation and bubble regressions. The final
@@ -20,6 +20,43 @@ The smoke includes nine nonempty group observations; it does not establish
 long-lived group continuity. The recorded mass error against prescribed
 injection is 2.1142e-6 relative to initial box mass, below the existing 1e-5
 flow-health threshold. No tolerance or matching rule was relaxed.
+
+## Completed GPU pilot
+
+The compgpu7 run is in `outputs/wind_turbulence_pilot_iwr_n032/`. Its copied
+review is in `outputs/wind_turbulence_review_iwr_n032/` and its animation is in
+`outputs/wind_turbulence_animation_iwr_n032/`. Local readback finds all 2,902
+primary fields exactly equal. The source geometry, activation ledger,
+discrete mass budget, histogram accounting, partitions, decisions, group IDs
+and statistics reproduce. Local candidate-score roundoff is at most
+3.553e-15, below the unchanged 1e-12 reproduction precision; 57 of 61 local
+event records are otherwise completely exact. GPU verification recorded all
+61 tracking records exact, exact final gas/driving states, and matching
+per-interval step counts. Full gas arrays were not retained for local rechecking.
+
+Maximum mass error including injection is 1.1921e-7 relative to initial box
+mass. Expected and measured final masses are 1.0029841552 and 1.0029841661.
+All endpoint positions are known. At activation, 13 detections inside the
+source sphere are excluded and two selected upstream endpoints are flagged.
+The downstream-overlap count peaks at 34 at t≈0.2625 and is zero by t=0.3125;
+these remain quality flags, not proof of clean shock-state sampling. No wind
+power or accumulated dissipated-energy measurement is claimed.
+
+There are 101 group observations across 43 segments, 29 with one observation.
+T35 persists from t=0.125 to 0.375, so it already exists before the wind starts.
+At the final event it contains 5,117 of the 5,222 selected samples; another
+retained group has 28 samples and 77 samples are outside retained groups.
+T35 is a connected geometric network, not an independently identified wind
+bubble. The density/pressure views provide flow context without assigning
+wind ownership to those detections.
+
+The animation contains all 61 events at 2 fps (30.5 s). The overview and initial,
+last-OFF, activation, first-post-activation and final previews were visually
+inspected. Sixteen focused postprocessing/integration tests pass, including
+four new readback/activation controls. This bounded combined pilot is complete;
+stationarity, shock completeness, physical identities, wind/background causal
+separation, high-resolution convergence and periodic power/energy remain
+outside its validation scope.
 
 ## Prepared GPU setup
 
@@ -100,9 +137,16 @@ complete intermediate online gas states are captured. These are execution and
 data-handling checks, not independent validation of physical shock identities
 or causal separation of wind-generated shocks from background turbulent shocks.
 
-The prepared source-free visualizers intentionally reject wind runs. Wind
-readback and visualization are the next task after copying a successful GPU
-pilot; do not relabel schema 5 as source-free to bypass those checks.
+The existing source-free visualizers intentionally reject wind runs. The new
+`review_wind_pilot` and `animate_wind_pilot` explicitly validate schema 5; no
+source-free restriction is removed and raw output is not relabeled.
+
+```sh
+python -m experiments.turbulence.review_wind_pilot \
+  outputs/wind_turbulence_pilot_iwr_n032 --output-dir NEW_REVIEW_DIRECTORY
+python -m experiments.turbulence.animate_wind_pilot \
+  outputs/wind_turbulence_pilot_iwr_n032 --fps 2 --output-dir NEW_ANIMATION_DIRECTORY
+```
 
 ## Run on a selected free GPU
 
