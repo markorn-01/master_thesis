@@ -1,0 +1,206 @@
+% Bounded Phase-6 results draft, 2 December 2026.
+% These application/control results were obtained on CPU with JAX 0.6.2.
+% Do not describe them as GPU runs or merge their timings with previous GPU timings.
+% Upload outputs/phase6_four_wind_preparation/context_n064.png to figures/.
+\section{Staggered Wind Sources in Driven Hydrodynamic Turbulence}
+\label{sec:four_winds_turbulence}
+
+The final application places four wind sources in a periodically driven,
+adiabatic hydrodynamic box. It tests the complete analysis workflow in a
+flow containing pre-existing turbulent shocks and several wind injections.
+The grouping, temporal association and energy-integration rules are held
+fixed. The application assesses the geometric histories that these rules
+retain; it does not assume that each wind produces one identifiable group.
+
+The unit box initially has density $1$ and pressure $0.50$, with
+$\gamma=5/3$. Turbulent driving uses velocity parameter $2$ and seed $42$
+and continues throughout the calculation. The prescribed interval before
+wind activation is a spin-up period; statistical stationarity is not
+established. The source positions are $(0.375,0.375,0.375)$,
+$(0.625,0.625,0.375)$, $(0.625,0.375,0.625)$ and
+$(0.375,0.625,0.625)$. Their relative strengths are $1.5$, $1$, $0.75$
+and $0.75$, with absolute activation times $0.25$, $0.27$, $0.29$ and
+$0.31$. Each has injection radius $0.0625$ and terminal wind speed $10$.
+The calculation covers $0\leq t\leq0.45$ with 73 diagnostic events,
+separated by $0.00625$ in simulation time.
+
+A $32^3$ application and one $64^3$ control were completed on CPU using
+JAX 0.6.2. The source masks contain 8 and 160 cells per source, respectively.
+Using the same nominal injection parameter would therefore change the
+actual source budgets. The $32^3$ mass parameter $0.1$ was reduced to
+$0.04$ in the control to match all four discrete mass rates and prescribed
+mechanical coefficients. These prescribed coefficients do not by themselves
+measure the net gas-energy input.
+
+\subsection{Execution Consistency}
+
+At each resolution, all 3,539 compared primary fields agreed exactly between
+online analysis and the retained-state workflow. The four additional
+source-level density, pressure and velocity planes also matched exactly
+at all 73 events. Final gas and driving states matched exactly within each
+paired calculation, as did the integration-step counts. Reference tracking
+replay, fresh power reduction and independent scalar energy and branch
+accounting passed. There were 132 retained group observations at $32^3$
+and 408 at $64^3$.
+
+The maximum relative mass discrepancies, including prescribed injection,
+were $1.75\times10^{-7}$ and $4.42\times10^{-7}$. Mass is evaluated with
+a unit-density-centered float32 sum and checked against retained-state
+float64 sums. An initial CPU trial using a flat float32 reduction failed
+the unchanged $10^{-5}$ mass-health bound: at the first event it reported
+$0.9999788$, whereas summing the same density array in float64 gave
+$1.0000000002$. The centered reduction corrects this diagnostic summation
+problem without changing the gas evolution, injection or acceptance bound.
+
+These comparisons establish execution and reference-model consistency for
+the tested calculations. They do not independently validate the physical
+identity of the grouped structures. Complete intermediate online gas states
+were not retained for a separate full-trajectory comparison.
+
+\subsection{Geometric Histories and Resolution Dependence}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Geometric tracking results for the fixed four-wind application
+    and its matched-source-budget control. Counts refer to detected samples,
+    connected groups and accepted segments, not physical shock counts.}
+    \label{tab:four_wind_tracking}
+    \begin{tabular}{lrr}
+        \hline
+        Quantity & $32^3$ & $64^3$ \\
+        \hline
+        Retained group observations & 132 & 408 \\
+        Segments over the full calculation & 49 & 131 \\
+        Segments with one observation & 30 & 55 \\
+        Segments with continuation & 19 & 76 \\
+        Longest accepted duration & 0.325 & 0.275 \\
+        Accepted combinations & 3 & 14 \\
+        Selected samples at $t=0.45$ & 3,330 & 20,466 \\
+        Retained groups at $t=0.45$ & 2 & 13 \\
+        Ungrouped samples at $t=0.45$ & 57 & 160 \\
+        Largest group's share of selected samples & $97.5\%$ & $94.2\%$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Both calculations contain an extended connected network. Its dominant
+segment begins before any wind is activated: at $t=0.125$ in the $32^3$
+case and at $t=0.175$ in the control. Its label and measured dissipation
+therefore cannot be interpreted as belonging to one wind source.
+
+The $64^3$ control also retains compact structures near the injection
+regions that are not retained there in the $32^3$ calculation. Four such
+segments persist to the final event, with accepted durations of
+approximately $0.181$, $0.131$, $0.119$ and $0.100$. Their spatial proximity
+and appearance after activation are useful context, but do not establish
+source ownership or an independently validated forward/reverse-shock
+classification. Their identifiers are specific to this calculation and
+are not matched to identifiers at the other resolution.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/context_n064.png}
+    \caption{Source-level density slices in the $64^3$ CPU control before
+    activation and at two later times. Colored points are original detected
+    samples within half a cell of each slice; gray points are ungrouped.
+    Stars show source positions and turn gold on activation. Colors identify
+    geometric segments and may repeat. Actual cell-center slice coordinates
+    are indicated. These panels are slices, not full-depth projections.}
+    \label{fig:four_wind_context}
+\end{figure}
+
+The control demonstrates that measured fragmentation and retained histories
+change with resolution under fixed analysis rules. It does not establish
+convergence: two resolutions are insufficient, the turbulent gas trajectories
+need not coincide across grids, and different sampling density also affects
+geometric connectivity. A connected network is not automatically a failure
+of the implementation, but it limits the use of one connected component as
+one individual physical shock. The displayed cell-center slices have
+resolution-dependent half-cell offsets from the requested source levels;
+they provide qualitative context rather than identical-plane comparisons.
+
+\subsection{Accumulated Measured Dissipated Energy}
+
+Power and accumulated measured dissipated energy are evaluated from the
+original sampled fluxes and representative surface patches. Display geometry
+is not used for these measurements. Only accepted adjacent continuation
+segments carry an integral. A combination starts a new child integral;
+parent ledgers remain separate. Missing or excluded intervals are not
+filled, and ungrouped samples have no segment-energy history.
+
+In the $64^3$ control, the dominant background segment accumulates
+approximately $1.130$ in measured usable-surface energy from $t=0.175$ to
+$0.45$. Its included-time coverage is $100\%$, with estimated integrated
+usable-area coverage $99.6\%$. No interval passes the stricter complete
+all-sample quality rule for this segment, so its strict integral remains
+undefined. The difference shows the importance
+of recording usable coverage rather than treating a partial measurement as
+a complete shock integral.
+
+The four compact segments noted above accumulate approximately $0.01392$,
+$0.005132$, $0.001322$ and $0.001748$, respectively. Their included-time
+coverage is $100\%$ over their own observed segments, while their stricter
+included-time fractions are approximately $51.7\%$, $52.4\%$, $78.9\%$
+and $100\%$. These values are measured segment integrals. They neither
+recover heating before the first usable observation nor account for shocks
+that were not detected, rejected samples, unobserved temporal intervals or
+unique source contributions.
+
+\subsection{Cost of the Complete Analysis Workflow}
+
+The final $32^3$ configuration was benchmarked using two sequential fresh
+workers on the local CPU backend. Both workers evolved the same gas and
+wrote the same primary histories, histograms, sparse catalogs and slices.
+The second additionally performed batched tracking and live group power and
+energy integration. Each worker compiled its executables, completed one
+excluded warmup, and performed three measured repetitions from the same
+initial carry. Compilation and post-run verification were excluded.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Complete-workflow CPU costs for the $32^3$ four-wind application.
+    Execution times are medians, with minimum--maximum ranges in parentheses.
+    Output uses decimal megabytes and excludes benchmark reports and logs.}
+    \label{tab:four_wind_cpu_cost}
+    \begin{tabular}{lrr}
+        \hline
+        Workflow & Execution time (s) & Output (MB) \\
+        \hline
+        Diagnostics & 64.89 (64.50--67.77) & 43.56 \\
+        Tracking and energy & 73.51 (73.01--73.88) & 46.80 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Tracking and energy added approximately $8.62\,\mathrm{s}$, or $13.3\%$,
+to the diagnostic workflow. Preparation and compilation took approximately
+$5.99\,\mathrm{s}$ and $6.48\,\mathrm{s}$, respectively. Whole-worker peak
+host resident memory was approximately $0.969\,\mathrm{GB}$ and
+$0.972\,\mathrm{GB}$, including compilation and warmup. No GPU-memory
+measurement is available for this CPU comparison.
+
+Final gas and driving hashes, iteration counts and event times were identical
+across both modes, including warmup. Primary products matched, repeated
+tracking and energy records were exact, and reference tracking plus fresh
+power and scalar energy checks passed outside the timings. These costs
+apply to this $32^3$ CPU configuration. GPU and $64^3$ costs remain
+unmeasured. The workers ran in fixed order on a shared machine, and file
+writes were timed without explicit synchronization to physical storage.
+
+\subsection{Supported Scope and Remaining Limits}
+
+The application demonstrates online diagnostic production, periodic geometric
+tracking and measured energy integration with several unequal, staggered
+wind sources in a driven hydrodynamic flow. The higher-resolution control
+provides longer local histories near sources alongside a dominant extended
+network. Original samples and gas slices expose these distinctions without
+requiring a new periodic display mesh.
+
+The present model does not provide complete physical shock separation or
+unique wind ancestry in turbulent interactions. Short segments, connected
+multi-sheet networks and gate-specific associations remain explicit outcomes.
+Execution agreement cannot establish shock completeness, and the measured
+energy is not total physical dissipation or a conserved gas-energy budget.
+No claim of stationary turbulence, general scaling or magnetohydrodynamic
+validation is made. The conclusions are restricted to the tested
+hydrodynamic configurations and geometric model.

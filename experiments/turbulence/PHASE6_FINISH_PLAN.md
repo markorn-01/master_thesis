@@ -1,0 +1,142 @@
+# Bounded Phase 6 finish plan
+
+Approved scope: freeze the functioning pipeline, complete one defined
+multi-wind turbulent application, finish presentation/cost evidence, and write
+the results and limitations together. Further feature work must serve one of
+these completion criteria.
+
+## 1. Frozen baseline
+
+Baseline commit: `27763732624fdd84fbae9a728f03a615ed03cadb`.
+`outputs/phase6_frozen_baseline_2026_12_02/baseline.json` pins 59 source
+fingerprints and eight accepted evidence files. Existing source-free,
+single-wind, periodic-power/energy and visualization implementations remain
+unchanged. New application adapters are explicit additions.
+
+Separate the claims:
+
+| Claim | Existing evidence | Limit |
+| --- | --- | --- |
+| Execution consistency | Live 32³ single-wind GPU run: 2,902 exact primary comparisons, 61 exact tracking/energy events; fresh local readback | Not independent hydro physics or complete-trajectory validation |
+| Geometric tracking | Periodic controlled motions/branches and saved-catalog replay | Connected groups may contain several sheets; IDs are geometric segments |
+| Measured dissipation | Planar heating controls, periodic area controls, independent scalar integration/branch checks | Usable changing subsets, not complete shock energy, wind ownership or a conserved gas-energy budget |
+| Performance | Three-mode source-free 32³ benchmark, optimized tracking 3.03× faster than reference | Not the cost of the new four-source full workflow or general scaling |
+| Physical interpretation | Gas/surface context, coverage and unresolved cases shown explicitly | No stationary turbulence, all-shock completeness or unique source ancestry claim |
+
+Freeze grouping radius 1.5 cells, signed-normal angle 60°, minimum retained
+size 20, physical temporal gates 1.5/64 and 2.5/64, maximum five partners,
+shared-only inheritance, branch resets and existing quality rules. No
+periodic delayed-support model or detector tuning is added for this application.
+
+## 2. One fixed application
+
+Use the Phase-5 tetrahedral positions:
+
+| Source | Position | Strength | Absolute start |
+| --- | --- | ---: | ---: |
+| S1 | (0.375, 0.375, 0.375) | 1.5 | 0.25 |
+| S2 | (0.625, 0.625, 0.375) | 1.0 | 0.27 |
+| S3 | (0.625, 0.375, 0.625) | 0.75 | 0.29 |
+| S4 | (0.375, 0.625, 0.625) | 0.75 | 0.31 |
+
+Periodic ideal-gas hydrodynamics, initial density 1 and pressure 0.50,
+gamma 5/3, CFL 0.4, driving velocity 2, seed 42. Driving continues throughout.
+Injection radius is 0.0625; terminal speed 10. Run 0–0.45 with 73 diagnostic
+events (interval 0.00625). Active source ages at the end are the same
+0.20/0.18/0.16/0.14 as the Phase-5 staggered experiment. Nominal base mass
+parameter is 0.1 at 32³, consistent with the accepted Phase-6 single-wind
+pilot; this is not a matched-source-budget comparison against Phase 5.
+
+The main run is 32³. One 64³ control uses the same fixed setup, schedule and
+per-source **discrete** mass/mechanical coefficients from the 32³ metadata.
+Correct the mass parameter for discrete mask-volume differences; do not
+mistake changed injection for resolution behavior. Higher-resolution IDs need
+not match the 32³ IDs. The control assesses changes in measured geometry,
+fragmentation and coverage; two resolutions do not establish convergence.
+
+Save normal compact products and live tracking/power/energy. Add two XY and
+two XZ density/pressure/velocity planes through the source levels 0.375 and
+0.625 to interpret the detected surfaces. These are slices, not projections.
+Source positions/strengths/activation remain separate from shock identities.
+Only active injection spheres are excluded; endpoint overlap flags are per
+source and their union controls power validity.
+
+### Acceptance and interpretation
+
+- Finite positive flow and the unchanged prescribed discrete-mass health bound.
+- Original within-run strict primary/final-state/driving checks, exact discrete
+  histograms/indices, reference tracking replay, power reduction and independent
+  energy/branch bookkeeping. Check the additional planes too.
+- Validate copied fingerprints and complete event counts.
+- Inspect the fixed pre-activation, intermediate and final events near
+  t=0.24375, 0.35 and 0.45, plus accepted branches where present.
+- Report retained/gray samples, component sizes, dominant-group fraction,
+  continuation lengths, gate-specific relations, source-overlap exclusions,
+  usable area/time coverage and measured segment power/energy.
+- Assess whether each source neighborhood remains a separate component or
+  joins an extended network. Use the same fixed diagnostic neighborhoods at
+  both resolutions; a neighborhood does not assign physical wind ownership.
+- A merged network, isolated fragments or no accepted combination are valid
+  outcomes. No required number of groups, matching IDs, desired collision time
+  or desired energy curve is an acceptance condition.
+
+If execution fails, diagnose that failure once before changing numerical
+parameters. Preserve failed evidence. If execution passes but physical
+separation is insufficient, document the specific under-segmentation or
+association limitation rather than extending the algorithm indefinitely.
+
+## 3. Presentation and cost evidence
+
+After accepting the application, create one synchronized spatial/measurement
+animation and one slice/context figure using the fixed events above. Original
+points remain the measurement reference. Add periodic display smoothing only
+if the selected surfaces cannot be interpreted adequately; test it against
+raw samples and known close-sheet/seam cases, and reject unsupported triangles.
+Display geometry never supplies measurement area or heating.
+
+Run one final benchmark of this exact configuration: diagnostics versus the
+same diagnostics plus batched tracking and live power/energy. Compile once,
+one excluded warmup, three measured repetitions per mode; compare gas/driving
+hashes, primary products and repeated energy records outside timings. Report
+runtime, output payload and qualified GPU/host memory measures. No new
+optimization is necessary for acceptance; remaining overhead is a result.
+
+## 4. Write and stop expanding
+
+Write methods, the application result, controlled validation, performance and
+limitations together. Distinguish reproducibility from physical truth, group
+connectivity from unique shock identity, and accumulated measured energy from
+complete/source-owned dissipation. Include the cold-case stability limit and
+the lack of established stationarity/convergence where relevant.
+
+Completion requires the accepted main/control application, inspected figures,
+one final cost comparison, and a consistent thesis results/limitations draft.
+MHD, general solver migration, arbitrary restart/multi-GPU support, new ancestry
+algorithms, automatic wind attribution and parameter surveys are out of scope.
+
+## Checked checkpoint on 2 December 2026
+
+- Baseline frozen; all 59 source and eight evidence fingerprints still match.
+- Actual 32³ application and matched-budget 64³ control passed on CPU through
+  all 73 events. Both have 3,539 exact primary field comparisons, exact extra
+  planes/final states/driving, reference tracking and fresh power/energy checks.
+- Fixed context views and synchronized 73-frame animations were inspected.
+  Original points plus gas slices are the selected display for this application;
+  no new periodic mesh is required to show the measured separation limits.
+- The final 32³ CPU benchmark passed: three measured repetitions per fresh
+  worker after one excluded warmup, with checks outside timings. Medians are
+  64.89 s (diagnostics) and 73.51 s (tracking plus live power/energy), or 13.3%
+  added runtime. These are CPU measurements; GPU and 64³ costs are unmeasured.
+- Results and limitations are drafted together in
+  `reports/phase6_four_wind_results.tex`. Curated reports and figures are in
+  `outputs/phase6_four_wind_preparation/`.
+
+The 64³ control retains compact near-source segments alongside an extended
+pre-wind network. This supports a bounded geometric application, not unique
+wind attribution or complete physical separation. No new algorithm or
+parameter search is planned to make this result look like four isolated objects.
+
+The remaining hardware check is the same main/control configuration and one
+32³ benchmark on a user-selected free GPU if final GPU evidence is required.
+Then integrate the checked draft/figures into the thesis. GPU numerical findings
+must be written only after those runs; keep CPU and GPU cost evidence separate.

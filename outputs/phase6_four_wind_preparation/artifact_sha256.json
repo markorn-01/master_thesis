@@ -1,0 +1,18 @@
+{
+  "n032_checks.json": "b4aaae47be23635f5c4654846201ec4cd3b7720f2477ec5e34aca6edbcdfdf79",
+  "combined_final_n064.png": "02509da6645113db24960cb507b3c3f9d5d485f1549a79d23fbd69559fb415e0",
+  "checkpoint_status.json": "f52e36044d413a4f13a37ff593dfce67474a5a00306cf73fb2870681d5c49909",
+  "n064_equivalence.json": "cc6304841665485a2be1a883947f84fe0c8633b07c79c22db0f2e7a929c671fa",
+  "context_n032.png": "9829e9c4eba779bfa73fad0bfaf285f619fefbf4fb5e1eae277897db8b3f8e1b",
+  "application_comparison.json": "606ab2c90c89fc2d3705884a8f2c59b2c35e99fcacf117dc7f711c67481b52a9",
+  "cpu_cost.png": "0c6c59e5d7f24d864b998c55fef930a3b8fbe10ccf92e7a16220ccb5639bde0f",
+  "animation_verification.json": "8b0fd21c6e804492b9522a32c00a8c95d4e356acc5726d0f446047060954c280",
+  "n032_equivalence.json": "0011daa0cb5d098945b38a8711e906636eb4c129478eaff94e2e1c60310fc491",
+  "four_winds_turbulence_n064.gif": "8d063a30c38efb76cb49b1d7ba52ff8903f382ba0cb7a1a52945ac63f9a00446",
+  "n064_checks.json": "d4272f74c8a404b620bc662b11ce602d33bb4b7771c4b4dd0413da36d4de5747",
+  "context_n064.png": "e30babd99c8322404c86f1228dc18e1d4158d605e02cc63dc168d7360b0af816",
+  "mass_reduction_diagnosis.json": "235b07aff9b1a972fcf0771cdccc5ed9fb66b9cf3d2c8ef3189f878aa403baf1",
+  "commit_paths.txt": "d927d783e8eccbc16ab37ffbfaaf479b4af018b6d665cd3ea6a72e7c3ffb8eb6",
+  "benchmark_cpu_summary.csv": "2b270e3e5876c272cb04a7a98fee462be10e6d981bed5985d809975389b64e7b",
+  "benchmark_cpu.json": "26bd9cf36b8074831c4faf0e47353a2ac9d44557bc2867e4f1367260dbc6221e"
+}
