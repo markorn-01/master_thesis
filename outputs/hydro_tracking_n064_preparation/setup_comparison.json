@@ -1,0 +1,35 @@
+{
+  "preparation_passed": true,
+  "simulation_evolved": false,
+  "gpu_run_completed": false,
+  "commit": "4564da024aac174e84455fb5ee8240cc4c1af73d",
+  "plan_differences": {
+    "num_cells": {
+      "n032": 32,
+      "n064": 64
+    }
+  },
+  "events": 81,
+  "tracking_settings": {
+    "max_partners": 5,
+    "grouping_radius_cells": 1.5,
+    "min_group_samples": 20,
+    "normal_angle": 60.0,
+    "association_gates": [
+      0.0234375,
+      0.0390625
+    ]
+  },
+  "analysis_grid_shape": [
+    96,
+    96,
+    96
+  ],
+  "physical_grid_shape": [
+    64,
+    64,
+    64
+  ],
+  "reference_gas_snapshot_payload_bytes": 424673280,
+  "scope": "Configuration preflight only. GPU memory feasibility, evolution, product agreement and physical identities are not established."
+}

@@ -37,6 +37,10 @@ short-fragment and connected-network limitations. It does not establish
 physical shock identity, stationarity, high-resolution convergence or general
 scaling. Fixed worker order and shared-machine/filesystem effects remain.
 
+The next bounded step is the same 81-event workflow at 64³, described in
+[HIGHER_RESOLUTION.md](HIGHER_RESOLUTION.md). It checks evolution/product
+agreement and tracking replay before wind-in-turbulence integration.
+
 ## Explicit choices
 
 The normal runner keeps reference support by default. To select the tested
