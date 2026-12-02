@@ -198,3 +198,13 @@ not weaken tolerances or modify parameters silently to obtain a pass.
 Finish this combined pilot when GPU checks, copied source/product/geometry
 readback and an inspected animation all pass. Further sources, longer runs,
 smooth periodic meshes and power/energy integration are separate tasks.
+
+## Follow-up: instantaneous group power
+
+The accepted saved pilot now has a separate periodic per-group power reduction.
+It joins projected-patch runs across the coordinate seam, retains source and
+flux-quality exclusions, and reports estimated-area coverage. All 61 events
+pass exact online/offline reduction checks; the original simulation and
+tracking remain unchanged. This is postprocessing, with no energy integration
+or wind-owned heating claim. See [PERIODIC_POWER.md](PERIODIC_POWER.md) and the
+[inspected result](../../outputs/wind_turbulence_periodic_power_iwr_n032/README.md).
