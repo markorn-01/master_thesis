@@ -166,6 +166,29 @@ python -m experiments.turbulence.check_wind_energy_hook \
   --output-dir NEW_HOOK_CHECK_DIRECTORY
 ```
 
+## Synchronized spatial and energy animation
+
+The matching GPU result and copied-data review now feed
+`animate_live_energy`. It combines original 3D surface points, instantaneous
+group power, accumulated measured dissipated energy, included-time coverage,
+current-group measurements and accepted branch status. Colors preserve saved
+segment IDs. No mesh reconstruction or change to detection/tracking is added.
+
+The renderer revalidates the live run, reproduces power/energy, checks each
+frame's IDs/counts/times, reveals no future measurements, and draws energy
+lines only on included adjacent intervals. The current table is limited to
+four largest groups; all selected points and all retained histories remain
+displayed. Periodic coordinate cuts and lack of wind ownership are explicit.
+
+```sh
+python -m experiments.turbulence.animate_live_energy \
+  outputs/wind_turbulence_live_energy_iwr_n032 \
+  --fps 2 --output-dir NEW_ANIMATION_DIRECTORY
+```
+
+The accepted GIF contains all 61 decoded events at 2 fps (30.5 seconds), with
+fixed camera, axes and scale limits. Nineteen focused checks pass. Preview
+frames around source activation, the initial state, a combination and the
+final event were visually inspected after a header-layout correction.
+See [the GIF and panel guide](../../outputs/wind_turbulence_live_energy_animation_iwr_n032/README.md).
 The existing accepted output directories and fingerprints remain unchanged.
-A spatial animation synchronized with the new energy products is a later
-presentation task; the matching GPU result and copied-data review are accepted.
