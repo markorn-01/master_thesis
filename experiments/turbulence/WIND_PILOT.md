@@ -58,6 +58,23 @@ stationarity, shock completeness, physical identities, wind/background causal
 separation, high-resolution convergence and periodic power/energy remain
 outside its validation scope.
 
+### Completed near-source membership review
+
+The next saved-data check is complete in
+`outputs/wind_turbulence_neighborhood_review_iwr_n032/`, using
+`review_wind_neighborhood.py`. At t=0.375, a 0.20-distance ball contains 22
+selected detections: six in T35 and 16 in three unretained components of sizes
+11, four and one, below the existing 20-sample threshold. A larger 0.25 ball
+contains 146 samples, 130 in T35 and the same 16 unretained samples.
+
+A seven-edge path in the saved final graph connects a T35 sample at r≈0.186
+to another at r≈0.360. Every edge satisfies the existing distance and signed
+normal conditions. This explains the extended geometric connectivity, not
+causal wind ownership. Diagnostic balls are not inferred bubble boundaries;
+the result does not justify assigning all nearby detections to the wind or
+changing thresholds to force a separate object. The inspected figure, table
+and path certificate are reproducible without a GPU or a new simulation.
+
 ## Prepared GPU setup
 
 - 32³ cells; periodic hydrodynamics; no magnetic fields or cooling.
