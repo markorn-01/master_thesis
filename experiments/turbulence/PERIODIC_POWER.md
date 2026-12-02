@@ -78,5 +78,7 @@ or accurately reconstructed. These results establish neither a conserved
 gas-energy budget nor physical shock identity.
 
 This saved-data power step is complete. Accumulated measured dissipated energy
-along accepted continuations, with explicit gap and combination rules, is a
-separate next step. Live in-simulation power output is also not added here.
+along accepted continuations, with explicit gap and combination rules, is now
+implemented as the separate [periodic energy review](PERIODIC_ENERGY.md).
+The original power products remain unchanged. Live in-simulation power output
+is not added by either saved-data review.

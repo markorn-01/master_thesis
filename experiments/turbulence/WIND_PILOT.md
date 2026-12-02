@@ -208,3 +208,10 @@ pass exact online/offline reduction checks; the original simulation and
 tracking remain unchanged. This is postprocessing, with no energy integration
 or wind-owned heating claim. See [PERIODIC_POWER.md](PERIODIC_POWER.md) and the
 [inspected result](../../outputs/wind_turbulence_periodic_power_iwr_n032/README.md).
+
+The subsequent [periodic energy review](PERIODIC_ENERGY.md) integrates these
+measurements along accepted adjacent continuations, with explicit gap,
+combination and separation rules. Exact online/offline accumulation and an
+independent scalar batch check pass for the 61-event pilot. This remains a
+saved-data analysis; no live runner hook, source ownership or gas-energy-budget
+claim is added. See the [energy result](../../outputs/wind_turbulence_periodic_energy_iwr_n032/README.md).
