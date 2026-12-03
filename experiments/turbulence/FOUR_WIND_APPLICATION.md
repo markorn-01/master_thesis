@@ -143,14 +143,57 @@ repetitions per fresh worker. Diagnostics took a median 64.89 s; tracking plus
 live power/energy took 73.51 s, adding 13.3%. Output per trial was 43.56 MB and
 46.80 MB. Primary products and final/driving hashes matched across modes;
 repeated tracking/energy and reference checks passed outside timings. These
-are local CPU costs; GPU and 64³ costs remain unmeasured.
+are historical local CPU costs, separate from the GPU results below.
 
 Curated artifacts: `outputs/phase6_four_wind_preparation/`. Results and their
 limits are written together in `reports/phase6_four_wind_results.tex`.
 
-## Final GPU cost and postprocessing commands
+## Accepted GPU results on 3 December 2026
 
-After the GPU application passes, benchmark its same 32³ setup:
+The 32³ application, matched-budget 64³ control and final 32³ GPU benchmark
+passed. Local copied-data checks validate the original source/product
+fingerprints, all primary products and extra planes, reference partitions and
+decisions, fresh power/energy rows and independent scalar/branch accounting.
+Small association-score reproduction differences (maximum 3.56e-15) are
+within the unchanged 1e-12 bound; decisions and group statistics reproduce.
+Full final-state equality is recorded from the GPU checks, not independently
+recomputed locally from copied gas arrays.
+
+The 64³ GPU run ends with 20,467 selected samples, 13 retained groups and
+161 gray samples. Four compact near-source segments have 0.10–0.18 accepted
+time units of history. An extended segment that predates wind activation
+still contains 94.2% of final selected samples. This is measured geometric
+structure, with unresolved physical identity and source ownership.
+
+| GPU benchmark, NVIDIA TITAN Xp | Diagnostics | Tracking and energy |
+| --- | ---: | ---: |
+| Median time, excluding compilation/warmup | 9.13 s | 19.73 s |
+| Minimum–maximum | 9.01–9.18 s | 19.53–20.35 s |
+| Output per trial | 43.55 MB | 46.81 MB |
+| Sampled whole-worker GPU peak | 686 MiB | 686 MiB |
+
+Tracking and energy add 10.60 s (116.1%), or 2.16 times the diagnostic
+workflow's total runtime. Each fresh worker used one excluded warmup and
+three measured repetitions. Final/driving hashes, primary products and
+repeated tracking/energy passed; reference checks ran outside timings.
+Memory includes compilation/warmup, and sampling can miss brief peaks.
+The 64³ configuration was not benchmarked. These are configuration-specific
+measurements, not a general scaling or GPU-memory-equality claim.
+
+Final curated evidence is in `outputs/phase6_four_wind_gpu_validation/`.
+It includes a 73-frame control animation, source-level context views,
+four compact near-source histories, GPU cost figures and machine-readable
+validation reports. The close-up histories use full groups selected by the
+largest final retained sample count within each fixed radius-0.125 source
+neighborhood; this display selection does not assign physical ownership.
+The results/limitations draft in `reports/phase6_four_wind_results.tex` now
+uses the GPU case. The bounded experiment plan is complete; review and
+integrate the checked figures/draft without adding another experiment cycle.
+
+## Reproducing the GPU benchmark and figures
+
+These commands document the accepted runs. Use fresh output directory names
+when reproducing them; the original GPU outputs remain unchanged.
 
 ```bash
 "$THESIS_PY" -m experiments.turbulence.benchmark_four_wind \
@@ -173,8 +216,13 @@ python -m experiments.turbulence.animate_four_wind \
 python -m experiments.turbulence.plot_four_wind_cost \
   outputs/four_winds_benchmark_iwr_n032/benchmark.json \
   --output outputs/four_winds_benchmark_iwr_n032/cost.png
+python -m experiments.turbulence.plot_four_wind_local_histories \
+  outputs/four_winds_turbulence_iwr_n064 \
+  --review-dir outputs/four_winds_turbulence_iwr_n064_review \
+  --output outputs/four_winds_turbulence_iwr_n064_review/near_source_histories.png
 ```
 
-Raw trial directories, the interrupted nonfinal CPU benchmark and superseded
-local renders are not the curated checkpoint. Preserve them locally; the
-checkpoint's commit-path list selects code, the draft and curated evidence.
+Accepted raw trial directories support later verification and remain local.
+The curated checkpoint's commit-path list selects the draft and final evidence.
+Superseded scratch renders and interrupted trials can be removed after their
+accepted replacements are checked; they are not part of this final checkpoint.

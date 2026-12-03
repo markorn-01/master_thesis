@@ -1,0 +1,5388 @@
+[
+  {
+    "event": 0,
+    "time": 0.0,
+    "selected_samples": 0,
+    "retained_groups": 0,
+    "retained_samples": 0,
+    "ungrouped_samples": 0,
+    "largest_group_fraction_of_selected": null,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 1,
+    "time": 0.0062500000931322575,
+    "selected_samples": 0,
+    "retained_groups": 0,
+    "retained_samples": 0,
+    "ungrouped_samples": 0,
+    "largest_group_fraction_of_selected": null,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 2,
+    "time": 0.012500000186264515,
+    "selected_samples": 0,
+    "retained_groups": 0,
+    "retained_samples": 0,
+    "ungrouped_samples": 0,
+    "largest_group_fraction_of_selected": null,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 3,
+    "time": 0.01875000074505806,
+    "selected_samples": 0,
+    "retained_groups": 0,
+    "retained_samples": 0,
+    "ungrouped_samples": 0,
+    "largest_group_fraction_of_selected": null,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 4,
+    "time": 0.02500000037252903,
+    "selected_samples": 0,
+    "retained_groups": 0,
+    "retained_samples": 0,
+    "ungrouped_samples": 0,
+    "largest_group_fraction_of_selected": null,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 5,
+    "time": 0.03125,
+    "selected_samples": 0,
+    "retained_groups": 0,
+    "retained_samples": 0,
+    "ungrouped_samples": 0,
+    "largest_group_fraction_of_selected": null,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 6,
+    "time": 0.03750000149011612,
+    "selected_samples": 0,
+    "retained_groups": 0,
+    "retained_samples": 0,
+    "ungrouped_samples": 0,
+    "largest_group_fraction_of_selected": null,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 7,
+    "time": 0.04374999925494194,
+    "selected_samples": 0,
+    "retained_groups": 0,
+    "retained_samples": 0,
+    "ungrouped_samples": 0,
+    "largest_group_fraction_of_selected": null,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 8,
+    "time": 0.05000000074505806,
+    "selected_samples": 0,
+    "retained_groups": 0,
+    "retained_samples": 0,
+    "ungrouped_samples": 0,
+    "largest_group_fraction_of_selected": null,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 9,
+    "time": 0.05624999850988388,
+    "selected_samples": 0,
+    "retained_groups": 0,
+    "retained_samples": 0,
+    "ungrouped_samples": 0,
+    "largest_group_fraction_of_selected": null,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 10,
+    "time": 0.0625,
+    "selected_samples": 0,
+    "retained_groups": 0,
+    "retained_samples": 0,
+    "ungrouped_samples": 0,
+    "largest_group_fraction_of_selected": null,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 11,
+    "time": 0.06875000149011612,
+    "selected_samples": 0,
+    "retained_groups": 0,
+    "retained_samples": 0,
+    "ungrouped_samples": 0,
+    "largest_group_fraction_of_selected": null,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 12,
+    "time": 0.07500000298023224,
+    "selected_samples": 0,
+    "retained_groups": 0,
+    "retained_samples": 0,
+    "ungrouped_samples": 0,
+    "largest_group_fraction_of_selected": null,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 13,
+    "time": 0.08124999701976776,
+    "selected_samples": 0,
+    "retained_groups": 0,
+    "retained_samples": 0,
+    "ungrouped_samples": 0,
+    "largest_group_fraction_of_selected": null,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 14,
+    "time": 0.08749999850988388,
+    "selected_samples": 0,
+    "retained_groups": 0,
+    "retained_samples": 0,
+    "ungrouped_samples": 0,
+    "largest_group_fraction_of_selected": null,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 15,
+    "time": 0.09375,
+    "selected_samples": 0,
+    "retained_groups": 0,
+    "retained_samples": 0,
+    "ungrouped_samples": 0,
+    "largest_group_fraction_of_selected": null,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 16,
+    "time": 0.10000000149011612,
+    "selected_samples": 0,
+    "retained_groups": 0,
+    "retained_samples": 0,
+    "ungrouped_samples": 0,
+    "largest_group_fraction_of_selected": null,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 17,
+    "time": 0.10625000298023224,
+    "selected_samples": 0,
+    "retained_groups": 0,
+    "retained_samples": 0,
+    "ungrouped_samples": 0,
+    "largest_group_fraction_of_selected": null,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": null,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 18,
+    "time": 0.11249999701976776,
+    "selected_samples": 230,
+    "retained_groups": 2,
+    "retained_samples": 213,
+    "ungrouped_samples": 17,
+    "largest_group_fraction_of_selected": 0.6478260869565218,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.16038875724232637,
+        "nearest_source_region_segments": [
+          0
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 14,
+        "geometric_segments": [
+          0
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.09470044272255486,
+        "nearest_source_region_segments": [
+          0,
+          1
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.27535267527382584,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.338522806221857,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 19,
+    "time": 0.11874999850988388,
+    "selected_samples": 591,
+    "retained_groups": 3,
+    "retained_samples": 570,
+    "ungrouped_samples": 21,
+    "largest_group_fraction_of_selected": 0.4703891708967851,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.1300430001392211,
+        "nearest_source_region_segments": [
+          0,
+          2
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 46,
+        "geometric_segments": [
+          0
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.05972530235878337,
+        "nearest_source_region_segments": [
+          0,
+          1
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.2521820260985765,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.248601575508519,
+        "nearest_source_region_segments": [],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 20,
+    "time": 0.125,
+    "selected_samples": 1197,
+    "retained_groups": 6,
+    "retained_samples": 1187,
+    "ungrouped_samples": 10,
+    "largest_group_fraction_of_selected": 0.5881370091896407,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 1,
+        "geometric_segments": [
+          2
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.1231298201757035,
+        "nearest_source_region_segments": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 79,
+        "geometric_segments": [
+          5
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.03963009553275345,
+        "nearest_source_region_segments": [
+          5,
+          6,
+          7
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.24962544185798963,
+        "nearest_source_region_segments": [
+          5,
+          6
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 2,
+        "geometric_segments": [
+          2
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.12184648095312373,
+        "nearest_source_region_segments": [
+          2
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 21,
+    "time": 0.13124999403953552,
+    "selected_samples": 2244,
+    "retained_groups": 14,
+    "retained_samples": 2222,
+    "ungrouped_samples": 22,
+    "largest_group_fraction_of_selected": 0.39572192513368987,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 2,
+        "geometric_segments": [
+          2
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.12122413482405694,
+        "nearest_source_region_segments": [
+          2,
+          3,
+          5,
+          8,
+          9,
+          11,
+          13
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 108,
+        "geometric_segments": [
+          5
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.033135317935853226,
+        "nearest_source_region_segments": [
+          5,
+          6,
+          7,
+          13,
+          15
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.18992864460748665,
+        "nearest_source_region_segments": [
+          2,
+          5,
+          6,
+          7,
+          15
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 18,
+        "geometric_segments": [
+          2,
+          12
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.10145801868713322,
+        "nearest_source_region_segments": [
+          2,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 22,
+    "time": 0.13750000298023224,
+    "selected_samples": 3785,
+    "retained_groups": 17,
+    "retained_samples": 3763,
+    "ungrouped_samples": 22,
+    "largest_group_fraction_of_selected": 0.28110964332893,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.13127571123342674,
+        "nearest_source_region_segments": [
+          2,
+          5,
+          8,
+          10,
+          11,
+          13,
+          18,
+          19
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 129,
+        "geometric_segments": [
+          5
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.029956556295014765,
+        "nearest_source_region_segments": [
+          5,
+          6,
+          7,
+          13,
+          14,
+          15,
+          16,
+          21
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.15117739962468402,
+        "nearest_source_region_segments": [
+          2,
+          5,
+          6,
+          7,
+          15,
+          17,
+          18,
+          20,
+          21
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 41,
+        "geometric_segments": [
+          2,
+          12
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.08936914786957965,
+        "nearest_source_region_segments": [
+          2,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          18,
+          21
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 23,
+    "time": 0.14374999701976776,
+    "selected_samples": 5547,
+    "retained_groups": 17,
+    "retained_samples": 5519,
+    "ungrouped_samples": 28,
+    "largest_group_fraction_of_selected": 0.22552731206057328,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 2,
+        "geometric_segments": [
+          5
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.1164006912877583,
+        "nearest_source_region_segments": [
+          5,
+          8,
+          10,
+          13,
+          18,
+          22,
+          24,
+          25
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 148,
+        "geometric_segments": [
+          5
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.024780412725245414,
+        "nearest_source_region_segments": [
+          5,
+          7,
+          13,
+          14,
+          15,
+          16,
+          22,
+          23,
+          25
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.13149687586465195,
+        "nearest_source_region_segments": [
+          5,
+          7,
+          15,
+          17,
+          18,
+          20,
+          23,
+          25
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 63,
+        "geometric_segments": [
+          12,
+          25
+        ],
+        "ungrouped_samples": 4,
+        "minimum_detected_distance": 0.07325785102607009,
+        "nearest_source_region_segments": [
+          5,
+          10,
+          12,
+          13,
+          14,
+          16,
+          18,
+          23,
+          24,
+          25,
+          26
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 24,
+    "time": 0.15000000596046448,
+    "selected_samples": 7707,
+    "retained_groups": 18,
+    "retained_samples": 7687,
+    "ungrouped_samples": 20,
+    "largest_group_fraction_of_selected": 0.37031270273777084,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 4,
+        "geometric_segments": [
+          29
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.11418364945342253,
+        "nearest_source_region_segments": [
+          8,
+          10,
+          15,
+          17,
+          18,
+          22,
+          24,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 168,
+        "geometric_segments": [
+          29
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.015180805076185145,
+        "nearest_source_region_segments": [
+          7,
+          14,
+          15,
+          16,
+          22,
+          23,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.1330071412487513,
+        "nearest_source_region_segments": [
+          7,
+          15,
+          16,
+          17,
+          18,
+          20,
+          22,
+          23,
+          29
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 106,
+        "geometric_segments": [
+          12,
+          29
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.06455016883811486,
+        "nearest_source_region_segments": [
+          10,
+          12,
+          14,
+          16,
+          17,
+          18,
+          22,
+          23,
+          24,
+          28,
+          29
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 25,
+    "time": 0.15625,
+    "selected_samples": 10039,
+    "retained_groups": 11,
+    "retained_samples": 9996,
+    "ungrouped_samples": 43,
+    "largest_group_fraction_of_selected": 0.5771491184380915,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 23,
+        "geometric_segments": [
+          32
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.09952762745087483,
+        "nearest_source_region_segments": [
+          15,
+          17,
+          18,
+          22,
+          27,
+          28,
+          31,
+          32,
+          33,
+          34
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 190,
+        "geometric_segments": [
+          32
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.010759999671536485,
+        "nearest_source_region_segments": [
+          15,
+          22,
+          23,
+          27,
+          28,
+          31,
+          32,
+          34
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.13142918079478919,
+        "nearest_source_region_segments": [
+          15,
+          17,
+          18,
+          22,
+          23,
+          31,
+          32
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 231,
+        "geometric_segments": [
+          32
+        ],
+        "ungrouped_samples": 2,
+        "minimum_detected_distance": 0.062346651543865,
+        "nearest_source_region_segments": [
+          17,
+          18,
+          22,
+          23,
+          28,
+          32,
+          33
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 26,
+    "time": 0.16249999403953552,
+    "selected_samples": 12215,
+    "retained_groups": 9,
+    "retained_samples": 12166,
+    "ungrouped_samples": 49,
+    "largest_group_fraction_of_selected": 0.6278346295538273,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 48,
+        "geometric_segments": [
+          32
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.09557443840504527,
+        "nearest_source_region_segments": [
+          17,
+          22,
+          27,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 207,
+        "geometric_segments": [
+          32
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.009148480364645578,
+        "nearest_source_region_segments": [
+          22,
+          23,
+          27,
+          31,
+          32,
+          34,
+          35
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 0,
+        "geometric_segments": [],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.1250624729182735,
+        "nearest_source_region_segments": [
+          17,
+          22,
+          23,
+          31,
+          32,
+          33,
+          35
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 280,
+        "geometric_segments": [
+          32,
+          35
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.05652199607415813,
+        "nearest_source_region_segments": [
+          17,
+          22,
+          23,
+          32,
+          33,
+          35
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 27,
+    "time": 0.16875000298023224,
+    "selected_samples": 14359,
+    "retained_groups": 8,
+    "retained_samples": 14339,
+    "ungrouped_samples": 20,
+    "largest_group_fraction_of_selected": 0.773870046660631,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 80,
+        "geometric_segments": [
+          36
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08972008683770712,
+        "nearest_source_region_segments": [
+          22,
+          34,
+          35,
+          36
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 236,
+        "geometric_segments": [
+          36
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.012409754522555367,
+        "nearest_source_region_segments": [
+          22,
+          23,
+          34,
+          35,
+          36
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 18,
+        "geometric_segments": [
+          36
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.11560747600804877,
+        "nearest_source_region_segments": [
+          22,
+          35,
+          36,
+          38,
+          39
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 279,
+        "geometric_segments": [
+          35,
+          36
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.05257200712715466,
+        "nearest_source_region_segments": [
+          22,
+          23,
+          35,
+          36,
+          37,
+          38
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 28,
+    "time": 0.17499999701976776,
+    "selected_samples": 16267,
+    "retained_groups": 6,
+    "retained_samples": 16254,
+    "ungrouped_samples": 13,
+    "largest_group_fraction_of_selected": 0.9291203049117845,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 113,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.07855533170521672,
+        "nearest_source_region_segments": [
+          22,
+          39,
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 252,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.016908586803601616,
+        "nearest_source_region_segments": [
+          22,
+          37,
+          39,
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 47,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.11334487752162097,
+        "nearest_source_region_segments": [
+          22,
+          38,
+          39,
+          40,
+          41
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 289,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.0449346161396019,
+        "nearest_source_region_segments": [
+          22,
+          37,
+          38,
+          40
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 29,
+    "time": 0.18125000596046448,
+    "selected_samples": 18275,
+    "retained_groups": 5,
+    "retained_samples": 18225,
+    "ungrouped_samples": 50,
+    "largest_group_fraction_of_selected": 0.9242681258549932,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 142,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.07843528616741262,
+        "nearest_source_region_segments": [
+          39,
+          40,
+          42,
+          44
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 243,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.026407439936098547,
+        "nearest_source_region_segments": [
+          39,
+          40,
+          42
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 90,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.10746801593315791,
+        "nearest_source_region_segments": [
+          39,
+          40,
+          42,
+          43,
+          44
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 300,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.03956794801109108,
+        "nearest_source_region_segments": [
+          40,
+          42
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 30,
+    "time": 0.1875,
+    "selected_samples": 20254,
+    "retained_groups": 2,
+    "retained_samples": 20221,
+    "ungrouped_samples": 33,
+    "largest_group_fraction_of_selected": 0.9958032981139529,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 161,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.06739559035263787,
+        "nearest_source_region_segments": [
+          40,
+          44
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 252,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.03364351975250529,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 127,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.09965800839992041,
+        "nearest_source_region_segments": [
+          40,
+          44
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 298,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.03454404232658632,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 31,
+    "time": 0.19374999403953552,
+    "selected_samples": 21931,
+    "retained_groups": 1,
+    "retained_samples": 21883,
+    "ungrouped_samples": 48,
+    "largest_group_fraction_of_selected": 0.997811317313392,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 190,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.07746706309819647,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 243,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.04016197570653667,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 159,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.09332791129638297,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 304,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.027807959351811448,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 32,
+    "time": 0.20000000298023224,
+    "selected_samples": 23332,
+    "retained_groups": 1,
+    "retained_samples": 23284,
+    "ungrouped_samples": 48,
+    "largest_group_fraction_of_selected": 0.9979427395851191,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 220,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.07654563951339699,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 229,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.048011595291102084,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 189,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08359238112728926,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 287,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.019100899261543864,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 33,
+    "time": 0.20624999701976776,
+    "selected_samples": 24589,
+    "retained_groups": 1,
+    "retained_samples": 24526,
+    "ungrouped_samples": 63,
+    "largest_group_fraction_of_selected": 0.9974378787262597,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 256,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.07553992871417824,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 226,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.056380516197385995,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 226,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.07429749832893037,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 285,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.013405673956971126,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 34,
+    "time": 0.21250000596046448,
+    "selected_samples": 25790,
+    "retained_groups": 2,
+    "retained_samples": 25713,
+    "ungrouped_samples": 77,
+    "largest_group_fraction_of_selected": 0.9958123303606049,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 274,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.07335112878264091,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 212,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.06640134288152735,
+        "nearest_source_region_segments": [
+          40,
+          45
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 278,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.06395363609895818,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 280,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.008935877541084792,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 35,
+    "time": 0.21875,
+    "selected_samples": 27040,
+    "retained_groups": 2,
+    "retained_samples": 26975,
+    "ungrouped_samples": 65,
+    "largest_group_fraction_of_selected": 0.9968565088757396,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 313,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.07068451401065264,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 180,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 2,
+        "minimum_detected_distance": 0.07226916508579954,
+        "nearest_source_region_segments": [
+          40,
+          46
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 301,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.05301951930470957,
+        "nearest_source_region_segments": [
+          40,
+          46
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 262,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.012445231657347074,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 36,
+    "time": 0.22499999403953552,
+    "selected_samples": 28286,
+    "retained_groups": 2,
+    "retained_samples": 28231,
+    "ungrouped_samples": 55,
+    "largest_group_fraction_of_selected": 0.9970656862051899,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 369,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.06600425017181932,
+        "nearest_source_region_segments": [
+          40,
+          47
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 184,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08033070065624373,
+        "nearest_source_region_segments": [
+          40,
+          47
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 324,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.043339213299816076,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 234,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.012566702790769388,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 37,
+    "time": 0.23125000298023224,
+    "selected_samples": 29402,
+    "retained_groups": 2,
+    "retained_samples": 29357,
+    "ungrouped_samples": 45,
+    "largest_group_fraction_of_selected": 0.9975511869940821,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 387,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.05848238309927887,
+        "nearest_source_region_segments": [
+          40,
+          48
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 180,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.09011391005895955,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 355,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.029898037680998954,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 230,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.018012543395397353,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 38,
+    "time": 0.23749999701976776,
+    "selected_samples": 30277,
+    "retained_groups": 2,
+    "retained_samples": 30233,
+    "ungrouped_samples": 44,
+    "largest_group_fraction_of_selected": 0.9970274465766094,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 399,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.051897833260130116,
+        "nearest_source_region_segments": [
+          40,
+          48
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 176,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.09444418185522423,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 401,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.017798051237055697,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 208,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.02731714382760443,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 39,
+    "time": 0.24375000596046448,
+    "selected_samples": 30979,
+    "retained_groups": 1,
+    "retained_samples": 30941,
+    "ungrouped_samples": 38,
+    "largest_group_fraction_of_selected": 0.9987733626004713,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 414,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.04233689412519224,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 171,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.077838141485206,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 418,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.009233820152931184,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 196,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.036704240603048874,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 40,
+    "time": 0.25,
+    "selected_samples": 31247,
+    "retained_groups": 1,
+    "retained_samples": 31188,
+    "ungrouped_samples": 59,
+    "largest_group_fraction_of_selected": 0.9981118187345985,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 47,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 359,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.06273856651068284,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 148,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.06394338992626489,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 424,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.010658529692614448,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 183,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.044406530412199774,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 41,
+    "time": 0.2562499940395355,
+    "selected_samples": 31363,
+    "retained_groups": 1,
+    "retained_samples": 31318,
+    "ungrouped_samples": 45,
+    "largest_group_fraction_of_selected": 0.9985651882791825,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 116,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 278,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.07542504936043828,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 125,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.06006621754506195,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 434,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.012125934415597546,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 179,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.05276424417907619,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 42,
+    "time": 0.26249998807907104,
+    "selected_samples": 31510,
+    "retained_groups": 2,
+    "retained_samples": 31398,
+    "ungrouped_samples": 112,
+    "largest_group_fraction_of_selected": 0.995810853697239,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 64,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 369,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 2,
+        "minimum_detected_distance": 0.0788768331218952,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 143,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 2,
+        "minimum_detected_distance": 0.04611689791150282,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 435,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.029922820561341053,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 148,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.06205793108007326,
+        "nearest_source_region_segments": [
+          40,
+          49
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 43,
+    "time": 0.26875001192092896,
+    "selected_samples": 31731,
+    "retained_groups": 4,
+    "retained_samples": 31645,
+    "ungrouped_samples": 86,
+    "largest_group_fraction_of_selected": 0.9945164035170654,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 15,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 266,
+        "geometric_segments": [
+          40,
+          51
+        ],
+        "ungrouped_samples": 4,
+        "minimum_detected_distance": 0.08656613634663007,
+        "nearest_source_region_segments": [
+          40,
+          50,
+          51,
+          52
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 153,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.04590767245918174,
+        "nearest_source_region_segments": [
+          40,
+          52
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 418,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.027864086577900554,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 122,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.07227909519407358,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 44,
+    "time": 0.2750000059604645,
+    "selected_samples": 31839,
+    "retained_groups": 3,
+    "retained_samples": 31757,
+    "ungrouped_samples": 82,
+    "largest_group_fraction_of_selected": 0.99239925877069,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 81,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 333,
+        "geometric_segments": [
+          40,
+          51
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.08712191399192212,
+        "nearest_source_region_segments": [
+          40,
+          50,
+          51
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 224,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 8,
+        "minimum_detected_distance": 0.06361473589745292,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 395,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 17,
+        "minimum_detected_distance": 0.018182013758720743,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 107,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08126756405887296,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 45,
+    "time": 0.28125,
+    "selected_samples": 32068,
+    "retained_groups": 3,
+    "retained_samples": 31995,
+    "ungrouped_samples": 73,
+    "largest_group_fraction_of_selected": 0.9904265934888362,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 221,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 250,
+        "geometric_segments": [
+          40,
+          51
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08749079414393339,
+        "nearest_source_region_segments": [
+          40,
+          50,
+          51
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 335,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 4,
+        "minimum_detected_distance": 0.0625835024006916,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 378,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 7,
+        "minimum_detected_distance": 0.015126164734580285,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 106,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08971855326576496,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 46,
+    "time": 0.2874999940395355,
+    "selected_samples": 32373,
+    "retained_groups": 3,
+    "retained_samples": 32264,
+    "ungrouped_samples": 109,
+    "largest_group_fraction_of_selected": 0.9876131344021253,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 205,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 242,
+        "geometric_segments": [
+          40,
+          51
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.08785455458760817,
+        "nearest_source_region_segments": [
+          40,
+          50,
+          51
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 404,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.06342965683168755,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 361,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 3,
+        "minimum_detected_distance": 0.013524420645894512,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 107,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.09494545548163118,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 47,
+    "time": 0.29374998807907104,
+    "selected_samples": 32927,
+    "retained_groups": 4,
+    "retained_samples": 32832,
+    "ungrouped_samples": 95,
+    "largest_group_fraction_of_selected": 0.9827800892884259,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 248,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 247,
+        "geometric_segments": [
+          40,
+          51
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08972730789157785,
+        "nearest_source_region_segments": [
+          40,
+          51
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 471,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.0692810533091209,
+        "nearest_source_region_segments": [
+          40,
+          54
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 328,
+        "geometric_segments": [
+          40,
+          54
+        ],
+        "ungrouped_samples": 16,
+        "minimum_detected_distance": 0.06251059262466091,
+        "nearest_source_region_segments": [
+          40,
+          54
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 112,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 2,
+        "minimum_detected_distance": 0.09742237903007951,
+        "nearest_source_region_segments": [
+          40,
+          53
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 48,
+    "time": 0.30000001192092896,
+    "selected_samples": 33263,
+    "retained_groups": 3,
+    "retained_samples": 33142,
+    "ungrouped_samples": 121,
+    "largest_group_fraction_of_selected": 0.982713525538887,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 296,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 249,
+        "geometric_segments": [
+          40,
+          51
+        ],
+        "ungrouped_samples": 2,
+        "minimum_detected_distance": 0.08667989124772399,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          55
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 405,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.07162762361633655,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 383,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.06254107144184735,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 119,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 5,
+        "minimum_detected_distance": 0.09714058014595936,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 49,
+    "time": 0.3062500059604645,
+    "selected_samples": 33454,
+    "retained_groups": 3,
+    "retained_samples": 33334,
+    "ungrouped_samples": 120,
+    "largest_group_fraction_of_selected": 0.9820649249716028,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 264,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 256,
+        "geometric_segments": [
+          51
+        ],
+        "ungrouped_samples": 4,
+        "minimum_detected_distance": 0.08651022650174,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          55
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 350,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.07581307748217975,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 387,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 3,
+        "minimum_detected_distance": 0.06322251308477862,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          55
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 123,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.096436262080377,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 50,
+    "time": 0.3125,
+    "selected_samples": 33460,
+    "retained_groups": 2,
+    "retained_samples": 33311,
+    "ungrouped_samples": 149,
+    "largest_group_fraction_of_selected": 0.9812014345487149,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 189,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 267,
+        "geometric_segments": [
+          51
+        ],
+        "ungrouped_samples": 2,
+        "minimum_detected_distance": 0.08748175222982639,
+        "nearest_source_region_segments": [
+          40,
+          51
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 305,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 19,
+        "minimum_detected_distance": 0.07997414725358791,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 393,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 2,
+        "minimum_detected_distance": 0.06991337510258226,
+        "nearest_source_region_segments": [
+          40,
+          51
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 125,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.09553021731083274,
+        "nearest_source_region_segments": [
+          40
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 51,
+    "time": 0.3187499940395355,
+    "selected_samples": 33345,
+    "retained_groups": 8,
+    "retained_samples": 33190,
+    "ungrouped_samples": 155,
+    "largest_group_fraction_of_selected": 0.9677612835507572,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 332,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 278,
+        "geometric_segments": [
+          51
+        ],
+        "ungrouped_samples": 2,
+        "minimum_detected_distance": 0.0875184896661856,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          56,
+          58,
+          59
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 264,
+        "geometric_segments": [
+          40,
+          61
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.0850846336700109,
+        "nearest_source_region_segments": [
+          40,
+          59,
+          60,
+          61
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 316,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.07556879499460227,
+        "nearest_source_region_segments": [
+          40,
+          51
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 334,
+        "geometric_segments": [
+          40,
+          57
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.06285471774477179,
+        "nearest_source_region_segments": [
+          40,
+          57,
+          58
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 52,
+    "time": 0.32499998807907104,
+    "selected_samples": 33116,
+    "retained_groups": 9,
+    "retained_samples": 32900,
+    "ungrouped_samples": 216,
+    "largest_group_fraction_of_selected": 0.9697125256673511,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 269,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 315,
+        "geometric_segments": [
+          51
+        ],
+        "ungrouped_samples": 4,
+        "minimum_detected_distance": 0.0881881708710026,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          56,
+          62
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 223,
+        "geometric_segments": [
+          40,
+          61
+        ],
+        "ungrouped_samples": 3,
+        "minimum_detected_distance": 0.09004741617252611,
+        "nearest_source_region_segments": [
+          40,
+          60,
+          61
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 288,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 9,
+        "minimum_detected_distance": 0.08092473488783243,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          63,
+          65
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 393,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.06253834261865904,
+        "nearest_source_region_segments": [
+          40,
+          64
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 53,
+    "time": 0.33125001192092896,
+    "selected_samples": 32443,
+    "retained_groups": 8,
+    "retained_samples": 32294,
+    "ungrouped_samples": 149,
+    "largest_group_fraction_of_selected": 0.9723515088000493,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 145,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 403,
+        "geometric_segments": [
+          51
+        ],
+        "ungrouped_samples": 5,
+        "minimum_detected_distance": 0.0884539093198888,
+        "nearest_source_region_segments": [
+          40,
+          51
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 205,
+        "geometric_segments": [
+          40,
+          61
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.0906713303254936,
+        "nearest_source_region_segments": [
+          40,
+          61
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 265,
+        "geometric_segments": [
+          40,
+          67
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.07750666768379419,
+        "nearest_source_region_segments": [
+          40,
+          65,
+          67,
+          68
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 439,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.06427067465933572,
+        "nearest_source_region_segments": [
+          40,
+          64,
+          66
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 54,
+    "time": 0.3375000059604645,
+    "selected_samples": 31736,
+    "retained_groups": 10,
+    "retained_samples": 31624,
+    "ungrouped_samples": 112,
+    "largest_group_fraction_of_selected": 0.9634169397529619,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 77,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 446,
+        "geometric_segments": [
+          51
+        ],
+        "ungrouped_samples": 2,
+        "minimum_detected_distance": 0.08630424402950167,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          69,
+          70
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 222,
+        "geometric_segments": [
+          40,
+          61
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.09556367946828066,
+        "nearest_source_region_segments": [
+          40,
+          61,
+          65,
+          71,
+          72
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 246,
+        "geometric_segments": [
+          40,
+          67
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.07968617984499153,
+        "nearest_source_region_segments": [
+          40,
+          65,
+          67
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 332,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.07008151072133927,
+        "nearest_source_region_segments": [
+          40,
+          64,
+          69
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 55,
+    "time": 0.34375,
+    "selected_samples": 30941,
+    "retained_groups": 12,
+    "retained_samples": 30812,
+    "ungrouped_samples": 129,
+    "largest_group_fraction_of_selected": 0.9624446527261562,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 44,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 469,
+        "geometric_segments": [
+          51
+        ],
+        "ungrouped_samples": 2,
+        "minimum_detected_distance": 0.08464990543867344,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          70,
+          74,
+          75,
+          76
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 217,
+        "geometric_segments": [
+          40,
+          61
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.09333611670658769,
+        "nearest_source_region_segments": [
+          40,
+          61,
+          65,
+          72,
+          76
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 215,
+        "geometric_segments": [
+          40,
+          67
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08042175666490906,
+        "nearest_source_region_segments": [
+          40,
+          65,
+          67,
+          75
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 289,
+        "geometric_segments": [
+          40
+        ],
+        "ungrouped_samples": 21,
+        "minimum_detected_distance": 0.07182642322570039,
+        "nearest_source_region_segments": [
+          40,
+          64,
+          73
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 56,
+    "time": 0.3499999940395355,
+    "selected_samples": 30561,
+    "retained_groups": 9,
+    "retained_samples": 30375,
+    "ungrouped_samples": 186,
+    "largest_group_fraction_of_selected": 0.9585419325283858,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 0,
+    "downstream_inside_active_sources": 38,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 468,
+        "geometric_segments": [
+          51
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08445547282744474,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          65,
+          74,
+          77
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 235,
+        "geometric_segments": [
+          40,
+          61
+        ],
+        "ungrouped_samples": 2,
+        "minimum_detected_distance": 0.09436231838031395,
+        "nearest_source_region_segments": [
+          40,
+          61,
+          65,
+          77,
+          79
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 178,
+        "geometric_segments": [
+          40,
+          67
+        ],
+        "ungrouped_samples": 8,
+        "minimum_detected_distance": 0.07714991089308948,
+        "nearest_source_region_segments": [
+          40,
+          65,
+          67,
+          79
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 296,
+        "geometric_segments": [
+          40,
+          78
+        ],
+        "ungrouped_samples": 5,
+        "minimum_detected_distance": 0.07032685408888667,
+        "nearest_source_region_segments": [
+          40,
+          77,
+          78
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 57,
+    "time": 0.35624998807907104,
+    "selected_samples": 30149,
+    "retained_groups": 10,
+    "retained_samples": 29921,
+    "ungrouped_samples": 228,
+    "largest_group_fraction_of_selected": 0.9498822514842946,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 2,
+    "downstream_inside_active_sources": 40,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 476,
+        "geometric_segments": [
+          51
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08434349941980729,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          74,
+          80,
+          81
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 276,
+        "geometric_segments": [
+          40,
+          61
+        ],
+        "ungrouped_samples": 4,
+        "minimum_detected_distance": 0.08803781959734967,
+        "nearest_source_region_segments": [
+          40,
+          61,
+          82,
+          83
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 132,
+        "geometric_segments": [
+          40,
+          67
+        ],
+        "ungrouped_samples": 2,
+        "minimum_detected_distance": 0.07738294535344566,
+        "nearest_source_region_segments": [
+          40,
+          67
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 327,
+        "geometric_segments": [
+          40,
+          78
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.07048725096580646,
+        "nearest_source_region_segments": [
+          40,
+          78,
+          80,
+          81
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 58,
+    "time": 0.36250001192092896,
+    "selected_samples": 29377,
+    "retained_groups": 11,
+    "retained_samples": 29169,
+    "ungrouped_samples": 208,
+    "largest_group_fraction_of_selected": 0.9532627565782755,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 1,
+    "downstream_inside_active_sources": 42,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 455,
+        "geometric_segments": [
+          51
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.08084605155605289,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          74,
+          84
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 302,
+        "geometric_segments": [
+          40,
+          61
+        ],
+        "ungrouped_samples": 4,
+        "minimum_detected_distance": 0.09059062925171656,
+        "nearest_source_region_segments": [
+          40,
+          61,
+          82,
+          83,
+          84,
+          86
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 123,
+        "geometric_segments": [
+          40,
+          67
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08128585593542778,
+        "nearest_source_region_segments": [
+          40,
+          67
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 337,
+        "geometric_segments": [
+          40,
+          78
+        ],
+        "ungrouped_samples": 4,
+        "minimum_detected_distance": 0.0659131836108365,
+        "nearest_source_region_segments": [
+          40,
+          78,
+          85
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 59,
+    "time": 0.3687500059604645,
+    "selected_samples": 28727,
+    "retained_groups": 10,
+    "retained_samples": 28561,
+    "ungrouped_samples": 166,
+    "largest_group_fraction_of_selected": 0.9546071639920632,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 4,
+    "downstream_inside_active_sources": 22,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 420,
+        "geometric_segments": [
+          51
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.07897309464328525,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          74
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 331,
+        "geometric_segments": [
+          40,
+          61
+        ],
+        "ungrouped_samples": 10,
+        "minimum_detected_distance": 0.08534322220510582,
+        "nearest_source_region_segments": [
+          40,
+          61,
+          83,
+          86,
+          87,
+          88
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 114,
+        "geometric_segments": [
+          40,
+          67
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.07740510424620194,
+        "nearest_source_region_segments": [
+          40,
+          67,
+          87
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 280,
+        "geometric_segments": [
+          40,
+          78
+        ],
+        "ungrouped_samples": 6,
+        "minimum_detected_distance": 0.06505146436205267,
+        "nearest_source_region_segments": [
+          40,
+          78
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 60,
+    "time": 0.375,
+    "selected_samples": 28308,
+    "retained_groups": 13,
+    "retained_samples": 28151,
+    "ungrouped_samples": 157,
+    "largest_group_fraction_of_selected": 0.9406881446940795,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 13,
+    "downstream_inside_active_sources": 3,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 386,
+        "geometric_segments": [
+          51
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.07710301439679702,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          74,
+          89,
+          90
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 350,
+        "geometric_segments": [
+          61
+        ],
+        "ungrouped_samples": 3,
+        "minimum_detected_distance": 0.08115294536684478,
+        "nearest_source_region_segments": [
+          40,
+          61,
+          83,
+          86,
+          87,
+          88,
+          89,
+          91
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 106,
+        "geometric_segments": [
+          40,
+          67
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.07765707799527877,
+        "nearest_source_region_segments": [
+          40,
+          67,
+          87
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 217,
+        "geometric_segments": [
+          40,
+          78
+        ],
+        "ungrouped_samples": 3,
+        "minimum_detected_distance": 0.07690624797367687,
+        "nearest_source_region_segments": [
+          40,
+          78,
+          89
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 61,
+    "time": 0.3812499940395355,
+    "selected_samples": 27896,
+    "retained_groups": 10,
+    "retained_samples": 27751,
+    "ungrouped_samples": 145,
+    "largest_group_fraction_of_selected": 0.9425007169486664,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 13,
+    "downstream_inside_active_sources": 3,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 348,
+        "geometric_segments": [
+          51
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.07745155810380691,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          74,
+          89
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 370,
+        "geometric_segments": [
+          61
+        ],
+        "ungrouped_samples": 2,
+        "minimum_detected_distance": 0.07775006880184643,
+        "nearest_source_region_segments": [
+          40,
+          61,
+          83,
+          89,
+          91
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 77,
+        "geometric_segments": [
+          40,
+          67
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.07740718590693178,
+        "nearest_source_region_segments": [
+          40,
+          67,
+          92
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 165,
+        "geometric_segments": [
+          40,
+          78
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.07159590081774038,
+        "nearest_source_region_segments": [
+          40,
+          78,
+          89,
+          92
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 62,
+    "time": 0.38749998807907104,
+    "selected_samples": 27391,
+    "retained_groups": 11,
+    "retained_samples": 27197,
+    "ungrouped_samples": 194,
+    "largest_group_fraction_of_selected": 0.9492168960607499,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 7,
+    "downstream_inside_active_sources": 2,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 302,
+        "geometric_segments": [
+          51
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.07706038125656586,
+        "nearest_source_region_segments": [
+          40,
+          51
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 385,
+        "geometric_segments": [
+          61
+        ],
+        "ungrouped_samples": 2,
+        "minimum_detected_distance": 0.07825524193775817,
+        "nearest_source_region_segments": [
+          40,
+          61,
+          83,
+          95,
+          96
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 76,
+        "geometric_segments": [
+          67
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.07762687950963543,
+        "nearest_source_region_segments": [
+          40,
+          67,
+          92,
+          94
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 142,
+        "geometric_segments": [
+          40,
+          78
+        ],
+        "ungrouped_samples": 3,
+        "minimum_detected_distance": 0.07969090082775608,
+        "nearest_source_region_segments": [
+          40,
+          78,
+          92,
+          93,
+          94
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 63,
+    "time": 0.39375001192092896,
+    "selected_samples": 27051,
+    "retained_groups": 13,
+    "retained_samples": 26898,
+    "ungrouped_samples": 153,
+    "largest_group_fraction_of_selected": 0.9477653321503826,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 12,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 273,
+        "geometric_segments": [
+          51
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.07685897963215337,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          97,
+          98
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 370,
+        "geometric_segments": [
+          61
+        ],
+        "ungrouped_samples": 2,
+        "minimum_detected_distance": 0.07824826436047568,
+        "nearest_source_region_segments": [
+          40,
+          61,
+          83,
+          95,
+          96,
+          99,
+          100
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 79,
+        "geometric_segments": [
+          67
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08416551031064151,
+        "nearest_source_region_segments": [
+          40,
+          67
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 135,
+        "geometric_segments": [
+          40,
+          78
+        ],
+        "ungrouped_samples": 4,
+        "minimum_detected_distance": 0.08049969561879941,
+        "nearest_source_region_segments": [
+          40,
+          78,
+          93
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 64,
+    "time": 0.4000000059604645,
+    "selected_samples": 26322,
+    "retained_groups": 11,
+    "retained_samples": 26205,
+    "ungrouped_samples": 117,
+    "largest_group_fraction_of_selected": 0.9545247321632094,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 12,
+    "downstream_inside_active_sources": 1,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 256,
+        "geometric_segments": [
+          40,
+          51
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.07712260482839536,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          97,
+          98
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 360,
+        "geometric_segments": [
+          61
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.07753975938813078,
+        "nearest_source_region_segments": [
+          40,
+          61,
+          83
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 83,
+        "geometric_segments": [
+          67
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08436515837958587,
+        "nearest_source_region_segments": [
+          40,
+          67,
+          102
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 135,
+        "geometric_segments": [
+          40,
+          78
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08210896899851568,
+        "nearest_source_region_segments": [
+          40,
+          78,
+          93,
+          101,
+          102
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 65,
+    "time": 0.40625,
+    "selected_samples": 25707,
+    "retained_groups": 13,
+    "retained_samples": 25449,
+    "ungrouped_samples": 258,
+    "largest_group_fraction_of_selected": 0.9365931458357646,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 11,
+    "downstream_inside_active_sources": 1,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 242,
+        "geometric_segments": [
+          51
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.0769956215442006,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          98,
+          103
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 355,
+        "geometric_segments": [
+          61
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.07728436859781689,
+        "nearest_source_region_segments": [
+          40,
+          61,
+          83,
+          106,
+          107
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 90,
+        "geometric_segments": [
+          40,
+          67
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08452718888976954,
+        "nearest_source_region_segments": [
+          40,
+          67,
+          102,
+          105
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 138,
+        "geometric_segments": [
+          40,
+          78,
+          102
+        ],
+        "ungrouped_samples": 2,
+        "minimum_detected_distance": 0.08233875145320893,
+        "nearest_source_region_segments": [
+          40,
+          78,
+          102,
+          104,
+          105
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 66,
+    "time": 0.4124999940395355,
+    "selected_samples": 25022,
+    "retained_groups": 17,
+    "retained_samples": 24858,
+    "ungrouped_samples": 164,
+    "largest_group_fraction_of_selected": 0.9302613699944049,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 10,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 230,
+        "geometric_segments": [
+          51,
+          110
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.07778308420814319,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          103,
+          110
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 333,
+        "geometric_segments": [
+          61
+        ],
+        "ungrouped_samples": 4,
+        "minimum_detected_distance": 0.07650682467195422,
+        "nearest_source_region_segments": [
+          40,
+          61,
+          83,
+          108,
+          109,
+          112,
+          113,
+          114
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 90,
+        "geometric_segments": [
+          40,
+          67
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08469484466376498,
+        "nearest_source_region_segments": [
+          40,
+          67,
+          102,
+          105,
+          111,
+          113
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 134,
+        "geometric_segments": [
+          40,
+          78,
+          102,
+          111
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.0821272917825735,
+        "nearest_source_region_segments": [
+          40,
+          78,
+          102,
+          104,
+          105,
+          108,
+          109,
+          111
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 67,
+    "time": 0.41874998807907104,
+    "selected_samples": 24377,
+    "retained_groups": 12,
+    "retained_samples": 24208,
+    "ungrouped_samples": 169,
+    "largest_group_fraction_of_selected": 0.9369897854535012,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 8,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 228,
+        "geometric_segments": [
+          51,
+          110
+        ],
+        "ungrouped_samples": 8,
+        "minimum_detected_distance": 0.07795840626615862,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          110
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 306,
+        "geometric_segments": [
+          61
+        ],
+        "ungrouped_samples": 1,
+        "minimum_detected_distance": 0.07643587968776297,
+        "nearest_source_region_segments": [
+          40,
+          61,
+          108,
+          112,
+          113,
+          114,
+          115
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 87,
+        "geometric_segments": [
+          40,
+          67
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08482312617716065,
+        "nearest_source_region_segments": [
+          40,
+          67,
+          105,
+          113,
+          115
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 117,
+        "geometric_segments": [
+          40,
+          78,
+          115
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08134292359978187,
+        "nearest_source_region_segments": [
+          40,
+          78,
+          108,
+          115
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 68,
+    "time": 0.42500001192092896,
+    "selected_samples": 23666,
+    "retained_groups": 10,
+    "retained_samples": 23478,
+    "ungrouped_samples": 188,
+    "largest_group_fraction_of_selected": 0.9525902138088397,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 5,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 235,
+        "geometric_segments": [
+          51
+        ],
+        "ungrouped_samples": 8,
+        "minimum_detected_distance": 0.07817441270906886,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          116
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 285,
+        "geometric_segments": [
+          61
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.07819130545205465,
+        "nearest_source_region_segments": [
+          40,
+          61,
+          108,
+          113,
+          115
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 86,
+        "geometric_segments": [
+          40,
+          67
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08500251277637683,
+        "nearest_source_region_segments": [
+          40,
+          67,
+          113,
+          115
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 103,
+        "geometric_segments": [
+          40,
+          78,
+          115
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08052262457077913,
+        "nearest_source_region_segments": [
+          40,
+          78,
+          108,
+          115,
+          117
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 69,
+    "time": 0.4312500059604645,
+    "selected_samples": 22871,
+    "retained_groups": 12,
+    "retained_samples": 22697,
+    "ungrouped_samples": 174,
+    "largest_group_fraction_of_selected": 0.9484937256788072,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 11,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 235,
+        "geometric_segments": [
+          51
+        ],
+        "ungrouped_samples": 8,
+        "minimum_detected_distance": 0.07819234760000122,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          119
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 243,
+        "geometric_segments": [
+          61
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.07814412056802303,
+        "nearest_source_region_segments": [
+          40,
+          61,
+          108,
+          113,
+          118,
+          120
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 88,
+        "geometric_segments": [
+          40,
+          67
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08501804420922414,
+        "nearest_source_region_segments": [
+          40,
+          67,
+          113,
+          119,
+          121
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 88,
+        "geometric_segments": [
+          40,
+          78
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08082266270323712,
+        "nearest_source_region_segments": [
+          40,
+          78,
+          108,
+          117,
+          118,
+          120
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 70,
+    "time": 0.4375,
+    "selected_samples": 22072,
+    "retained_groups": 11,
+    "retained_samples": 21933,
+    "ungrouped_samples": 139,
+    "largest_group_fraction_of_selected": 0.9485320768394345,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 12,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 235,
+        "geometric_segments": [
+          51
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.07815633253390442,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          122
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 219,
+        "geometric_segments": [
+          61
+        ],
+        "ungrouped_samples": 14,
+        "minimum_detected_distance": 0.07752925190460208,
+        "nearest_source_region_segments": [
+          40,
+          61,
+          108,
+          113,
+          118,
+          123
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 80,
+        "geometric_segments": [
+          40,
+          67
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08524846161386447,
+        "nearest_source_region_segments": [
+          40,
+          67,
+          113,
+          121
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 84,
+        "geometric_segments": [
+          78
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08060594514644948,
+        "nearest_source_region_segments": [
+          40,
+          78,
+          108,
+          118,
+          123
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 71,
+    "time": 0.4437499940395355,
+    "selected_samples": 21380,
+    "retained_groups": 14,
+    "retained_samples": 21224,
+    "ungrouped_samples": 156,
+    "largest_group_fraction_of_selected": 0.9440130963517306,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 16,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 241,
+        "geometric_segments": [
+          51
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08059212846681972,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          122
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 198,
+        "geometric_segments": [
+          61
+        ],
+        "ungrouped_samples": 22,
+        "minimum_detected_distance": 0.07788364667656006,
+        "nearest_source_region_segments": [
+          40,
+          61,
+          118,
+          123,
+          126,
+          127
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 74,
+        "geometric_segments": [
+          40,
+          67
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08532137288303993,
+        "nearest_source_region_segments": [
+          40,
+          67,
+          121,
+          125,
+          127
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 75,
+        "geometric_segments": [
+          78
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08054680326105089,
+        "nearest_source_region_segments": [
+          40,
+          78,
+          108,
+          118,
+          123,
+          124,
+          126
+        ],
+        "ownership_established": false
+      }
+    ]
+  },
+  {
+    "event": 72,
+    "time": 0.44999998807907104,
+    "selected_samples": 20467,
+    "retained_groups": 13,
+    "retained_samples": 20306,
+    "ungrouped_samples": 161,
+    "largest_group_fraction_of_selected": 0.941613328773147,
+    "unknown_endpoints": 0,
+    "upstream_inside_active_sources": 12,
+    "downstream_inside_active_sources": 0,
+    "source_neighborhoods": [
+      {
+        "source": 1,
+        "radius": 0.125,
+        "samples": 253,
+        "geometric_segments": [
+          51
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08115307763056119,
+        "nearest_source_region_segments": [
+          40,
+          51,
+          122,
+          128
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 2,
+        "radius": 0.125,
+        "samples": 184,
+        "geometric_segments": [
+          61
+        ],
+        "ungrouped_samples": 18,
+        "minimum_detected_distance": 0.07729329904409811,
+        "nearest_source_region_segments": [
+          40,
+          61,
+          108,
+          123,
+          127
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 3,
+        "radius": 0.125,
+        "samples": 68,
+        "geometric_segments": [
+          40,
+          67
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08726670370122218,
+        "nearest_source_region_segments": [
+          40,
+          67,
+          121,
+          127,
+          129,
+          130
+        ],
+        "ownership_established": false
+      },
+      {
+        "source": 4,
+        "radius": 0.125,
+        "samples": 72,
+        "geometric_segments": [
+          78
+        ],
+        "ungrouped_samples": 0,
+        "minimum_detected_distance": 0.08050426502168574,
+        "nearest_source_region_segments": [
+          40,
+          78,
+          108,
+          123,
+          128,
+          129
+        ],
+        "ownership_established": false
+      }
+    ]
+  }
+]

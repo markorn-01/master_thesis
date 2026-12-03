@@ -1,0 +1,57 @@
+{
+  "render_passed": true,
+  "selected_neighborhoods": [
+    {
+      "source": 1,
+      "segment_id": 51,
+      "local_samples": 253,
+      "radius": 0.125,
+      "first_time": 0.26875001192092896,
+      "last_time": 0.44999998807907104,
+      "observations": 30,
+      "accumulated_measured_energy": 0.01391682713253955,
+      "included_duration": 0.1812499761581421
+    },
+    {
+      "source": 2,
+      "segment_id": 61,
+      "local_samples": 166,
+      "radius": 0.125,
+      "first_time": 0.3187499940395355,
+      "last_time": 0.44999998807907104,
+      "observations": 22,
+      "accumulated_measured_energy": 0.005132438491128655,
+      "included_duration": 0.13124999403953552
+    },
+    {
+      "source": 3,
+      "segment_id": 67,
+      "local_samples": 66,
+      "radius": 0.125,
+      "first_time": 0.33125001192092896,
+      "last_time": 0.44999998807907104,
+      "observations": 20,
+      "accumulated_measured_energy": 0.0013215682180062714,
+      "included_duration": 0.11874997615814209
+    },
+    {
+      "source": 4,
+      "segment_id": 78,
+      "local_samples": 72,
+      "radius": 0.125,
+      "first_time": 0.3499999940395355,
+      "last_time": 0.44999998807907104,
+      "observations": 17,
+      "accumulated_measured_energy": 0.0017482342676422757,
+      "included_duration": 0.09999999403953552
+    }
+  ],
+  "source_ownership_established": false,
+  "selection": "Final-event most-represented retained segment within fixed periodic radius 0.125; require four distinct segments.",
+  "power_and_energy_scope": "Full geometric segments; no source attribution, new grouping or gas evolution.",
+  "review_sha256": "39a53027a920f9d7c1a5360aaba02970eec6758076745e97efdc6cc6563b9d6e",
+  "source_sha256": {
+    "/Users/minhn/Documents/Heidelberg University/fifth_semester/Thesis/master_thesis/experiments/turbulence/plot_four_wind_local_histories.py": "07089a0aba74f013080d86ad49d0d21350610767d574f8f57b7ec0867ec1ee91"
+  },
+  "output_sha256": "7c996534eb9b54604208d83dab5a03bc440de47c32a896d8e51505e609e7d83e"
+}

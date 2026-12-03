@@ -136,7 +136,34 @@ pre-wind network. This supports a bounded geometric application, not unique
 wind attribution or complete physical separation. No new algorithm or
 parameter search is planned to make this result look like four isolated objects.
 
-The remaining hardware check is the same main/control configuration and one
-32³ benchmark on a user-selected free GPU if final GPU evidence is required.
-Then integrate the checked draft/figures into the thesis. GPU numerical findings
-must be written only after those runs; keep CPU and GPU cost evidence separate.
+## Checked GPU completion on 3 December 2026
+
+The fixed 32³ application, matched-budget 64³ control and three-repetition
+32³ benchmark completed on `compgpu1`. The benchmark device was an NVIDIA
+TITAN Xp, using JAX 0.6.2. Copied source/product fingerprints, both application
+readbacks, reference tracking, fresh power/energy reductions and independent
+scalar/branch accounting passed without changing rules or tolerances.
+
+Both application runs have 3,539 exact primary comparisons and 73 exact
+source-plane events. Final gas/driving equality was checked on the GPU;
+complete final arrays were not copied for an independent local comparison.
+Local association-score reproduction differs by at most 3.56e-15 within the
+existing 1e-12 bound; partitions, decisions and group statistics reproduce.
+
+The GPU control has 20,467 final selected samples, 13 retained groups and
+161 gray samples. The dominant pre-wind segment contains 94.2% of selected
+samples. Four compact near-source segments have accepted durations of
+0.181/0.131/0.119/0.100. Their proximity does not establish source ownership
+or independently identify them as forward/reverse physical shocks.
+
+GPU benchmark medians are 9.13 s for diagnostics and 19.73 s with tracking
+and live energy: 10.60 s or 116.1% added time, excluding compilation/warmup.
+This is the measured final-configuration overhead; no further optimization
+cycle is required for acceptance. The earlier CPU timings remain separate.
+
+Final GPU figures, checked animation and curated reports are in
+`outputs/phase6_four_wind_gpu_validation/`. The thesis results/limitations
+draft now uses these GPU measurements. The bounded experiment and evidence
+work is complete; remaining work is reviewing and integrating the draft and
+figures into the thesis. No additional runs, parameter surveys or algorithms
+are planned within this finish plan.

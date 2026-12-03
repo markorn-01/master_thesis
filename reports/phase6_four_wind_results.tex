@@ -1,7 +1,7 @@
-% Bounded Phase-6 results draft, 2 December 2026.
-% These application/control results were obtained on CPU with JAX 0.6.2.
-% Do not describe them as GPU runs or merge their timings with previous GPU timings.
-% Upload outputs/phase6_four_wind_preparation/context_n064.png to figures/.
+% Bounded Phase-6 results draft, updated 3 December 2026 from checked GPU data.
+% Upload context_n064.png, near_source_histories.png and gpu_cost.png from
+% outputs/phase6_four_wind_gpu_validation/ to figures/.
+% The earlier CPU checkpoint remains separate historical evidence.
 \section{Staggered Wind Sources in Driven Hydrodynamic Turbulence}
 \label{sec:four_winds_turbulence}
 
@@ -24,7 +24,7 @@ $0.31$. Each has injection radius $0.0625$ and terminal wind speed $10$.
 The calculation covers $0\leq t\leq0.45$ with 73 diagnostic events,
 separated by $0.00625$ in simulation time.
 
-A $32^3$ application and one $64^3$ control were completed on CPU using
+A $32^3$ application and one $64^3$ control were completed on GPU using
 JAX 0.6.2. The source masks contain 8 and 160 cells per source, respectively.
 Using the same nominal injection parameter would therefore change the
 actual source budgets. The $32^3$ mass parameter $0.1$ was reduced to
@@ -43,19 +43,26 @@ replay, fresh power reduction and independent scalar energy and branch
 accounting passed. There were 132 retained group observations at $32^3$
 and 408 at $64^3$.
 
-The maximum relative mass discrepancies, including prescribed injection,
-were $1.75\times10^{-7}$ and $4.42\times10^{-7}$. Mass is evaluated with
+The maximum relative mass discrepancy, including prescribed injection,
+was $8.14\times10^{-8}$ at both resolutions. Mass is evaluated with
 a unit-density-centered float32 sum and checked against retained-state
-float64 sums. An initial CPU trial using a flat float32 reduction failed
-the unchanged $10^{-5}$ mass-health bound: at the first event it reported
-$0.9999788$, whereas summing the same density array in float64 gave
-$1.0000000002$. The centered reduction corrects this diagnostic summation
-problem without changing the gas evolution, injection or acceptance bound.
+float64 sums. Maximum absolute differences from those sums were
+$5.72\times10^{-8}$ and $5.90\times10^{-8}$, respectively. The diagnostic
+reduction preserves the $10^{-5}$ mass-health bound and does not change
+the gas evolution or injection.
+
+After transfer, local readback checked the source and product fingerprints,
+reproduced tracking partitions, decisions and group statistics, and exactly
+reproduced power and energy records. Some association scores differed by
+at most $3.56\times10^{-15}$ from the GPU-host records, within the existing
+$10^{-12}$ reproduction bound; the decisions were unchanged.
 
 These comparisons establish execution and reference-model consistency for
 the tested calculations. They do not independently validate the physical
 identity of the grouped structures. Complete intermediate online gas states
-were not retained for a separate full-trajectory comparison.
+were not retained for a separate full-trajectory comparison. Final-state
+agreement was checked on the GPU; the full arrays were not copied for an
+independent local comparison.
 
 \subsection{Geometric Histories and Resolution Dependence}
 
@@ -75,9 +82,9 @@ were not retained for a separate full-trajectory comparison.
         Segments with continuation & 19 & 76 \\
         Longest accepted duration & 0.325 & 0.275 \\
         Accepted combinations & 3 & 14 \\
-        Selected samples at $t=0.45$ & 3,330 & 20,466 \\
+        Selected samples at $t=0.45$ & 3,330 & 20,467 \\
         Retained groups at $t=0.45$ & 2 & 13 \\
-        Ungrouped samples at $t=0.45$ & 57 & 160 \\
+        Ungrouped samples at $t=0.45$ & 57 & 161 \\
         Largest group's share of selected samples & $97.5\%$ & $94.2\%$ \\
         \hline
     \end{tabular}
@@ -88,8 +95,9 @@ segment begins before any wind is activated: at $t=0.125$ in the $32^3$
 case and at $t=0.175$ in the control. Its label and measured dissipation
 therefore cannot be interpreted as belonging to one wind source.
 
-The $64^3$ control also retains compact structures near the injection
-regions that are not retained there in the $32^3$ calculation. Four such
+At the final event, the $64^3$ control retains compact structures near the
+injection regions, whereas the $32^3$ case has no selected samples within
+the fixed radius-$0.125$ source neighborhoods. Four compact control
 segments persist to the final event, with accepted durations of
 approximately $0.181$, $0.131$, $0.119$ and $0.100$. Their spatial proximity
 and appearance after activation are useful context, but do not establish
@@ -100,7 +108,7 @@ are not matched to identifiers at the other resolution.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.92\textwidth]{figures/context_n064.png}
-    \caption{Source-level density slices in the $64^3$ CPU control before
+    \caption{Source-level density slices in the $64^3$ GPU control before
     activation and at two later times. Colored points are original detected
     samples within half a cell of each slice; gray points are ungrouped.
     Stars show source positions and turn gold on activation. Colors identify
@@ -146,10 +154,25 @@ recover heating before the first usable observation nor account for shocks
 that were not detected, rejected samples, unobserved temporal intervals or
 unique source contributions.
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/near_source_histories.png}
+    \caption{Full-group power and measured energy for four compact geometric
+    segments in the $64^3$ GPU control. For display, the most represented
+    retained segment within radius $0.125$ of each source at the final event
+    is selected; the four selected segments are distinct. Proximity does not
+    establish source ownership. Open power points indicate partial
+    measurements. Energy uses accepted continuation intervals; dashed curves
+    apply the stricter quality rule. Initialization at zero does not infer
+    zero physical heating before detection.}
+    \label{fig:four_wind_local_histories}
+\end{figure}
+
 \subsection{Cost of the Complete Analysis Workflow}
 
 The final $32^3$ configuration was benchmarked using two sequential fresh
-workers on the local CPU backend. Both workers evolved the same gas and
+workers on an NVIDIA TITAN Xp GPU on \texttt{compgpu1}, using JAX 0.6.2.
+Both workers evolved the same gas and
 wrote the same primary histories, histograms, sparse catalogs and slices.
 The second additionally performed batched tracking and live group power and
 energy integration. Each worker compiled its executables, completed one
@@ -158,34 +181,48 @@ initial carry. Compilation and post-run verification were excluded.
 
 \begin{table}[htbp]
     \centering
-    \caption{Complete-workflow CPU costs for the $32^3$ four-wind application.
+    \caption{Complete-workflow GPU costs for the $32^3$ four-wind application.
     Execution times are medians, with minimum--maximum ranges in parentheses.
     Output uses decimal megabytes and excludes benchmark reports and logs.}
-    \label{tab:four_wind_cpu_cost}
+    \label{tab:four_wind_gpu_cost}
     \begin{tabular}{lrr}
         \hline
         Workflow & Execution time (s) & Output (MB) \\
         \hline
-        Diagnostics & 64.89 (64.50--67.77) & 43.56 \\
-        Tracking and energy & 73.51 (73.01--73.88) & 46.80 \\
+        Diagnostics & 9.13 (9.01--9.18) & 43.55 \\
+        Tracking and energy & 19.73 (19.53--20.35) & 46.81 \\
         \hline
     \end{tabular}
 \end{table}
 
-Tracking and energy added approximately $8.62\,\mathrm{s}$, or $13.3\%$,
-to the diagnostic workflow. Preparation and compilation took approximately
-$5.99\,\mathrm{s}$ and $6.48\,\mathrm{s}$, respectively. Whole-worker peak
-host resident memory was approximately $0.969\,\mathrm{GB}$ and
-$0.972\,\mathrm{GB}$, including compilation and warmup. No GPU-memory
-measurement is available for this CPU comparison.
+Tracking and energy added approximately $10.60\,\mathrm{s}$, or $116.1\%$,
+to the diagnostic workflow, giving $2.16$ times its total runtime.
+Explicit executable preparation and compilation took approximately
+$37.50\,\mathrm{s}$ and $37.88\,\mathrm{s}$, respectively. Whole-worker
+peak host resident memory was approximately $1.165\,\mathrm{GB}$ and
+$1.174\,\mathrm{GB}$. The sampled GPU process-memory peak was
+$686\,\mathrm{MiB}$ for both modes. These memory measurements include
+compilation and warmup; GPU sampling can miss brief allocation peaks.
 
 Final gas and driving hashes, iteration counts and event times were identical
 across both modes, including warmup. Primary products matched, repeated
 tracking and energy records were exact, and reference tracking plus fresh
 power and scalar energy checks passed outside the timings. These costs
-apply to this $32^3$ CPU configuration. GPU and $64^3$ costs remain
-unmeasured. The workers ran in fixed order on a shared machine, and file
-writes were timed without explicit synchronization to physical storage.
+apply to this $32^3$ GPU configuration; $64^3$ costs remain unmeasured.
+The workers ran in fixed order on a shared machine, and file writes were
+timed without explicit synchronization to physical storage.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/gpu_cost.png}
+    \caption{Median complete-workflow GPU execution times and per-trial
+    output for the fixed $32^3$ application. Whiskers show minimum--maximum
+    times across three measured repetitions, excluding compilation and one
+    warmup. Primary output includes histories, histograms, sparse catalogs
+    and source-level slices. The tracked workflow additionally writes its
+    geometric histories and measured power and energy products.}
+    \label{fig:four_wind_gpu_cost}
+\end{figure}
 
 \subsection{Supported Scope and Remaining Limits}
 
