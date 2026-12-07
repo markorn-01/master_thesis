@@ -1,0 +1,44 @@
+{
+  "status": "local_validation_complete",
+  "date": "2026-12-07",
+  "focused_tests_passed": 56,
+  "suite_log_sha256": "21b25d41fb553d767548cdea0b97ca489a71a98fc0a00d3ea2815f1c07737a3b",
+  "source_sha256": {
+    "experiments/turbulence/batched_support.py": "b28f1e85fb7c7e1d800b9ddc285f3459209696c1759b9fa702bdc5412e6c836b",
+    "experiments/turbulence/periodic_group_power.py": "0f24b4c6fbd8bc2add77b5276ffc61b5f17fe26271592da71273ac3771414259",
+    "experiments/turbulence/benchmark_four_wind.py": "7f01eb25cd49c12cfef89fba4de16cb83dad634e1e77af87311770815a322255",
+    "experiments/turbulence/four_wind_setup.py": "3ae59dcec87e1955212e681a0d79d418bda9c1ef635008f9591be93988a1abfa",
+    "experiments/turbulence/HOST_REDUCTIONS.json": "b7969e90f7c4b5f0076f039495b903919ba9eb0e9a2f443704a51d6853044eb5"
+  },
+  "memory_smoke": {
+    "backend": "cpu",
+    "num_cells": 16,
+    "events": 5,
+    "status": "memory_probe_complete",
+    "compiled_hydro_and_analysis_memory_available": true,
+    "maximum_surface_samples": 453,
+    "mass_max_relative_error": 2.2583221293004385e-08
+  },
+  "benchmark_smoke": {
+    "backend": "cpu",
+    "num_cells": 16,
+    "repeats": 1,
+    "verification": {
+      "passed": true,
+      "compared_trials": 1,
+      "all_final_gas_hashes_exact": true,
+      "driving_hashes_and_iterations_exact": true,
+      "warmup_hashes_also_checked": true,
+      "primary_products_match": true,
+      "repeated_tracking_and_energy_records_exact": true,
+      "reference_tracking_and_power_energy_match": true,
+      "reference_candidate_score_max_absolute_difference": 0.0,
+      "compared_group_observations_across_trials": 4,
+      "verification_outside_timings": true,
+      "scope": "Execution and reference-model consistency, not physical identity, completeness or gas-energy validation."
+    }
+  },
+  "production_256_gpu_memory_check_executed": false,
+  "production_256_gpu_benchmark_executed": false,
+  "scope": "Local CPU checks and exact old/new host replays. Small command smoke tests do not establish 256-cubed GPU memory fit or production speed."
+}

@@ -20,6 +20,12 @@ POLICY = dict(
 
 
 def periodic_patches(indices, normals, dx, grid_shape):
+    """Choose the first occupied cell after a cyclic gap in each oriented column.
+
+    A column is identified by dominant normal axis, normal sign and the two
+    transverse grid coordinates. Array searches replace Python dictionaries;
+    representatives and weights retain original catalog row order.
+    """
     indices = np.asarray(indices); normals = np.asarray(normals,dtype=float)
     shape = np.asarray(grid_shape)
     if (normals.ndim!=2 or normals.shape[1:]!=(3,) or indices.shape!=normals.shape
@@ -33,20 +39,34 @@ def periodic_patches(indices, normals, dx, grid_shape):
     valid = np.isfinite(normals).all(axis=1)&np.isfinite(norm)&(norm>0)
     unit = np.zeros_like(normals);unit[valid]=normals[valid]/norm[valid,None]
     dominant = np.argmax(np.abs(unit),axis=1)
-    columns = {}
-    for row in np.flatnonzero(valid):
-        axis = int(dominant[row]); transverse = np.arange(3)!=axis
-        key = (axis,bool(unit[row,axis]>=0),*map(int,indices[row,transverse]))
-        columns.setdefault(key,[]).append((int(indices[row,axis]),int(row)))
     weights = np.full(len(indices),np.nan);unresolved = np.zeros(len(indices),bool)
     cyclic_columns = 0
-    for key,column in columns.items():
-        axis = key[0];occupied = {coordinate:row for coordinate,row in column}
-        if len(occupied)==shape[axis]:
-            unresolved[list(occupied.values())]=True;cyclic_columns+=1;continue
-        for coordinate,row in column:
-            if (coordinate-1)%int(shape[axis]) not in occupied:
-                weights[row]=dx**2/np.max(np.abs(unit[row]))
+    for axis in range(3):
+        rows = np.flatnonzero(valid & (dominant == axis))
+        if not len(rows):
+            continue
+        transverse = [a for a in range(3) if a != axis]
+        columns = np.column_stack((unit[rows,axis] >= 0, indices[rows][:,transverse]))
+        _, column_ids, counts = np.unique(columns, axis=0, return_inverse=True, return_counts=True)
+        length = int(shape[axis])
+        coordinates = indices[rows,axis]
+        predecessor = (coordinates.astype(np.int64)-1) % length
+        # Integer keys are compact for real simulation grids. The structured
+        # fallback avoids multiplying a huge declared shape into int64 overflow.
+        if len(counts)*length <= np.iinfo(np.int64).max:
+            keys = column_ids*length + coordinates
+            previous_keys = column_ids*length + predecessor
+        else:
+            keys = np.rec.fromarrays((column_ids,coordinates), names='column,coordinate')
+            previous_keys = np.rec.fromarrays((column_ids,predecessor), names='column,coordinate')
+        occupied = np.sort(keys)
+        locations = np.searchsorted(occupied,previous_keys)
+        has_previous = locations < len(occupied)
+        has_previous[has_previous] = occupied[locations[has_previous]] == previous_keys[has_previous]
+        representatives = rows[~has_previous]
+        weights[representatives] = dx**2 / np.max(np.abs(unit[representatives]),axis=1)
+        unresolved[rows] = counts[column_ids] == length
+        cyclic_columns += int(np.count_nonzero(counts == length))
     representatives = np.isfinite(weights)&(weights>0)
     return dict(weights=weights,representatives=representatives,geometry_valid=valid,
                 unresolved_cyclic_samples=unresolved,unresolved_cyclic_columns=cyclic_columns)

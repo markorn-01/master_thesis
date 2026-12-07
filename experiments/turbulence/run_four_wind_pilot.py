@@ -16,7 +16,7 @@ from astronomix._modules._turbulence_driving import turnover_time, update_interv
 from experiments.turbulence.run_hydro_pilot import flow_summary
 from experiments.turbulence.run_tracked_pilot import argument_parser as base_parser
 from experiments.turbulence.run_wind_energy_pilot import source_files as pilot_sources
-from experiments.turbulence.four_wind_setup import build_problem, source_history, centered_mass, check_baseline, BASELINE
+from experiments.turbulence.four_wind_setup import build_problem, source_history, centered_mass, check_baseline, BASELINE, HOST_REDUCTIONS
 from experiments.turbulence.separate_evolution import evolve_events, compare_driving_histories
 from experiments.turbulence.verification import compact_verification
 from experiments.turbulence.tracking_products import verify_saved_replay
@@ -26,7 +26,7 @@ from experiments.wind_bubble.run_online_bubble import diagnostic_payload
 
 
 def source_files():
-    return list(dict.fromkeys([*pilot_sources(), Path(__file__), BASELINE,
+    return list(dict.fromkeys([*pilot_sources(), Path(__file__), BASELINE, HOST_REDUCTIONS,
         Path("experiments/turbulence/four_wind_setup.py"), Path("experiments/turbulence/four_wind_integration.py"),
         Path("experiments/wind_bubble/four_bubble_setup.py")]))
 
@@ -51,6 +51,7 @@ def run(args):
         source_positions=[list(p) for p in positions], source_start_times=list(starts),
         source_strengths=list(strengths), requested_source_start_times=args.source_start_times,
         frozen_baseline_commit=check_baseline(), frozen_baseline_manifest=str(BASELINE),
+        host_reduction_version_manifest=str(HOST_REDUCTIONS),
         injection_radius=args.wind_radius, wind_mass_parameter=args.wind_mass_rate,
         wind_terminal_velocity=args.wind_velocity, injection_scheme='existing finite-volume EI',
         catalog_schema=6, source_selection='outside every active injection sphere only',

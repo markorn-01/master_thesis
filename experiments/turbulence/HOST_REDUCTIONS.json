@@ -1,0 +1,16 @@
+{
+  "baseline_commit": "27763732624fdd84fbae9a728f03a615ed03cadb",
+  "reference_revision": "5f9d1f74529f1256304d7f6f2039a91b1839a1ee",
+  "purpose": "Host reduction optimization; grouping, association and quality policies unchanged. Historical baseline remains immutable.",
+  "sources": {
+    "experiments/turbulence/batched_support.py": {
+      "previous_sha256": "189b6f562285c5a95a2fbe7f2ab023e3fbf11e57c24b5d79817bbcbe8caba1f7",
+      "optimized_sha256": "b28f1e85fb7c7e1d800b9ddc285f3459209696c1759b9fa702bdc5412e6c836b"
+    },
+    "experiments/turbulence/periodic_group_power.py": {
+      "previous_sha256": "6c1f841b08a5e0aa448da19ab27e0a13cd91f5550efabc105ca7cfd313ab6d8a",
+      "optimized_sha256": "0f24b4c6fbd8bc2add77b5276ffc61b5f17fe26271592da71273ac3771414259"
+    }
+  },
+  "verification": "Independent reduction controls and exact old/new saved-catalog replay; see HOST_OPTIMIZATION.md."
+}

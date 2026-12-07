@@ -1,5 +1,66 @@
 # Bounded Phase 6 finish plan
 
+## Current meeting instructions — 7 December 2026
+
+These instructions supersede the earlier completion/stop statements below;
+the 32³/64³ checkpoints remain historical pilot evidence.
+
+- Thesis production simulations and their final figures/results must use
+  **at least 256³ cells**, following the meeting with Tobias. Plan to rerun
+  the thesis simulation cases at that resolution; do not present the existing
+  low-resolution pilots as the final production application. Small unit and
+  analytic regression controls remain useful for development.
+- Investigate and optimize the tracking/power/energy overhead before the
+  production reruns. Profile the current batched four-wind path by stage,
+  preserve grouping/association/quality rules, and verify unchanged products.
+  Measure improvements with the same workflow benchmark; do not infer a GPU
+  speedup from an instrumented local replay or from changing cadence/criteria.
+- Check GPU memory and surface-catalog/neighbor-query growth for 256³ before
+  launching long production runs. The existing small-grid stored-state
+  verification cannot simply be expanded into retaining every 256³ state.
+- For meetings and the thesis, use selected-time views with **detected surface
+  samples and observed groups side by side**, rather than relying on GIFs.
+  Keep the same camera, bounds and event time so that grouping is visible.
+- Explain the algorithm with short pseudocode, explicit criteria and code
+  references. Refactor costly steps into named, reviewable reductions; keep
+  display geometry separate from the samples used for power/energy.
+- Colors identify connected geometric groups and their accepted temporal
+  segments. They are **not** a classifier of wind-produced versus background
+  shocks. Spatial grouping uses periodic distance <= 1.5 grid spacings,
+  signed-normal angle <= 60 degrees, and a retained size >= 20 samples.
+  Near-source selection is a separate display query within periodic radius
+  0.125; it does not change grouping or establish source ownership.
+
+Initial investigation on 7 December: instrumented local replay of all 73
+saved 32³ four-wind catalogs reproduced partitions, tracking decisions and
+statistics, and exact energy records (candidate-score roundoff <= 3.56e-15).
+Temporal matching took 3.643 s of 6.957 s receiving time (52.4%); power
+reduction took 1.691 s (24.3%); scalar energy accumulation took 0.009 s
+(0.13%). Nested neighbor support and patch geometry account for most of
+those two stages. Prioritize reuse of searches across gates, array operations
+in support aggregation, and patch-geometry reduction before low-level integral
+optimization. Evidence: `outputs/phase6_four_wind_host_profile_n032/profile.json`.
+These are instrumented Mac CPU replay measurements, excluding catalog reads
+and comparisons, **not** GPU timings or an allocation of the 10.60 s overhead.
+No production algorithms, acceptance rules, or tolerances changed in this audit.
+
+The authorized host optimizations, exact old/new replay comparison, and
+256³ memory/benchmark commands are documented in `HOST_OPTIMIZATION.md`.
+The historical baseline manifest stays unchanged. `HOST_REDUCTIONS.json`
+explicitly versions only the two optimized host files; all other historical
+source/evidence fingerprints remain enforced. This is a new implementation
+version with the same grouping/association/quality rules.
+
+Checked locally on 7 December: complete old/new host writer replays reproduce
+all partitions, tracking records and energy exactly, including one excluded
+warmup and three measured repetitions per version. Medians fall from
+6.128 to 4.568 s at 32³ and 53.735 to 36.943 s at 64³ (1.34×/1.45× host
+speedup). The 56-test focused suite, a small full memory-probe command, and
+the diagnostics/tracked benchmark command with reference verification pass.
+Evidence: `outputs/phase6_host_optimization/`. **The actual 256³ GPU memory
+probe and production benchmark remain pending.** Do not substitute these
+local replays for the required GPU measurements.
+
 Approved scope: freeze the functioning pipeline, complete one defined
 multi-wind turbulent application, finish presentation/cost evidence, and write
 the results and limitations together. Further feature work must serve one of

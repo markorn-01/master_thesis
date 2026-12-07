@@ -13,7 +13,45 @@ from scipy.spatial import cKDTree
 from experiments.astrolink.expanded_event_tracking import expanded_tracking
 
 
+def _first_seen_minima(parent_groups, child_groups, rows, distances):
+    """Reduce repeated (parent group, child group, sample row) contributions.
+
+    A dense surface can give a sample hundreds of compatible neighbors, but
+    support stores only its nearest distance to each other group. Sort and
+    reduce those repeated contributions in NumPy. Restore first-encounter
+    order so downstream dictionary traversal and score sums stay unchanged.
+    """
+    order = np.lexsort((rows, child_groups, parent_groups))
+    starts = np.ones(len(order), dtype=bool)
+    starts[1:] = ((parent_groups[order[1:]] != parent_groups[order[:-1]])
+                  | (child_groups[order[1:]] != child_groups[order[:-1]])
+                  | (rows[order[1:]] != rows[order[:-1]]))
+    offsets = np.flatnonzero(starts)
+    nearest = np.minimum.reduceat(distances[order], offsets)
+    first = np.minimum.reduceat(order, offsets)
+    encounter_order = np.argsort(first, kind='stable')
+    return order[offsets][encounter_order], nearest[encounter_order]
+
+
+def _extend_support(hits, parent_groups, child_groups, rows, distances, side):
+    """Update each sample/group minimum once per chunk, in reference order."""
+    indices, nearest = _first_seen_minima(parent_groups, child_groups, rows, distances)
+    for parent, child, row, distance in zip(parent_groups[indices].tolist(),
+            child_groups[indices].tolist(), rows[indices].tolist(), nearest.tolist()):
+        pair = hits.setdefault((parent, child), ({}, {}))
+        support = pair[side]
+        previous = support.get(row)
+        if previous is None or distance < previous:
+            support[row] = distance
+
+
 def batched_periodic_support(pa,na,la,pb,nb,lb,gate,normal_angle,box,*,chunk_rows=256):
+    """Find compatible neighbors in bounded row chunks and reduce their support.
+
+    The tree, distance/normal tests, row order and support definition match the
+    reference. The optimization removes Python work per neighbor pair; it does
+    not subsample surfaces or alter which temporal candidates are possible.
+    """
     if box is None:
         raise ValueError('The batched support experiment requires periodic geometry.')
     if type(chunk_rows) is not int or chunk_rows < 1:
@@ -22,8 +60,6 @@ def batched_periodic_support(pa,na,la,pb,nb,lb,gate,normal_angle,box,*,chunk_row
     tree = cKDTree(np.mod(pb,box), boxsize=box)
     positions = np.mod(pa[rows],box)
     cosine = np.cos(np.deg2rad(normal_angle))
-    parent_labels, child_labels = list(map(int,la)), list(map(int,lb))
-    infinity = float('inf')
     for start in range(0,len(rows),chunk_rows):
         group = rows[start:start+chunk_rows]
         neighbors = tree.query_ball_point(positions[start:start+chunk_rows],gate,eps=0,
@@ -43,19 +79,16 @@ def batched_periodic_support(pa,na,la,pb,nb,lb,gate,normal_angle,box,*,chunk_row
             dots[left:right] = nb[j[left:right]]@na[row]
         selected = (lb[j] >= 0)&(dots >= cosine)
         i,j = i[selected],j[selected]
+        if not len(i):
+            continue
         displacement = pa[i]-pb[j]
         if not np.isfinite(displacement).all():
             raise ValueError('Require finite displacements with three components.')
         delta = displacement-box*np.floor(displacement/box+.5)
         distances = np.linalg.norm(delta,axis=1)
-        for parent,child,distance in zip(i.tolist(),j.tolist(),distances.tolist()):
-            key = (parent_labels[parent],child_labels[child])
-            pair = hits.get(key)
-            if pair is None:
-                pair = ({},{}); hits[key] = pair
-            a,b = pair
-            a[parent] = min(a.get(parent,infinity),distance)
-            b[child] = min(b.get(child,infinity),distance)
+        parent_groups, child_groups = la[i], lb[j]
+        _extend_support(hits, parent_groups, child_groups, i, distances, 0)
+        _extend_support(hits, parent_groups, child_groups, j, distances, 1)
     return hits
 
 

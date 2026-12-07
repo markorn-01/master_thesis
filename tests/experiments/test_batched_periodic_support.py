@@ -43,6 +43,14 @@ class BatchedPeriodicSupportTests(unittest.TestCase):
         for chunk in (1,8,256):
             self.same_support(args,.06,[1,1,1],chunk)
 
+    def test_dense_repeated_neighbors_keep_group_and_sample_dictionary_order(self):
+        rng=np.random.default_rng(13)
+        p=rng.uniform(.48,.52,(90,3));q=rng.uniform(.48,.52,(120,3))
+        n=np.tile([1.,0,0],(len(p),1));m=np.tile([1.,0,0],(len(q),1))
+        a=rng.integers(-1,3,len(p));b=rng.integers(-1,3,len(q))
+        for chunk in (1,11,256):
+            self.same_support([p,n,a,q,m,b],.08,[1,1,1],chunk)
+
     def test_distance_gate_and_periodic_seam_boundary(self):
         p = np.array([[.99,.5,.5]])
         distances = [.02,np.nextafter(.02,0),np.nextafter(.02,1)]

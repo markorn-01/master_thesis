@@ -20,7 +20,7 @@ import tempfile
 import time
 
 from experiments.turbulence.benchmark_tracking import gpu_query_command
-from experiments.wind_bubble.benchmark_online_analysis import parse_gpu_rows
+from experiments.wind_bubble.benchmark_online_analysis import parse_gpu_rows, planned_memory
 
 ROOT=Path(__file__).resolve().parents[2]
 MODES=('diagnostics','tracked')
@@ -32,11 +32,28 @@ LISTS=('source_start_times','source_strengths')
 def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def source_info():
+def source_info(budget_reference=None):
     from experiments.turbulence.run_four_wind_pilot import source_files
     paths=source_files()+[Path(__file__),Path('experiments/turbulence/benchmark_tracking.py'),
                         Path('experiments/wind_bubble/benchmark_online_analysis.py')]
-    return {str(p.resolve().relative_to(ROOT)):sha(p) for p in paths}
+    fingerprints = {str(p.resolve().relative_to(ROOT)):sha(p) for p in paths}
+    if budget_reference is not None:
+        fingerprints[str(Path(budget_reference).resolve())] = sha(budget_reference)
+    return fingerprints
+
+
+def tracking_memory_summary(directory, events):
+    """Saved small event records describe retained geometry, not query scratch."""
+    from experiments.turbulence.tracking_products import load_delta
+    maximum_samples = 0; maximum_geometry = 0
+    for event in range(events):
+        delta = load_delta(directory, event)
+        maximum_samples = max(maximum_samples, delta['accounting']['detected_samples'])
+        maximum_geometry = max(maximum_geometry, delta['footprint']['max_processing_geometry_bytes'])
+    return dict(maximum_surface_samples=maximum_samples,
+        maximum_retained_processing_geometry_bytes=maximum_geometry,
+        scope='Tracker-owned catalog arrays only; excludes KD trees, neighbor arrays, grouping edges and executable buffers. '
+              'Use observed host/GPU process peaks for the full memory check.')
 
 
 def worker(args):
@@ -51,16 +68,23 @@ def worker(args):
     from experiments.turbulence.separate_evolution import evolve_events
     from experiments.turbulence.run_hydro_pilot import flow_summary
     from experiments.wind_bubble.run_online_bubble import diagnostic_payload
-    fingerprints=source_info()
+    fingerprints=source_info(args.match_source_budget)
     if args.require_gpu and jax.default_backend()!='gpu': raise RuntimeError('GPU required.')
     if jax.default_backend()=='gpu' and len(jax.devices())!=1: raise RuntimeError('Select exactly one GPU.')
     setup=pilot_parser().parse_args([])
     for key in (*SCALARS,*LISTS): setattr(setup,key,getattr(args,key))
+    setup.match_source_budget = args.match_source_budget
     state,base,params,registry,centers,budget=build_problem(setup)
     times=np.asarray(params.snapshot_timepoints)
     jax.block_until_ready(state)
     begin=time.perf_counter();engine=FourWindHydroAdvance(state,base,params,registry)
     hydro_compile=time.perf_counter()-begin
+    memory = dict(compiled_hydro=planned_memory(engine.compiled),
+        physical_gas_bytes=int(state.size*state.dtype.itemsize),
+        initial_loop_carry_bytes=sum(int(a.size*a.dtype.itemsize) for a in jax.tree.leaves(engine.initial)),
+        estimate_scope='Separate compiler buffer plans, not a process peak or a guarantee of fit. '
+                       'Both executables, loop carries, diagnostics and host query arrays can coexist.')
+    (args.output_dir/'compiled_memory.json').write_text(json.dumps(memory,indent=2)+'\n')
     config=base._replace(wind_config=WindConfig(),return_snapshots=False,activate_snapshot_callback=False)
     helper=get_helper_data(config);indices=(int(.375*args.num_cells),int(.625*args.num_cells))
     def payload(physical):
@@ -71,6 +95,8 @@ def worker(args):
                 physical[registry.density_index,:,:,args.num_cells//2],physical[registry.pressure_index,:,:,args.num_cells//2],planes)
     begin=time.perf_counter();analyze=jax.jit(payload).lower(engine.physical(engine.initial)).compile()
     analysis_compile=time.perf_counter()-begin
+    memory['compiled_analysis'] = planned_memory(analyze)
+    (args.output_dir/'compiled_memory.json').write_text(json.dumps(memory,indent=2)+'\n')
     def execute(directory):
         output=None;complete=False
         jax.block_until_ready(engine.initial);begin=time.perf_counter()
@@ -105,30 +131,49 @@ def worker(args):
                 output_payload_bytes=primary+tracking)
         finally:
             if output is not None and not complete: output.primary.close(success=False);output.close()
-    with tempfile.TemporaryDirectory(prefix='warmup-',dir=args.output_dir) as temporary:
-        warmup=execute(Path(temporary)/'trial')
-    trials=[]
-    for i in range(args.repeats):
-        gc.collect();trials.append(execute(args.output_dir/f'trial_{i:02d}'))
-    if source_info()!=fingerprints: raise AssertionError('Source changed during worker execution.')
+    warmup = None; trials = []
+    if args.memory_check:
+        # Evolve through the complete requested schedule. An empty initial
+        # catalog alone cannot expose the later tracking/neighbor-memory peak.
+        print('Memory probe: one complete tracked workflow; no warmup or timing benchmark.',flush=True)
+        trials.append(execute(args.output_dir/'memory_probe'))
+        memory['tracking_geometry'] = tracking_memory_summary(
+            args.output_dir/'memory_probe/products/tracking', len(times))
+    else:
+        with tempfile.TemporaryDirectory(prefix='warmup-',dir=args.output_dir) as temporary:
+            warmup=execute(Path(temporary)/'trial')
+        for i in range(args.repeats):
+            gc.collect();trials.append(execute(args.output_dir/f'trial_{i:02d}'))
+    if source_info(args.match_source_budget)!=fingerprints: raise AssertionError('Source changed during worker execution.')
     rss=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     result=dict(status='complete',mode=args.mode,backend=jax.default_backend(),hostname=platform.node(),
         devices=[d.device_kind for d in jax.devices()],jax=jax.__version__,python=platform.python_version(),
         source_sha256=fingerprints,settings={k:getattr(args,k) for k in (*SCALARS,*LISTS)},
+        matched_source_budget=str(args.match_source_budget) if args.match_source_budget else None,
+        discrete_source_budget=budget,compiled_memory=memory,memory_probe_only=args.memory_check,
         warmup=warmup,trials=trials,compile_seconds=hydro_compile+analysis_compile,
         hydro_prepare_compile_seconds=hydro_compile,analysis_compile_seconds=analysis_compile,
         worker_peak_host_rss_bytes=int(rss if sys.platform=='darwin' else rss*1024))
     (args.output_dir/'result.json').write_text(json.dumps(result,indent=2)+'\n')
 
 
-def launch(args,mode):
-    directory=args.output_dir/mode;directory.mkdir()
+def worker_command(args, mode, directory):
+    """Forward the complete physical setup into the isolated worker."""
     command=[sys.executable,'-m','experiments.turbulence.benchmark_four_wind','--worker','--mode',mode]
     for key in (*SCALARS,'repeats'):
         command.extend(['--'+key.replace('_','-'),str(getattr(args,key))])
     for key in LISTS:command.extend(['--'+key.replace('_','-'),*map(str,getattr(args,key))])
     command.extend(['--output-dir',str(directory)])
     if args.require_gpu:command.append('--require-gpu')
+    if args.match_source_budget is not None:
+        command.extend(['--match-source-budget',str(args.match_source_budget.resolve())])
+    if args.memory_check:command.append('--memory-check')
+    return command
+
+
+def launch(args,mode):
+    directory=args.output_dir/mode;directory.mkdir()
+    command = worker_command(args, mode, directory)
     env=os.environ.copy();env['XLA_PYTHON_CLIENT_PREALLOCATE']='false'
     samples=[];errors=[];smi=shutil.which('nvidia-smi');begin=time.perf_counter()
     with (directory/'worker.log').open('w') as log:
@@ -148,13 +193,20 @@ def launch(args,mode):
             try:child.wait(timeout=10)
             except subprocess.TimeoutExpired:child.kill();child.wait()
             raise
-    if child.returncode:raise RuntimeError('Worker failed: '+str(directory/'worker.log'))
+    samples_path = directory/'gpu_memory_samples.csv'
+    with samples_path.open('w',newline='') as stream:
+        w=csv.writer(stream);w.writerow(['elapsed_seconds','this_pid_memory_mib']);w.writerows(samples)
+    if child.returncode:
+        failure=dict(status='failed',mode=mode,returncode=child.returncode,
+            process_wall_seconds=time.perf_counter()-begin,
+            sampled_peak_gpu_process_mib=max((s[1] for s in samples),default=None),
+            gpu_query_errors=len(errors),worker_log=str(directory/'worker.log'))
+        (directory/'failure.json').write_text(json.dumps(failure,indent=2)+'\n')
+        raise RuntimeError('Worker failed; preserved failure and memory samples: '+str(directory/'worker.log'))
     result=json.loads((directory/'result.json').read_text())
     result.update(process_wall_seconds=time.perf_counter()-begin,
         sampled_peak_gpu_process_mib=max((s[1] for s in samples),default=None),gpu_query_errors=len(errors),
         memory_scope='Whole-worker peak including compile/warmup; GPU samples are lower bounds.')
-    with (directory/'gpu_memory_samples.csv').open('w',newline='') as stream:
-        w=csv.writer(stream);w.writerow(['elapsed_seconds','this_pid_memory_mib']);w.writerows(samples)
     (directory/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     return result
 
@@ -173,7 +225,8 @@ def verify(root,results):
     for mode in MODES:
         r=results[mode]
         if r['status']!='complete' or r['mode']!=mode:raise AssertionError('Incomplete or mislabeled worker.')
-        for key in ('settings','source_sha256','hostname','backend','devices','jax','python'):
+        for key in ('settings','source_sha256','hostname','backend','devices','jax','python',
+                    'matched_source_budget','discrete_source_budget'):
             if r[key]!=baseline[key]:raise AssertionError('Worker configuration/source/hardware differs: '+key)
         if len(r['trials'])!=len(baseline['trials']):raise AssertionError('Repeat counts differ.')
         for trial in [r['warmup'],*r['trials']]:
@@ -221,7 +274,7 @@ def verify(root,results):
         scope='Execution and reference-model consistency, not physical identity, completeness or gas-energy validation.')
 
 
-def main():
+def argument_parser():
     p=argparse.ArgumentParser(description=__doc__)
     for key,kind,default in (('num_cells',int,32),('num_analysis',int,73),('t_end',float,.45),('pressure',float,.5),
         ('cfl',float,.4),('seed',int,42),('driving_velocity',float,2.),('dt_max',float,.005),
@@ -230,12 +283,39 @@ def main():
     p.add_argument('--source-start-times',type=float,nargs=4,default=[.25,.27,.29,.31])
     p.add_argument('--source-strengths',type=float,nargs=4,default=[1.5,1.,.75,.75])
     p.add_argument('--repeats',type=int,default=3);p.add_argument('--require-gpu',action='store_true')
+    p.add_argument('--match-source-budget',type=Path,
+                   help='Match the prescribed discrete source rates of an accepted application metadata file.')
+    p.add_argument('--memory-check',action='store_true',
+                   help='One full tracked workflow in a fresh worker, with compiler plans and observed memory; no benchmark.')
     p.add_argument('--output-dir',type=Path,required=True)
     p.add_argument('--worker',action='store_true',help=argparse.SUPPRESS);p.add_argument('--mode',choices=MODES,help=argparse.SUPPRESS)
-    args=p.parse_args()
+    return p
+
+
+def main():
+    p = argument_parser(); args=p.parse_args()
     if args.repeats<1:p.error('Require at least one measured repetition.')
     if args.worker:worker(args);return
     args.output_dir=args.output_dir.resolve();args.output_dir.mkdir(parents=True,exist_ok=False)
+    if args.memory_check:
+        print('Checking memory through the full tracked schedule in a fresh worker...',flush=True)
+        try:
+            result=launch(args,'tracked')
+        except RuntimeError:
+            failure_path = args.output_dir/'tracked/failure.json'
+            failure = json.loads(failure_path.read_text()) if failure_path.exists() else dict(status='failed')
+            failure.update(memory_probe_only=True,
+                scope='Memory probe failed. Inspect the worker log and available compiler plans; no fit or timing claim.')
+            (args.output_dir/'memory_check.json').write_text(json.dumps(failure,indent=2)+'\n')
+            raise
+        result.update(status='memory_probe_complete',
+            scope='One full tracked run and flow/source-mass health checks. No warmup, median timing, '
+                  'online/offline comparison or physical correctness claim. GPU peak is sampled; '
+                  'host peak includes compilation. Inspect memory before a three-trial benchmark.')
+        (args.output_dir/'memory_check.json').write_text(json.dumps(result,indent=2)+'\n')
+        print(json.dumps({key:result[key] for key in ('status','compiled_memory',
+            'sampled_peak_gpu_process_mib','worker_peak_host_rss_bytes','discrete_source_budget','scope')},indent=2))
+        return
     results={}
     for mode in MODES:
         print(f'{mode}: fresh worker, compile, one warmup, {args.repeats} measured runs.',flush=True)
