@@ -29,7 +29,7 @@ def centered_mass(density, dx):
 
 
 def check_baseline():
-    """Keep the frozen lineage, with two explicitly versioned host reductions.
+    """Keep the frozen lineage, with explicitly versioned performance changes.
 
     The historical manifest is never rewritten. Every other frozen source and
     evidence hash must still match; the authorized performance changes must
@@ -41,7 +41,8 @@ def check_baseline():
     reductions = json.loads(HOST_REDUCTIONS.read_text())
     replacements = reductions['sources']
     allowed = {'experiments/turbulence/batched_support.py',
-               'experiments/turbulence/periodic_group_power.py'}
+               'experiments/turbulence/periodic_group_power.py',
+               'astronomix/_physics_modules/_shock_finder/_shock_zones.py'}
     if reductions['baseline_commit'] != report['commit'] or set(replacements) != allowed:
         raise ValueError('Unexpected host-reduction version scope.')
     for name, hashes in replacements.items():

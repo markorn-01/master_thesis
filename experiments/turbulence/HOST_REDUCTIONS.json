@@ -1,7 +1,7 @@
 {
   "baseline_commit": "27763732624fdd84fbae9a728f03a615ed03cadb",
   "reference_revision": "5f9d1f74529f1256304d7f6f2039a91b1839a1ee",
-  "purpose": "Host reduction optimization; grouping, association and quality policies unchanged. Historical baseline remains immutable.",
+  "purpose": "Versioned host reductions and streamed GPU profile selection; physical selection, grouping and quality policies unchanged. Historical baseline remains immutable.",
   "sources": {
     "experiments/turbulence/batched_support.py": {
       "previous_sha256": "189b6f562285c5a95a2fbe7f2ab023e3fbf11e57c24b5d79817bbcbe8caba1f7",
@@ -10,6 +10,10 @@
     "experiments/turbulence/periodic_group_power.py": {
       "previous_sha256": "6c1f841b08a5e0aa448da19ab27e0a13cd91f5550efabc105ca7cfd313ab6d8a",
       "optimized_sha256": "0f24b4c6fbd8bc2add77b5276ffc61b5f17fe26271592da71273ac3771414259"
+    },
+    "astronomix/_physics_modules/_shock_finder/_shock_zones.py": {
+      "previous_sha256": "ec6a7846d1ddafeaf04187f0f88df9ac420450f9caa913bf9a1794b52275dd13",
+      "optimized_sha256": "67c6f968e1c8ae1a9eebf66363f1992d2bff408f7fd8c047cd634d93265ebd30"
     }
   },
   "verification": "Independent reduction controls and exact old/new saved-catalog replay; see HOST_OPTIMIZATION.md."

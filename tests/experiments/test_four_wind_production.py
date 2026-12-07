@@ -37,7 +37,7 @@ class FourWindProductionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'limited to 64'):
             validate_args(args)
 
-    def test_host_version_allows_only_two_pinned_changes_and_keeps_old_manifest(self):
+    def test_performance_version_allows_only_pinned_changes_and_keeps_old_manifest(self):
         original = HOST_REDUCTIONS.read_bytes()
         self.assertEqual(check_baseline(),'27763732624fdd84fbae9a728f03a615ed03cadb')
         source = json.loads(original)

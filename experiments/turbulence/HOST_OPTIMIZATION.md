@@ -118,10 +118,55 @@ tracking overhead has disappeared. There are still two distance-gate searches
 and candidate selection to perform.
 
 The frozen December baseline is preserved. `HOST_REDUCTIONS.json` records
-the exact previous/optimized hashes for these two files. `check_baseline`
-rejects changes outside that explicit replacement list and still verifies all
-other frozen source and evidence hashes. New runs fingerprint this version
-manifest and the actual source files.
+the exact previous/optimized hashes for the two host files and the subsequent
+profile-sampling memory refactor described below. `check_baseline` rejects
+changes outside that explicit replacement list and still verifies all other
+frozen source and evidence hashes. New runs fingerprint this version manifest
+and the actual source files.
+
+## First 256³ GPU probe: analyzer memory failure
+
+The compgpu3/GPU 1 probe failed at the first analysis event, before tracking.
+XLA requested a single 22,621,831,640-byte allocation (21.07 GiB). The sampled
+4,288 MiB process peak records allocated memory before failure; it is not the
+memory requirement or evidence of room available. Slow constant-folding
+messages preceded the allocation failure but were not the fatal error.
+
+The profile-aware sampler previously materialized all six exterior pressure,
+field, distance, validity and optional coordinate candidates on both sides.
+At 256³ the periodic padded analysis grid is 288³, making these intermediates
+large even before any sparse catalog is produced.
+
+`get_profile_aware_post_pre_shock_values` now uses `lax.scan` to evaluate one
+candidate at a time and retain only the best candidate so far. The exterior
+offsets, exit search, opposing-normal limits, positive/finite validity tests,
+pressure selection and returned fields are unchanged. Strict comparisons
+retain the first candidate on ties. Initializing from candidate zero preserves
+the original raw fallback values/coordinates when every candidate is invalid.
+The original function from Git is the numerical reference in
+`test_streamed_profile_sampling.py`. No new stage/tiling mode is required.
+
+On the local CPU, the compiler's temporary-buffer plan for one 32³ profile
+sampler with coordinate export falls from 38,240,512 to 6,849,008 bytes. This
+is a **single-sampler CPU estimate**, not a GPU peak or a claim that the full
+256³ workflow fits. The actual GPU probe must be repeated after pushing this
+fix. Keep the failed directory and use a new output directory for the retry,
+for example `outputs/four_winds_memory_iwr_compgpu3_n256_retry`.
+
+Before retrying 256³, run the sampler and periodic regression controls on the
+selected GPU. A complete small-grid application can additionally be checked
+with the existing `run_four_wind_pilot --verify-offline`; the memory-probe and
+three-trial benchmark commands below remain the same.
+
+Local validation passes 93 regressions and the full 32³/73-event application:
+3,539 primary comparisons and all 73 tracking/energy events pass the existing
+within-version online/offline checks. A separate comparison with the original
+monolithic products matches histogram/discrete fields but fails the strict
+cross-version threshold in 54 thermalization-flux arrays (maximum absolute
+difference 5.73e-6). The new compilation/loop structure changes floating-point
+rounding; old/new flux arrays must not be described as identical or as passing
+that cross-version check. No tolerance was relaxed. Both the failed comparison
+and the passing within-version checks are retained in the memory checkpoint.
 
 ## Run the memory check before the production benchmark
 

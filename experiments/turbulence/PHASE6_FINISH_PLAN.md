@@ -47,7 +47,8 @@ No production algorithms, acceptance rules, or tolerances changed in this audit.
 The authorized host optimizations, exact old/new replay comparison, and
 256³ memory/benchmark commands are documented in `HOST_OPTIMIZATION.md`.
 The historical baseline manifest stays unchanged. `HOST_REDUCTIONS.json`
-explicitly versions only the two optimized host files; all other historical
+explicitly versions the optimized host files and the subsequent bounded-memory
+profile sampler; all other historical
 source/evidence fingerprints remain enforced. This is a new implementation
 version with the same grouping/association/quality rules.
 
@@ -60,6 +61,13 @@ the diagnostics/tracked benchmark command with reference verification pass.
 Evidence: `outputs/phase6_host_optimization/`. **The actual 256³ GPU memory
 probe and production benchmark remain pending.** Do not substitute these
 local replays for the required GPU measurements.
+
+The first 256³ GPU probe subsequently failed in the analyzer, before tracking,
+requesting one 21.07 GiB allocation. Profile candidates are now processed
+sequentially with unchanged selection/tie/validity rules. See
+`HOST_OPTIMIZATION.md` and `outputs/phase6_streamed_profile_memory/` for the
+failure and local regression/memory evidence. A successful 256³ GPU rerun and
+production benchmark are still required; no GPU fit is inferred from CPU plans.
 
 Approved scope: freeze the functioning pipeline, complete one defined
 multi-wind turbulent application, finish presentation/cost evidence, and write
