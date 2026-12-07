@@ -40,7 +40,8 @@ def check_baseline():
         raise ValueError('Require frozen tested Phase-6 baseline.')
     reductions = json.loads(HOST_REDUCTIONS.read_text())
     replacements = reductions['sources']
-    allowed = {'experiments/turbulence/batched_support.py',
+    allowed = {'experiments/astrolink/expanded_event_tracking.py',
+               'experiments/turbulence/batched_support.py',
                'experiments/turbulence/periodic_group_power.py',
                'astronomix/_physics_modules/_shock_finder/_shock_zones.py'}
     if reductions['baseline_commit'] != report['commit'] or set(replacements) != allowed:

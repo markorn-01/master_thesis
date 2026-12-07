@@ -41,3 +41,24 @@ class ExpandedEvents(unittest.TestCase):
         _,args=self.args('five_disjoint_fragments')
         for cap in [2,6,5.,True]:
             with self.assertRaises(ValueError):expanded_tracking(*args,.04,max_partners=cap)
+
+    def test_periodic_overflow_prunes_only_insufficient_central_support(self):
+        parent = np.zeros((100, 3))
+        parent[:, 0] = np.arange(100) * .005
+        normals = np.tile([1., 0., 0.], (100, 1))
+        parent_labels = np.zeros(100, dtype=int)
+        child_labels = np.repeat(np.arange(5), 10)
+        box = np.ones(3)
+        reference = expanded_tracking(
+            parent, normals, parent_labels, parent[:50], normals[:50],
+            child_labels, .001, periodic_box=box,
+        )
+        children = np.concatenate((parent[:50], np.repeat(parent[-1:], 17, axis=0)))
+        result = expanded_tracking(
+            parent, normals, parent_labels, children, normals[:67],
+            np.concatenate((child_labels, np.arange(5, 22))), .001, periodic_box=box,
+        )
+        self.assertGreater(result['higher_arity_pruned_by_support_bound'], 5000)
+        self.assertEqual(result['higher_arity_audit'], reference['higher_arity_audit'])
+        self.assertEqual(result['events'], reference['events'])
+        self.assertEqual(len(result['events']), 1)
