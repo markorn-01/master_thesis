@@ -33,13 +33,17 @@ def main() -> None:
 
     size = 2048 if jax.default_backend() == "gpu" else 256
     matrix = jnp.ones((size, size), dtype=jnp.float32)
+
+    # Wait for JAX to finish the matrix product before stopping the timer.
     start = time.perf_counter()
     result = (matrix @ matrix).block_until_ready()
     elapsed = time.perf_counter() - start
+
     expected = float(size)
     observed = float(result[0, 0])
     if observed != expected:
         raise RuntimeError(f"Incorrect matrix product: {observed} != {expected}")
+
     print(f"Matrix test     : PASS ({size}x{size}, {elapsed:.3f} s)")
 
 
