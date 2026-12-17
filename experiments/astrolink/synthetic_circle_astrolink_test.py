@@ -51,10 +51,12 @@ theta = np.linspace(
     endpoint=False,
 )
 
-P_uniform_circle = np.column_stack([
-    center[0] + radius * np.cos(theta),
-    center[1] + radius * np.sin(theta),
-])
+P_uniform_circle = np.column_stack(
+    [
+        center[0] + radius * np.cos(theta),
+        center[1] + radius * np.sin(theta),
+    ]
+)
 
 # run_astrolink(
 #     P_uniform_circle,
