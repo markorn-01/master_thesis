@@ -330,6 +330,8 @@ def run_one_resolution(
     elapsed_seconds = time.perf_counter() - start_time
 
     surface = np.asarray(result.shock_surface_cells, dtype=bool)
+
+    # Convert subcell offsets to physical distances before measuring the radius.
     centers_np = np.asarray(centers)
     shock_direction = np.moveaxis(
         np.asarray(result.shock_direction), 0, -1
@@ -388,6 +390,7 @@ def run_one_resolution(
         resolution_dir / "mach_surface_comparison.png",
     )
 
+    # Sample the pressure jump separately for the diagnostic Mach estimate.
     pressure = final_state[registered_variables.pressure_index]
     density = final_state[registered_variables.density_index]
     temperature = pressure / density
@@ -411,6 +414,7 @@ def run_one_resolution(
             * result.shock_surface_offsets[jnp.newaxis, ...]
         ),
     )
+
     diagnostic_mask = surface & np.asarray(diagnostic_valid, dtype=bool)
     diagnostic_pressure_ratio = (
         np.asarray(diagnostic_pressure_post)[diagnostic_mask]
