@@ -1,12 +1,15 @@
-# Final four-wind turbulent application
+# Four-wind turbulence pilots
 
-This is the bounded application defined in [PHASE6_FINISH_PLAN.md](PHASE6_FINISH_PLAN.md).
+The 32³ and 64³ runs documented here are pilot studies. The thesis production
+target is at least 256³ cells. See [Host reductions and the 256³ production
+check](HOST_OPTIMIZATION.md) for the memory check and benchmark procedure.
+
 The accepted source-free/single-wind code and its detector/tracking/energy rules
 are pinned by `outputs/phase6_frozen_baseline_2026_12_02/baseline.json`.
 New adapters add four scheduled sources and source-level slices. They do not
 assign shocks to wind sources or promise four separate tracked objects.
 
-## Fixed main run
+## Fixed 32³ pilot
 
 - 32³ periodic ideal-gas hydro, initial density 1, pressure 0.50, gamma 5/3.
 - Driven continuously with velocity parameter 2, seed 42, CFL 0.4.
