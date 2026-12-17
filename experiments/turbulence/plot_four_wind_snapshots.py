@@ -13,7 +13,7 @@ from experiments.turbulence.animate_segment_history import segment_color
 EVENTS = {39: 0.24375, 56: 0.35, 72: 0.45}
 
 
-def load_frame(products, event):
+def load_frame(products, event, *, source_planes=False):
     suffix = f'{event:04d}'
     with np.load(products / f'surfaces_{suffix}.npz') as catalog:
         time = float(catalog['time'])
@@ -33,10 +33,16 @@ def load_frame(products, event):
         density = planes['fields'][plane, density_field]
         slice_z = float(planes['actual_coordinates'][plane])
         plane_time = float(planes['time'])
+        if source_planes:
+            upper_plane = np.flatnonzero(
+                (planes['plane_axes'] == 'xy') & np.isclose(planes['requested_coordinates'], .625)
+            ).item()
+            density = np.stack((density, planes['fields'][upper_plane, density_field]))
+            slice_z = np.array([slice_z, planes['actual_coordinates'][upper_plane]])
     if (not np.isclose(time, EVENTS[event], rtol=0, atol=1e-6)
             or time != partition_time or time != plane_time or time != tracking['time']
             or tracking['event'] != event
-            or positions.shape != (len(labels), 3) or density.shape != tuple(shape[:2])
+            or positions.shape != (len(labels), 3) or density.shape[-2:] != tuple(shape[:2])
             or not np.isfinite(positions).all() or not np.isfinite(density).all()
             or np.any(density <= 0)):
         raise ValueError(f'Inconsistent saved products for event {event}.')
@@ -46,6 +52,45 @@ def load_frame(products, event):
         raise ValueError(f'Partition labels and tracking nodes disagree at event {event}.')
     palette = np.asarray([segment_color(segments.get(group, -1)) for group in groups])
     return time, positions, palette[inverse], labels, segments, shape, box, density, slice_z
+
+
+def render_final_slices(products, output):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import LogNorm
+
+    event = max(EVENTS)
+    time, positions, colors, _, _, shape, box, density, heights = load_frame(
+        products, event, source_planes=True
+    )
+    with np.load(products / f'surfaces_{event:04d}.npz') as catalog:
+        sources = catalog['source_positions']
+        active = catalog['source_active']
+
+    norm = LogNorm(density.min(), density.max())
+    fig, axes = plt.subplots(1, 2, figsize=(8, 3.8), layout='constrained')
+    dz = box[2] / shape[2]
+    for ax, values, height in zip(axes, density, heights):
+        image = ax.imshow(values.T, origin='lower', extent=(0, box[0], 0, box[1]),
+                          cmap='Greys', norm=norm, interpolation='nearest')
+        z_distance = np.abs((positions[:, 2] - height + box[2] / 2) % box[2] - box[2] / 2)
+        nearby = z_distance <= dz / 2
+        ax.scatter(*positions[nearby, :2].T, c=colors[nearby], s=3, linewidths=0)
+        for index, (x, y, z) in enumerate(sources):
+            if abs(z - height) <= dz:
+                ax.scatter(x, y, marker='*', s=90, c='gold' if active[index] else 'white',
+                           edgecolors='black', linewidths=.7)
+                ax.annotate(f'S{index + 1}', (x, y), xytext=(5, 5), textcoords='offset points',
+                            bbox=dict(facecolor='white', edgecolor='none', alpha=.8, pad=1))
+        ax.set(xlabel='$x$', ylabel='$y$', title=f'$z={height:.5f}$', aspect='equal')
+        ax.set_xticks(np.linspace(0, box[0], 3))
+        ax.set_yticks(np.linspace(0, box[1], 3))
+    fig.suptitle(f'{shape[0]}³ four-wind run at $t={time:.2f}$')
+    fig.colorbar(image, ax=axes, shrink=.85, label='Gas density (code units)')
+    with output.open('xb') as stream:
+        fig.savefig(stream, format='png', dpi=300)
+    plt.close(fig)
 
 
 def render(products, output):
@@ -103,8 +148,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('products', type=Path, help='Directory holding catalogs, slices, and tracking/')
     parser.add_argument('output', type=Path, help='New PNG output file')
+    parser.add_argument('--final-slices', action='store_true',
+                        help='Render the two final xy source planes with shock overlays')
     args = parser.parse_args()
-    render(args.products, args.output)
+    if args.final_slices:
+        render_final_slices(args.products, args.output)
+    else:
+        render(args.products, args.output)
 
 
 if __name__ == '__main__':
