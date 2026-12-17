@@ -23,6 +23,12 @@ Preliminary products: `outputs/three_bubble_collision_slice_check_n064/`.
 
 ## Matching replay
 
+The saved three-bubble reference records commit
+`af1c78617d47bfcf9fd5f0efe899c7d99e282850` in its
+[metadata](../../outputs/three_bubbles_online_tracking_iwr_compgpu8_n064/metadata.json).
+The fingerprint check requires the exact source files from that revision.
+Later versions of the simulation code fail this check before integration.
+
 `audit_collision_detection.py` reuses the original three-source geometry,
 source-budget metadata, float32 event schedule, and solver timestep cap. It
 checks the saved reference's source fingerprints before integrating. Tracking
