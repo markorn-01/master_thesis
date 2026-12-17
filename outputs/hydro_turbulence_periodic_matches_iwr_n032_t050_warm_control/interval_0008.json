@@ -1,0 +1,504 @@
+{
+  "parent_event": 7,
+  "child_event": 8,
+  "parent_time": 0.17499999701976776,
+  "child_time": 0.20000000298023224,
+  "parent_samples": 5269,
+  "child_samples": 5792,
+  "gates": [
+    {
+      "gate_index": 0,
+      "gate_physical": 0.0234375,
+      "gate_reference_cells": 1.5,
+      "gate_native_cells": 0.75,
+      "native": {
+        "candidates": [
+          {
+            "kind": "continuation",
+            "parents": [
+              0
+            ],
+            "children": [
+              0
+            ],
+            "score": 0.9500852431701193,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 0,
+                "coverage": 0.5546458492003047
+              },
+              {
+                "side": "child",
+                "group": 0,
+                "coverage": 0.5066666666666667
+              }
+            ],
+            "exclusive_central_fractions": []
+          }
+        ],
+        "selection": {
+          "optimal_score": 0.9500852431701193,
+          "solver_selected": [
+            0
+          ],
+          "accepted": [
+            0
+          ],
+          "ambiguous": [],
+          "exclusion_gaps": {
+            "0": 0.9500852431701193
+          }
+        },
+        "events": [
+          {
+            "candidate_index": 0,
+            "kind": "continuation",
+            "parents": [
+              0
+            ],
+            "children": [
+              0
+            ],
+            "score": 0.9500852431701193,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 0,
+                "coverage": 0.5546458492003047
+              },
+              {
+                "side": "child",
+                "group": 0,
+                "coverage": 0.5066666666666667
+              }
+            ],
+            "exclusive_central_fractions": []
+          }
+        ],
+        "links": [
+          {
+            "parent_group": 0,
+            "child_group": 0,
+            "accepted": true,
+            "event_index": 0,
+            "event_kind": "continuation"
+          }
+        ],
+        "parents": [
+          {
+            "parent_group": 0,
+            "status": "assigned"
+          }
+        ],
+        "children": [
+          {
+            "child_group": 0,
+            "status": "assigned"
+          }
+        ],
+        "parameters": {
+          "gate": 0.0234375,
+          "coverage": 0.5,
+          "exclusive_fraction": 0.1,
+          "distance_weight": 0.25,
+          "max_partners": 5,
+          "normal_angle": 60.0,
+          "tie_tolerance": 1e-08
+        },
+        "higher_arity_audit": []
+      },
+      "periodic": {
+        "candidates": [
+          {
+            "kind": "continuation",
+            "parents": [
+              0
+            ],
+            "children": [
+              0
+            ],
+            "score": 0.9556509902717762,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 0,
+                "coverage": 0.5584539223153084
+              },
+              {
+                "side": "child",
+                "group": 0,
+                "coverage": 0.5099567099567099
+              }
+            ],
+            "exclusive_central_fractions": []
+          }
+        ],
+        "selection": {
+          "optimal_score": 0.9556509902717762,
+          "solver_selected": [
+            0
+          ],
+          "accepted": [
+            0
+          ],
+          "ambiguous": [],
+          "exclusion_gaps": {
+            "0": 0.9556509902717762
+          }
+        },
+        "events": [
+          {
+            "candidate_index": 0,
+            "kind": "continuation",
+            "parents": [
+              0
+            ],
+            "children": [
+              0
+            ],
+            "score": 0.9556509902717762,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 0,
+                "coverage": 0.5584539223153084
+              },
+              {
+                "side": "child",
+                "group": 0,
+                "coverage": 0.5099567099567099
+              }
+            ],
+            "exclusive_central_fractions": []
+          }
+        ],
+        "links": [
+          {
+            "parent_group": 0,
+            "child_group": 0,
+            "accepted": true,
+            "event_index": 0,
+            "event_kind": "continuation"
+          }
+        ],
+        "parents": [
+          {
+            "parent_group": 0,
+            "status": "assigned"
+          }
+        ],
+        "children": [
+          {
+            "child_group": 0,
+            "status": "assigned"
+          }
+        ],
+        "parameters": {
+          "gate": 0.0234375,
+          "coverage": 0.5,
+          "exclusive_fraction": 0.1,
+          "distance_weight": 0.25,
+          "max_partners": 5,
+          "normal_angle": 60.0,
+          "tie_tolerance": 1e-08,
+          "periodic_box": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "higher_arity_audit": []
+      },
+      "native_summary": {
+        "qualified_candidates": 1,
+        "accepted_events": 1,
+        "accepted_kinds": {
+          "continuation": 1,
+          "combination": 0,
+          "separation": 0
+        },
+        "ambiguous_candidates": 0,
+        "rejected_qualified_candidates": 0,
+        "unmatched_parents": 0,
+        "unmatched_children": 0
+      },
+      "periodic_summary": {
+        "qualified_candidates": 1,
+        "accepted_events": 1,
+        "accepted_kinds": {
+          "continuation": 1,
+          "combination": 0,
+          "separation": 0
+        },
+        "ambiguous_candidates": 0,
+        "rejected_qualified_candidates": 0,
+        "unmatched_parents": 0,
+        "unmatched_children": 0
+      },
+      "translations": [],
+      "independent_point_support": null,
+      "passed": true
+    },
+    {
+      "gate_index": 1,
+      "gate_physical": 0.0390625,
+      "gate_reference_cells": 2.5,
+      "gate_native_cells": 1.25,
+      "native": {
+        "candidates": [
+          {
+            "kind": "continuation",
+            "parents": [
+              0
+            ],
+            "children": [
+              0
+            ],
+            "score": 1.603286444331916,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 0,
+                "coverage": 0.9226961157654227
+              },
+              {
+                "side": "child",
+                "group": 0,
+                "coverage": 0.8967965367965368
+              }
+            ],
+            "exclusive_central_fractions": []
+          }
+        ],
+        "selection": {
+          "optimal_score": 1.603286444331916,
+          "solver_selected": [
+            0
+          ],
+          "accepted": [
+            0
+          ],
+          "ambiguous": [],
+          "exclusion_gaps": {
+            "0": 1.603286444331916
+          }
+        },
+        "events": [
+          {
+            "candidate_index": 0,
+            "kind": "continuation",
+            "parents": [
+              0
+            ],
+            "children": [
+              0
+            ],
+            "score": 1.603286444331916,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 0,
+                "coverage": 0.9226961157654227
+              },
+              {
+                "side": "child",
+                "group": 0,
+                "coverage": 0.8967965367965368
+              }
+            ],
+            "exclusive_central_fractions": []
+          }
+        ],
+        "links": [
+          {
+            "parent_group": 0,
+            "child_group": 0,
+            "accepted": true,
+            "event_index": 0,
+            "event_kind": "continuation"
+          }
+        ],
+        "parents": [
+          {
+            "parent_group": 0,
+            "status": "assigned"
+          }
+        ],
+        "children": [
+          {
+            "child_group": 0,
+            "status": "assigned"
+          }
+        ],
+        "parameters": {
+          "gate": 0.0390625,
+          "coverage": 0.5,
+          "exclusive_fraction": 0.1,
+          "distance_weight": 0.25,
+          "max_partners": 5,
+          "normal_angle": 60.0,
+          "tie_tolerance": 1e-08
+        },
+        "higher_arity_audit": []
+      },
+      "periodic": {
+        "candidates": [
+          {
+            "kind": "continuation",
+            "parents": [
+              0
+            ],
+            "children": [
+              0
+            ],
+            "score": 1.6134654211856307,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 0,
+                "coverage": 0.9287890327494288
+              },
+              {
+                "side": "child",
+                "group": 0,
+                "coverage": 0.9025108225108225
+              }
+            ],
+            "exclusive_central_fractions": []
+          }
+        ],
+        "selection": {
+          "optimal_score": 1.6134654211856307,
+          "solver_selected": [
+            0
+          ],
+          "accepted": [
+            0
+          ],
+          "ambiguous": [],
+          "exclusion_gaps": {
+            "0": 1.6134654211856307
+          }
+        },
+        "events": [
+          {
+            "candidate_index": 0,
+            "kind": "continuation",
+            "parents": [
+              0
+            ],
+            "children": [
+              0
+            ],
+            "score": 1.6134654211856307,
+            "node_coverages": [
+              {
+                "side": "parent",
+                "group": 0,
+                "coverage": 0.9287890327494288
+              },
+              {
+                "side": "child",
+                "group": 0,
+                "coverage": 0.9025108225108225
+              }
+            ],
+            "exclusive_central_fractions": []
+          }
+        ],
+        "links": [
+          {
+            "parent_group": 0,
+            "child_group": 0,
+            "accepted": true,
+            "event_index": 0,
+            "event_kind": "continuation"
+          }
+        ],
+        "parents": [
+          {
+            "parent_group": 0,
+            "status": "assigned"
+          }
+        ],
+        "children": [
+          {
+            "child_group": 0,
+            "status": "assigned"
+          }
+        ],
+        "parameters": {
+          "gate": 0.0390625,
+          "coverage": 0.5,
+          "exclusive_fraction": 0.1,
+          "distance_weight": 0.25,
+          "max_partners": 5,
+          "normal_angle": 60.0,
+          "tie_tolerance": 1e-08,
+          "periodic_box": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "higher_arity_audit": []
+      },
+      "native_summary": {
+        "qualified_candidates": 1,
+        "accepted_events": 1,
+        "accepted_kinds": {
+          "continuation": 1,
+          "combination": 0,
+          "separation": 0
+        },
+        "ambiguous_candidates": 0,
+        "rejected_qualified_candidates": 0,
+        "unmatched_parents": 0,
+        "unmatched_children": 0
+      },
+      "periodic_summary": {
+        "qualified_candidates": 1,
+        "accepted_events": 1,
+        "accepted_kinds": {
+          "continuation": 1,
+          "combination": 0,
+          "separation": 0
+        },
+        "ambiguous_candidates": 0,
+        "rejected_qualified_candidates": 0,
+        "unmatched_parents": 0,
+        "unmatched_children": 0
+      },
+      "translations": [],
+      "independent_point_support": null,
+      "passed": true
+    }
+  ],
+  "shared_events": {
+    "native": [
+      [
+        "continuation",
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "periodic": [
+      [
+        "continuation",
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ]
+    ]
+  },
+  "shared_meaning": "Accepted at both fixed distance gates, not independent physical truth.",
+  "passed": true
+}

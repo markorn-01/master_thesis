@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "events": 81,
+  "periodic_partitions_match": 81,
+  "graph_nodes_exact": 144,
+  "graph_relationships_exact": 108,
+  "group_statistic_rows_exact": 144,
+  "shared_continuations": 90,
+  "shared_branches": 3,
+  "gate_specific_relationships": 15,
+  "adjacent_gate_decisions_match": 160,
+  "complete_matcher_records_exact": 154,
+  "matcher_reproduction_score_atol": 1e-12,
+  "maximum_matcher_record_roundoff": 3.552713678800501e-15,
+  "acceptance_rules_changed": false,
+  "segment_count": 54,
+  "causal_availability_matches": true,
+  "reference_loaded_only_after_replay": true,
+  "max_retained_geometry_catalogs": 1,
+  "max_retained_geometry_bytes": 251800,
+  "max_processing_geometry_catalogs": 2,
+  "max_processing_geometry_bytes": 503440,
+  "final_retained_geometry_bytes": 0,
+  "delayed_support_enabled": false,
+  "physical_identity_established": false,
+  "hydro_runner_connected": false,
+  "new_hydro_run": false,
+  "input_sha256": {
+    "outputs/hydro_periodic_streaming_replay_iwr_n032_81events/replay.json": "7e3987197bad449d9a5253c01f2f0f14fbe2a14c5d9c26ede2f999fdd6895844",
+    "outputs/hydro_turbulence_cadence_comparison_iwr_n032/comparison.json": "a666fbf09e89ff5ebd718cadcafd10a47046181d80a224ba3a23927c1aec270a",
+    "outputs/hydro_turbulence_cadence_comparison_iwr_n032/dense.json": "6d8acfa2bea84344bafaa02460f39180a6c828f75e927692803a9ec40e2bee5e"
+  },
+  "source_sha256": {
+    "/Users/minhn/Documents/Heidelberg University/fifth_semester/Thesis/master_thesis/experiments/turbulence/check_periodic_streaming.py": "2ad108c4b2374c02206bab352152b2be73d635295954b1ff36ea9f259d47b112",
+    "experiments/turbulence/animate_cadence_tracking.py": "fe7055681083ab9c41d355cad2cd5e9b4db3e2ad98d3957f4da031a4b2a6fa8a",
+    "experiments/turbulence/match_periodic.py": "fa2a22002e4fedc8eafb7c8bd7e7f37c09c0b25d46ce58d42253cb89dd1ffb1a"
+  },
+  "scope": "Independent one-event-at-a-time sparse replay agrees with checked batch geometry/history/statistics. Not in-simulation GPU validation, physical identity or runtime/memory benchmark."
+}

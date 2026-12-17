@@ -1,0 +1,31 @@
+{
+  "tests_passed": 86,
+  "test_batches": [
+    {
+      "tests": 25,
+      "modules": [
+        "tests.experiments.test_periodic_shock_analysis",
+        "tests.experiments.test_shared_shock_analyzer",
+        "tests.experiments.test_sparse_surfaces",
+        "tests.experiments.test_two_bubbles"
+      ]
+    },
+    {
+      "tests": 61,
+      "modules": [
+        "tests.experiments.test_periodic_shock_audit",
+        "tests.experiments.test_separate_turbulence_evolution",
+        "tests.experiments.test_hydro_turbulence_pilot",
+        "tests.experiments.test_turbulence_verification",
+        "tests.experiments.test_turbulence_step_trace",
+        "tests.physics_modules.test_turbulence_driving",
+        "tests.physics_modules.shock_finder.test_continuous_shock_sampling",
+        "tests.physics_modules.shock_finder.test_colliding_shocks_reference"
+      ]
+    }
+  ],
+  "backend": "cpu",
+  "python": "3.10.20",
+  "jax": "0.6.2",
+  "scope": "Local targeted and regression tests; new periodic option not yet validated on GPU."
+}

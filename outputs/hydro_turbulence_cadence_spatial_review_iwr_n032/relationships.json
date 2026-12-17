@@ -1,0 +1,2703 @@
+[
+  {
+    "event_id": "h0000",
+    "parent_event": 14,
+    "child_event": 15,
+    "kind": "continuation",
+    "parents": [
+      "e0014:g1"
+    ],
+    "children": [
+      "e0015:g2"
+    ],
+    "status": "distance_specific",
+    "selected_at_gates": [
+      2.5
+    ],
+    "available_event": 15,
+    "available_time": 0.09375,
+    "parent_segments": [
+      0
+    ],
+    "child_segments": [
+      3
+    ]
+  },
+  {
+    "event_id": "h0001",
+    "parent_event": 14,
+    "child_event": 15,
+    "kind": "continuation",
+    "parents": [
+      "e0014:g2"
+    ],
+    "children": [
+      "e0015:g3"
+    ],
+    "status": "distance_specific",
+    "selected_at_gates": [
+      2.5
+    ],
+    "available_event": 15,
+    "available_time": 0.09375,
+    "parent_segments": [
+      1
+    ],
+    "child_segments": [
+      4
+    ]
+  },
+  {
+    "event_id": "h0002",
+    "parent_event": 15,
+    "child_event": 16,
+    "kind": "combination",
+    "parents": [
+      "e0015:g2",
+      "e0015:g3"
+    ],
+    "children": [
+      "e0016:g7"
+    ],
+    "status": "distance_specific",
+    "selected_at_gates": [
+      2.5
+    ],
+    "available_event": 16,
+    "available_time": 0.10000000149011612,
+    "parent_segments": [
+      3,
+      4
+    ],
+    "child_segments": [
+      7
+    ]
+  },
+  {
+    "event_id": "h0003",
+    "parent_event": 15,
+    "child_event": 16,
+    "kind": "continuation",
+    "parents": [
+      "e0015:g1"
+    ],
+    "children": [
+      "e0016:g6"
+    ],
+    "status": "distance_specific",
+    "selected_at_gates": [
+      2.5
+    ],
+    "available_event": 16,
+    "available_time": 0.10000000149011612,
+    "parent_segments": [
+      2
+    ],
+    "child_segments": [
+      6
+    ]
+  },
+  {
+    "event_id": "h0004",
+    "parent_event": 16,
+    "child_event": 17,
+    "kind": "continuation",
+    "parents": [
+      "e0016:g3"
+    ],
+    "children": [
+      "e0017:g6"
+    ],
+    "status": "distance_specific",
+    "selected_at_gates": [
+      2.5
+    ],
+    "available_event": 17,
+    "available_time": 0.10625000298023224,
+    "parent_segments": [
+      5
+    ],
+    "child_segments": [
+      13
+    ]
+  },
+  {
+    "event_id": "h0005",
+    "parent_event": 16,
+    "child_event": 17,
+    "kind": "continuation",
+    "parents": [
+      "e0016:g6"
+    ],
+    "children": [
+      "e0017:g12"
+    ],
+    "status": "distance_specific",
+    "selected_at_gates": [
+      2.5
+    ],
+    "available_event": 17,
+    "available_time": 0.10625000298023224,
+    "parent_segments": [
+      6
+    ],
+    "child_segments": [
+      16
+    ]
+  },
+  {
+    "event_id": "h0006",
+    "parent_event": 16,
+    "child_event": 17,
+    "kind": "continuation",
+    "parents": [
+      "e0016:g7"
+    ],
+    "children": [
+      "e0017:g13"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 17,
+    "available_time": 0.10625000298023224,
+    "parent_segments": [
+      7
+    ],
+    "child_segments": [
+      7
+    ]
+  },
+  {
+    "event_id": "h0007",
+    "parent_event": 16,
+    "child_event": 17,
+    "kind": "continuation",
+    "parents": [
+      "e0016:g11"
+    ],
+    "children": [
+      "e0017:g19"
+    ],
+    "status": "distance_specific",
+    "selected_at_gates": [
+      2.5
+    ],
+    "available_event": 17,
+    "available_time": 0.10625000298023224,
+    "parent_segments": [
+      8
+    ],
+    "child_segments": [
+      19
+    ]
+  },
+  {
+    "event_id": "h0008",
+    "parent_event": 16,
+    "child_event": 17,
+    "kind": "continuation",
+    "parents": [
+      "e0016:g12"
+    ],
+    "children": [
+      "e0017:g18"
+    ],
+    "status": "distance_specific",
+    "selected_at_gates": [
+      2.5
+    ],
+    "available_event": 17,
+    "available_time": 0.10625000298023224,
+    "parent_segments": [
+      9
+    ],
+    "child_segments": [
+      18
+    ]
+  },
+  {
+    "event_id": "h0009",
+    "parent_event": 17,
+    "child_event": 18,
+    "kind": "combination",
+    "parents": [
+      "e0017:g5",
+      "e0017:g6"
+    ],
+    "children": [
+      "e0018:g6"
+    ],
+    "status": "distance_specific",
+    "selected_at_gates": [
+      2.5
+    ],
+    "available_event": 18,
+    "available_time": 0.11249999701976776,
+    "parent_segments": [
+      12,
+      13
+    ],
+    "child_segments": [
+      23
+    ]
+  },
+  {
+    "event_id": "h0010",
+    "parent_event": 17,
+    "child_event": 18,
+    "kind": "combination",
+    "parents": [
+      "e0017:g12",
+      "e0017:g13"
+    ],
+    "children": [
+      "e0018:g11"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 18,
+    "available_time": 0.11249999701976776,
+    "parent_segments": [
+      16,
+      7
+    ],
+    "child_segments": [
+      27
+    ]
+  },
+  {
+    "event_id": "h0011",
+    "parent_event": 17,
+    "child_event": 18,
+    "kind": "continuation",
+    "parents": [
+      "e0017:g1"
+    ],
+    "children": [
+      "e0018:g3"
+    ],
+    "status": "distance_specific",
+    "selected_at_gates": [
+      2.5
+    ],
+    "available_event": 18,
+    "available_time": 0.11249999701976776,
+    "parent_segments": [
+      10
+    ],
+    "child_segments": [
+      21
+    ]
+  },
+  {
+    "event_id": "h0012",
+    "parent_event": 17,
+    "child_event": 18,
+    "kind": "continuation",
+    "parents": [
+      "e0017:g4"
+    ],
+    "children": [
+      "e0018:g2"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 18,
+    "available_time": 0.11249999701976776,
+    "parent_segments": [
+      11
+    ],
+    "child_segments": [
+      11
+    ]
+  },
+  {
+    "event_id": "h0013",
+    "parent_event": 17,
+    "child_event": 18,
+    "kind": "continuation",
+    "parents": [
+      "e0017:g7"
+    ],
+    "children": [
+      "e0018:g7"
+    ],
+    "status": "distance_specific",
+    "selected_at_gates": [
+      2.5
+    ],
+    "available_event": 18,
+    "available_time": 0.11249999701976776,
+    "parent_segments": [
+      14
+    ],
+    "child_segments": [
+      24
+    ]
+  },
+  {
+    "event_id": "h0014",
+    "parent_event": 17,
+    "child_event": 18,
+    "kind": "continuation",
+    "parents": [
+      "e0017:g8"
+    ],
+    "children": [
+      "e0018:g10"
+    ],
+    "status": "distance_specific",
+    "selected_at_gates": [
+      2.5
+    ],
+    "available_event": 18,
+    "available_time": 0.11249999701976776,
+    "parent_segments": [
+      15
+    ],
+    "child_segments": [
+      26
+    ]
+  },
+  {
+    "event_id": "h0015",
+    "parent_event": 17,
+    "child_event": 18,
+    "kind": "continuation",
+    "parents": [
+      "e0017:g14"
+    ],
+    "children": [
+      "e0018:g13"
+    ],
+    "status": "distance_specific",
+    "selected_at_gates": [
+      2.5
+    ],
+    "available_event": 18,
+    "available_time": 0.11249999701976776,
+    "parent_segments": [
+      17
+    ],
+    "child_segments": [
+      28
+    ]
+  },
+  {
+    "event_id": "h0016",
+    "parent_event": 17,
+    "child_event": 18,
+    "kind": "continuation",
+    "parents": [
+      "e0017:g18"
+    ],
+    "children": [
+      "e0018:g18"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 18,
+    "available_time": 0.11249999701976776,
+    "parent_segments": [
+      18
+    ],
+    "child_segments": [
+      18
+    ]
+  },
+  {
+    "event_id": "h0017",
+    "parent_event": 17,
+    "child_event": 18,
+    "kind": "continuation",
+    "parents": [
+      "e0017:g19"
+    ],
+    "children": [
+      "e0018:g19"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 18,
+    "available_time": 0.11249999701976776,
+    "parent_segments": [
+      19
+    ],
+    "child_segments": [
+      19
+    ]
+  },
+  {
+    "event_id": "h0018",
+    "parent_event": 18,
+    "child_event": 19,
+    "kind": "combination",
+    "parents": [
+      "e0018:g2",
+      "e0018:g5"
+    ],
+    "children": [
+      "e0019:g1"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 19,
+    "available_time": 0.11874999850988388,
+    "parent_segments": [
+      11,
+      22
+    ],
+    "child_segments": [
+      31
+    ]
+  },
+  {
+    "event_id": "h0019",
+    "parent_event": 18,
+    "child_event": 19,
+    "kind": "combination",
+    "parents": [
+      "e0018:g13",
+      "e0018:g16",
+      "e0018:g19"
+    ],
+    "children": [
+      "e0019:g14"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 19,
+    "available_time": 0.11874999850988388,
+    "parent_segments": [
+      28,
+      29,
+      19
+    ],
+    "child_segments": [
+      33
+    ]
+  },
+  {
+    "event_id": "h0020",
+    "parent_event": 18,
+    "child_event": 19,
+    "kind": "continuation",
+    "parents": [
+      "e0018:g0"
+    ],
+    "children": [
+      "e0019:g0"
+    ],
+    "status": "distance_specific",
+    "selected_at_gates": [
+      2.5
+    ],
+    "available_event": 19,
+    "available_time": 0.11874999850988388,
+    "parent_segments": [
+      20
+    ],
+    "child_segments": [
+      30
+    ]
+  },
+  {
+    "event_id": "h0021",
+    "parent_event": 18,
+    "child_event": 19,
+    "kind": "continuation",
+    "parents": [
+      "e0018:g3"
+    ],
+    "children": [
+      "e0019:g4"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 19,
+    "available_time": 0.11874999850988388,
+    "parent_segments": [
+      21
+    ],
+    "child_segments": [
+      21
+    ]
+  },
+  {
+    "event_id": "h0022",
+    "parent_event": 18,
+    "child_event": 19,
+    "kind": "continuation",
+    "parents": [
+      "e0018:g6"
+    ],
+    "children": [
+      "e0019:g5"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 19,
+    "available_time": 0.11874999850988388,
+    "parent_segments": [
+      23
+    ],
+    "child_segments": [
+      23
+    ]
+  },
+  {
+    "event_id": "h0023",
+    "parent_event": 18,
+    "child_event": 19,
+    "kind": "continuation",
+    "parents": [
+      "e0018:g7"
+    ],
+    "children": [
+      "e0019:g6"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 19,
+    "available_time": 0.11874999850988388,
+    "parent_segments": [
+      24
+    ],
+    "child_segments": [
+      24
+    ]
+  },
+  {
+    "event_id": "h0024",
+    "parent_event": 18,
+    "child_event": 19,
+    "kind": "continuation",
+    "parents": [
+      "e0018:g10"
+    ],
+    "children": [
+      "e0019:g10"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 19,
+    "available_time": 0.11874999850988388,
+    "parent_segments": [
+      26
+    ],
+    "child_segments": [
+      26
+    ]
+  },
+  {
+    "event_id": "h0025",
+    "parent_event": 18,
+    "child_event": 19,
+    "kind": "continuation",
+    "parents": [
+      "e0018:g11"
+    ],
+    "children": [
+      "e0019:g8"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 19,
+    "available_time": 0.11874999850988388,
+    "parent_segments": [
+      27
+    ],
+    "child_segments": [
+      27
+    ]
+  },
+  {
+    "event_id": "h0026",
+    "parent_event": 18,
+    "child_event": 19,
+    "kind": "continuation",
+    "parents": [
+      "e0018:g18"
+    ],
+    "children": [
+      "e0019:g21"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 19,
+    "available_time": 0.11874999850988388,
+    "parent_segments": [
+      18
+    ],
+    "child_segments": [
+      18
+    ]
+  },
+  {
+    "event_id": "h0027",
+    "parent_event": 19,
+    "child_event": 20,
+    "kind": "combination",
+    "parents": [
+      "e0019:g6",
+      "e0019:g8",
+      "e0019:g14"
+    ],
+    "children": [
+      "e0020:g0"
+    ],
+    "status": "distance_specific",
+    "selected_at_gates": [
+      2.5
+    ],
+    "available_event": 20,
+    "available_time": 0.125,
+    "parent_segments": [
+      24,
+      27,
+      33
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0028",
+    "parent_event": 19,
+    "child_event": 20,
+    "kind": "continuation",
+    "parents": [
+      "e0019:g4"
+    ],
+    "children": [
+      "e0020:g4"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 20,
+    "available_time": 0.125,
+    "parent_segments": [
+      21
+    ],
+    "child_segments": [
+      21
+    ]
+  },
+  {
+    "event_id": "h0029",
+    "parent_event": 19,
+    "child_event": 20,
+    "kind": "continuation",
+    "parents": [
+      "e0019:g9"
+    ],
+    "children": [
+      "e0020:g6"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 20,
+    "available_time": 0.125,
+    "parent_segments": [
+      32
+    ],
+    "child_segments": [
+      32
+    ]
+  },
+  {
+    "event_id": "h0030",
+    "parent_event": 19,
+    "child_event": 20,
+    "kind": "continuation",
+    "parents": [
+      "e0019:g18"
+    ],
+    "children": [
+      "e0020:g17"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 20,
+    "available_time": 0.125,
+    "parent_segments": [
+      34
+    ],
+    "child_segments": [
+      34
+    ]
+  },
+  {
+    "event_id": "h0031",
+    "parent_event": 20,
+    "child_event": 21,
+    "kind": "continuation",
+    "parents": [
+      "e0020:g0"
+    ],
+    "children": [
+      "e0021:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 21,
+    "available_time": 0.13124999403953552,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0032",
+    "parent_event": 20,
+    "child_event": 21,
+    "kind": "continuation",
+    "parents": [
+      "e0020:g4"
+    ],
+    "children": [
+      "e0021:g3"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 21,
+    "available_time": 0.13124999403953552,
+    "parent_segments": [
+      21
+    ],
+    "child_segments": [
+      21
+    ]
+  },
+  {
+    "event_id": "h0033",
+    "parent_event": 21,
+    "child_event": 22,
+    "kind": "continuation",
+    "parents": [
+      "e0021:g0"
+    ],
+    "children": [
+      "e0022:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 22,
+    "available_time": 0.13750000298023224,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0034",
+    "parent_event": 22,
+    "child_event": 23,
+    "kind": "continuation",
+    "parents": [
+      "e0022:g0"
+    ],
+    "children": [
+      "e0023:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 23,
+    "available_time": 0.14374999701976776,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0035",
+    "parent_event": 23,
+    "child_event": 24,
+    "kind": "continuation",
+    "parents": [
+      "e0023:g0"
+    ],
+    "children": [
+      "e0024:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 24,
+    "available_time": 0.15000000596046448,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0036",
+    "parent_event": 24,
+    "child_event": 25,
+    "kind": "continuation",
+    "parents": [
+      "e0024:g0"
+    ],
+    "children": [
+      "e0025:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 25,
+    "available_time": 0.15625,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0037",
+    "parent_event": 25,
+    "child_event": 26,
+    "kind": "continuation",
+    "parents": [
+      "e0025:g0"
+    ],
+    "children": [
+      "e0026:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 26,
+    "available_time": 0.16249999403953552,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0038",
+    "parent_event": 26,
+    "child_event": 27,
+    "kind": "continuation",
+    "parents": [
+      "e0026:g0"
+    ],
+    "children": [
+      "e0027:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 27,
+    "available_time": 0.16875000298023224,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0039",
+    "parent_event": 27,
+    "child_event": 28,
+    "kind": "continuation",
+    "parents": [
+      "e0027:g0"
+    ],
+    "children": [
+      "e0028:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 28,
+    "available_time": 0.17499999701976776,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0040",
+    "parent_event": 28,
+    "child_event": 29,
+    "kind": "continuation",
+    "parents": [
+      "e0028:g0"
+    ],
+    "children": [
+      "e0029:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 29,
+    "available_time": 0.18125000596046448,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0041",
+    "parent_event": 29,
+    "child_event": 30,
+    "kind": "continuation",
+    "parents": [
+      "e0029:g0"
+    ],
+    "children": [
+      "e0030:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 30,
+    "available_time": 0.1875,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0042",
+    "parent_event": 30,
+    "child_event": 31,
+    "kind": "continuation",
+    "parents": [
+      "e0030:g0"
+    ],
+    "children": [
+      "e0031:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 31,
+    "available_time": 0.19374999403953552,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0043",
+    "parent_event": 31,
+    "child_event": 32,
+    "kind": "continuation",
+    "parents": [
+      "e0031:g0"
+    ],
+    "children": [
+      "e0032:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 32,
+    "available_time": 0.20000000298023224,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0044",
+    "parent_event": 32,
+    "child_event": 33,
+    "kind": "continuation",
+    "parents": [
+      "e0032:g0"
+    ],
+    "children": [
+      "e0033:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 33,
+    "available_time": 0.20624999701976776,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0045",
+    "parent_event": 33,
+    "child_event": 34,
+    "kind": "continuation",
+    "parents": [
+      "e0033:g0"
+    ],
+    "children": [
+      "e0034:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 34,
+    "available_time": 0.21250000596046448,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0046",
+    "parent_event": 34,
+    "child_event": 35,
+    "kind": "continuation",
+    "parents": [
+      "e0034:g0"
+    ],
+    "children": [
+      "e0035:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 35,
+    "available_time": 0.21875,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0047",
+    "parent_event": 35,
+    "child_event": 36,
+    "kind": "continuation",
+    "parents": [
+      "e0035:g0"
+    ],
+    "children": [
+      "e0036:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 36,
+    "available_time": 0.22499999403953552,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0048",
+    "parent_event": 36,
+    "child_event": 37,
+    "kind": "continuation",
+    "parents": [
+      "e0036:g0"
+    ],
+    "children": [
+      "e0037:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 37,
+    "available_time": 0.23125000298023224,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0049",
+    "parent_event": 37,
+    "child_event": 38,
+    "kind": "continuation",
+    "parents": [
+      "e0037:g0"
+    ],
+    "children": [
+      "e0038:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 38,
+    "available_time": 0.23749999701976776,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0050",
+    "parent_event": 38,
+    "child_event": 39,
+    "kind": "continuation",
+    "parents": [
+      "e0038:g0"
+    ],
+    "children": [
+      "e0039:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 39,
+    "available_time": 0.24375000596046448,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0051",
+    "parent_event": 39,
+    "child_event": 40,
+    "kind": "continuation",
+    "parents": [
+      "e0039:g0"
+    ],
+    "children": [
+      "e0040:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 40,
+    "available_time": 0.25,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0052",
+    "parent_event": 40,
+    "child_event": 41,
+    "kind": "continuation",
+    "parents": [
+      "e0040:g0"
+    ],
+    "children": [
+      "e0041:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 41,
+    "available_time": 0.2562499940395355,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0053",
+    "parent_event": 41,
+    "child_event": 42,
+    "kind": "continuation",
+    "parents": [
+      "e0041:g0"
+    ],
+    "children": [
+      "e0042:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 42,
+    "available_time": 0.26249998807907104,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0054",
+    "parent_event": 42,
+    "child_event": 43,
+    "kind": "continuation",
+    "parents": [
+      "e0042:g0"
+    ],
+    "children": [
+      "e0043:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 43,
+    "available_time": 0.26875001192092896,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0055",
+    "parent_event": 43,
+    "child_event": 44,
+    "kind": "continuation",
+    "parents": [
+      "e0043:g0"
+    ],
+    "children": [
+      "e0044:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 44,
+    "available_time": 0.2750000059604645,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0056",
+    "parent_event": 44,
+    "child_event": 45,
+    "kind": "continuation",
+    "parents": [
+      "e0044:g0"
+    ],
+    "children": [
+      "e0045:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 45,
+    "available_time": 0.28125,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0057",
+    "parent_event": 45,
+    "child_event": 46,
+    "kind": "continuation",
+    "parents": [
+      "e0045:g0"
+    ],
+    "children": [
+      "e0046:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 46,
+    "available_time": 0.2874999940395355,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0058",
+    "parent_event": 46,
+    "child_event": 47,
+    "kind": "continuation",
+    "parents": [
+      "e0046:g0"
+    ],
+    "children": [
+      "e0047:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 47,
+    "available_time": 0.29374998807907104,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0059",
+    "parent_event": 47,
+    "child_event": 48,
+    "kind": "continuation",
+    "parents": [
+      "e0047:g0"
+    ],
+    "children": [
+      "e0048:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 48,
+    "available_time": 0.30000001192092896,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0060",
+    "parent_event": 48,
+    "child_event": 49,
+    "kind": "continuation",
+    "parents": [
+      "e0048:g0"
+    ],
+    "children": [
+      "e0049:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 49,
+    "available_time": 0.3062500059604645,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0061",
+    "parent_event": 49,
+    "child_event": 50,
+    "kind": "continuation",
+    "parents": [
+      "e0049:g0"
+    ],
+    "children": [
+      "e0050:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 50,
+    "available_time": 0.3125,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0062",
+    "parent_event": 50,
+    "child_event": 51,
+    "kind": "continuation",
+    "parents": [
+      "e0050:g0"
+    ],
+    "children": [
+      "e0051:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 51,
+    "available_time": 0.3187499940395355,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0063",
+    "parent_event": 51,
+    "child_event": 52,
+    "kind": "continuation",
+    "parents": [
+      "e0051:g0"
+    ],
+    "children": [
+      "e0052:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 52,
+    "available_time": 0.32499998807907104,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0064",
+    "parent_event": 52,
+    "child_event": 53,
+    "kind": "continuation",
+    "parents": [
+      "e0052:g0"
+    ],
+    "children": [
+      "e0053:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 53,
+    "available_time": 0.33125001192092896,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0065",
+    "parent_event": 53,
+    "child_event": 54,
+    "kind": "continuation",
+    "parents": [
+      "e0053:g0"
+    ],
+    "children": [
+      "e0054:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 54,
+    "available_time": 0.3375000059604645,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0066",
+    "parent_event": 53,
+    "child_event": 54,
+    "kind": "continuation",
+    "parents": [
+      "e0053:g3"
+    ],
+    "children": [
+      "e0054:g5"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 54,
+    "available_time": 0.3375000059604645,
+    "parent_segments": [
+      39
+    ],
+    "child_segments": [
+      39
+    ]
+  },
+  {
+    "event_id": "h0067",
+    "parent_event": 54,
+    "child_event": 55,
+    "kind": "continuation",
+    "parents": [
+      "e0054:g0"
+    ],
+    "children": [
+      "e0055:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 55,
+    "available_time": 0.34375,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0068",
+    "parent_event": 54,
+    "child_event": 55,
+    "kind": "continuation",
+    "parents": [
+      "e0054:g5"
+    ],
+    "children": [
+      "e0055:g3"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 55,
+    "available_time": 0.34375,
+    "parent_segments": [
+      39
+    ],
+    "child_segments": [
+      39
+    ]
+  },
+  {
+    "event_id": "h0069",
+    "parent_event": 55,
+    "child_event": 56,
+    "kind": "continuation",
+    "parents": [
+      "e0055:g0"
+    ],
+    "children": [
+      "e0056:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 56,
+    "available_time": 0.3499999940395355,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0070",
+    "parent_event": 55,
+    "child_event": 56,
+    "kind": "continuation",
+    "parents": [
+      "e0055:g3"
+    ],
+    "children": [
+      "e0056:g2"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 56,
+    "available_time": 0.3499999940395355,
+    "parent_segments": [
+      39
+    ],
+    "child_segments": [
+      39
+    ]
+  },
+  {
+    "event_id": "h0071",
+    "parent_event": 56,
+    "child_event": 57,
+    "kind": "continuation",
+    "parents": [
+      "e0056:g0"
+    ],
+    "children": [
+      "e0057:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 57,
+    "available_time": 0.35624998807907104,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0072",
+    "parent_event": 57,
+    "child_event": 58,
+    "kind": "continuation",
+    "parents": [
+      "e0057:g0"
+    ],
+    "children": [
+      "e0058:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 58,
+    "available_time": 0.36250001192092896,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0073",
+    "parent_event": 57,
+    "child_event": 58,
+    "kind": "continuation",
+    "parents": [
+      "e0057:g1"
+    ],
+    "children": [
+      "e0058:g1"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 58,
+    "available_time": 0.36250001192092896,
+    "parent_segments": [
+      41
+    ],
+    "child_segments": [
+      41
+    ]
+  },
+  {
+    "event_id": "h0074",
+    "parent_event": 58,
+    "child_event": 59,
+    "kind": "continuation",
+    "parents": [
+      "e0058:g0"
+    ],
+    "children": [
+      "e0059:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 59,
+    "available_time": 0.3687500059604645,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0075",
+    "parent_event": 59,
+    "child_event": 60,
+    "kind": "continuation",
+    "parents": [
+      "e0059:g0"
+    ],
+    "children": [
+      "e0060:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 60,
+    "available_time": 0.375,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0076",
+    "parent_event": 60,
+    "child_event": 61,
+    "kind": "continuation",
+    "parents": [
+      "e0060:g0"
+    ],
+    "children": [
+      "e0061:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 61,
+    "available_time": 0.3812499940395355,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0077",
+    "parent_event": 61,
+    "child_event": 62,
+    "kind": "continuation",
+    "parents": [
+      "e0061:g0"
+    ],
+    "children": [
+      "e0062:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 62,
+    "available_time": 0.38749998807907104,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0078",
+    "parent_event": 62,
+    "child_event": 63,
+    "kind": "continuation",
+    "parents": [
+      "e0062:g0"
+    ],
+    "children": [
+      "e0063:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 63,
+    "available_time": 0.39375001192092896,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0079",
+    "parent_event": 63,
+    "child_event": 64,
+    "kind": "continuation",
+    "parents": [
+      "e0063:g0"
+    ],
+    "children": [
+      "e0064:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 64,
+    "available_time": 0.4000000059604645,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0080",
+    "parent_event": 64,
+    "child_event": 65,
+    "kind": "continuation",
+    "parents": [
+      "e0064:g0"
+    ],
+    "children": [
+      "e0065:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 65,
+    "available_time": 0.40625,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0081",
+    "parent_event": 65,
+    "child_event": 66,
+    "kind": "continuation",
+    "parents": [
+      "e0065:g0"
+    ],
+    "children": [
+      "e0066:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 66,
+    "available_time": 0.4124999940395355,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0082",
+    "parent_event": 66,
+    "child_event": 67,
+    "kind": "continuation",
+    "parents": [
+      "e0066:g0"
+    ],
+    "children": [
+      "e0067:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 67,
+    "available_time": 0.41874998807907104,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0083",
+    "parent_event": 66,
+    "child_event": 67,
+    "kind": "continuation",
+    "parents": [
+      "e0066:g20"
+    ],
+    "children": [
+      "e0067:g20"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 67,
+    "available_time": 0.41874998807907104,
+    "parent_segments": [
+      46
+    ],
+    "child_segments": [
+      46
+    ]
+  },
+  {
+    "event_id": "h0084",
+    "parent_event": 67,
+    "child_event": 68,
+    "kind": "continuation",
+    "parents": [
+      "e0067:g0"
+    ],
+    "children": [
+      "e0068:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 68,
+    "available_time": 0.42500001192092896,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0085",
+    "parent_event": 67,
+    "child_event": 68,
+    "kind": "continuation",
+    "parents": [
+      "e0067:g2"
+    ],
+    "children": [
+      "e0068:g1"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 68,
+    "available_time": 0.42500001192092896,
+    "parent_segments": [
+      47
+    ],
+    "child_segments": [
+      47
+    ]
+  },
+  {
+    "event_id": "h0086",
+    "parent_event": 68,
+    "child_event": 69,
+    "kind": "continuation",
+    "parents": [
+      "e0068:g0"
+    ],
+    "children": [
+      "e0069:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 69,
+    "available_time": 0.4312500059604645,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0087",
+    "parent_event": 68,
+    "child_event": 69,
+    "kind": "continuation",
+    "parents": [
+      "e0068:g1"
+    ],
+    "children": [
+      "e0069:g2"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 69,
+    "available_time": 0.4312500059604645,
+    "parent_segments": [
+      47
+    ],
+    "child_segments": [
+      47
+    ]
+  },
+  {
+    "event_id": "h0088",
+    "parent_event": 69,
+    "child_event": 70,
+    "kind": "continuation",
+    "parents": [
+      "e0069:g0"
+    ],
+    "children": [
+      "e0070:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 70,
+    "available_time": 0.4375,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0089",
+    "parent_event": 70,
+    "child_event": 71,
+    "kind": "continuation",
+    "parents": [
+      "e0070:g0"
+    ],
+    "children": [
+      "e0071:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 71,
+    "available_time": 0.4437499940395355,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0090",
+    "parent_event": 71,
+    "child_event": 72,
+    "kind": "continuation",
+    "parents": [
+      "e0071:g0"
+    ],
+    "children": [
+      "e0072:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 72,
+    "available_time": 0.44999998807907104,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0091",
+    "parent_event": 72,
+    "child_event": 73,
+    "kind": "continuation",
+    "parents": [
+      "e0072:g0"
+    ],
+    "children": [
+      "e0073:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 73,
+    "available_time": 0.45625001192092896,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0092",
+    "parent_event": 73,
+    "child_event": 74,
+    "kind": "continuation",
+    "parents": [
+      "e0073:g0"
+    ],
+    "children": [
+      "e0074:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 74,
+    "available_time": 0.4625000059604645,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0093",
+    "parent_event": 74,
+    "child_event": 75,
+    "kind": "continuation",
+    "parents": [
+      "e0074:g0"
+    ],
+    "children": [
+      "e0075:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 75,
+    "available_time": 0.46875,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0094",
+    "parent_event": 75,
+    "child_event": 76,
+    "kind": "continuation",
+    "parents": [
+      "e0075:g0"
+    ],
+    "children": [
+      "e0076:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 76,
+    "available_time": 0.4749999940395355,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0095",
+    "parent_event": 76,
+    "child_event": 77,
+    "kind": "continuation",
+    "parents": [
+      "e0076:g0"
+    ],
+    "children": [
+      "e0077:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 77,
+    "available_time": 0.48124998807907104,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0096",
+    "parent_event": 76,
+    "child_event": 77,
+    "kind": "continuation",
+    "parents": [
+      "e0076:g18"
+    ],
+    "children": [
+      "e0077:g27"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 77,
+    "available_time": 0.48124998807907104,
+    "parent_segments": [
+      49
+    ],
+    "child_segments": [
+      49
+    ]
+  },
+  {
+    "event_id": "h0097",
+    "parent_event": 77,
+    "child_event": 78,
+    "kind": "continuation",
+    "parents": [
+      "e0077:g0"
+    ],
+    "children": [
+      "e0078:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 78,
+    "available_time": 0.48750001192092896,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0098",
+    "parent_event": 77,
+    "child_event": 78,
+    "kind": "continuation",
+    "parents": [
+      "e0077:g1"
+    ],
+    "children": [
+      "e0078:g1"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 78,
+    "available_time": 0.48750001192092896,
+    "parent_segments": [
+      51
+    ],
+    "child_segments": [
+      51
+    ]
+  },
+  {
+    "event_id": "h0099",
+    "parent_event": 77,
+    "child_event": 78,
+    "kind": "continuation",
+    "parents": [
+      "e0077:g27"
+    ],
+    "children": [
+      "e0078:g24"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 78,
+    "available_time": 0.48750001192092896,
+    "parent_segments": [
+      49
+    ],
+    "child_segments": [
+      49
+    ]
+  },
+  {
+    "event_id": "h0100",
+    "parent_event": 78,
+    "child_event": 79,
+    "kind": "continuation",
+    "parents": [
+      "e0078:g0"
+    ],
+    "children": [
+      "e0079:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 79,
+    "available_time": 0.4937500059604645,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0101",
+    "parent_event": 78,
+    "child_event": 79,
+    "kind": "continuation",
+    "parents": [
+      "e0078:g1"
+    ],
+    "children": [
+      "e0079:g2"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 79,
+    "available_time": 0.4937500059604645,
+    "parent_segments": [
+      51
+    ],
+    "child_segments": [
+      51
+    ]
+  },
+  {
+    "event_id": "h0102",
+    "parent_event": 78,
+    "child_event": 79,
+    "kind": "continuation",
+    "parents": [
+      "e0078:g8"
+    ],
+    "children": [
+      "e0079:g9"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 79,
+    "available_time": 0.4937500059604645,
+    "parent_segments": [
+      52
+    ],
+    "child_segments": [
+      52
+    ]
+  },
+  {
+    "event_id": "h0103",
+    "parent_event": 78,
+    "child_event": 79,
+    "kind": "continuation",
+    "parents": [
+      "e0078:g24"
+    ],
+    "children": [
+      "e0079:g24"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 79,
+    "available_time": 0.4937500059604645,
+    "parent_segments": [
+      49
+    ],
+    "child_segments": [
+      49
+    ]
+  },
+  {
+    "event_id": "h0104",
+    "parent_event": 79,
+    "child_event": 80,
+    "kind": "continuation",
+    "parents": [
+      "e0079:g0"
+    ],
+    "children": [
+      "e0080:g0"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 80,
+    "available_time": 0.5,
+    "parent_segments": [
+      35
+    ],
+    "child_segments": [
+      35
+    ]
+  },
+  {
+    "event_id": "h0105",
+    "parent_event": 79,
+    "child_event": 80,
+    "kind": "continuation",
+    "parents": [
+      "e0079:g2"
+    ],
+    "children": [
+      "e0080:g2"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 80,
+    "available_time": 0.5,
+    "parent_segments": [
+      51
+    ],
+    "child_segments": [
+      51
+    ]
+  },
+  {
+    "event_id": "h0106",
+    "parent_event": 79,
+    "child_event": 80,
+    "kind": "continuation",
+    "parents": [
+      "e0079:g9"
+    ],
+    "children": [
+      "e0080:g9"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 80,
+    "available_time": 0.5,
+    "parent_segments": [
+      52
+    ],
+    "child_segments": [
+      52
+    ]
+  },
+  {
+    "event_id": "h0107",
+    "parent_event": 79,
+    "child_event": 80,
+    "kind": "continuation",
+    "parents": [
+      "e0079:g24"
+    ],
+    "children": [
+      "e0080:g27"
+    ],
+    "status": "shared",
+    "selected_at_gates": [
+      1.5,
+      2.5
+    ],
+    "available_event": 80,
+    "available_time": 0.5,
+    "parent_segments": [
+      49
+    ],
+    "child_segments": [
+      49
+    ]
+  }
+]

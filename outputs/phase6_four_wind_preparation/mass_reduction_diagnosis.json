@@ -1,0 +1,10 @@
+{
+  "centered_float32_mass": 1.0,
+  "time": 0.0062500000931322575,
+  "legacy_flat_float32_mass": 0.99997878074646,
+  "host_float64_mass": 1.0000000002182787,
+  "axiswise_float32_mass": 0.99997878074646,
+  "density_min": 0.9982341527938843,
+  "density_max": 1.001720905303955,
+  "physics_changed": false
+}

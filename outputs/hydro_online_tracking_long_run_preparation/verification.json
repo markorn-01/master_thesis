@@ -1,0 +1,29 @@
+{
+  "preparation_passed": true,
+  "tests_passed": 21,
+  "new_animation_controls": 4,
+  "runner_preflight_passed": true,
+  "physical_settings_and_schedule_match_prior_81_event_run": true,
+  "render_check_events": 25,
+  "render_check_decoded_frames": 25,
+  "render_check_duration_seconds": 12.5,
+  "visual_inspection": [
+    "initial",
+    "shared_combination",
+    "final"
+  ],
+  "gpu81_run_completed": false,
+  "physics_or_acceptance_rules_changed": false,
+  "source_sha256": {
+    "experiments/turbulence/animate_tracked_run.py": "d9dfc9059b1ef494700a59ac1580361f36cfa66c0124441635e50a811d2098d1",
+    "tests/experiments/test_online_tracking_animation.py": "aa7c83ba948a9766884793923fcc4fd8cb903edbdae603861f15ec717484a3ff",
+    "experiments/turbulence/run_tracked_pilot.py": "bc680831e6d11aa15fbe628909cb2c348f3d977c220b4a1b19beceafabad54d3"
+  },
+  "remaining": "Commit/push, then run GPU32 with live tracking and unchanged verification for 81 events through t=0.50. Review and animate that accepted output.",
+  "input_sha256": {
+    "outputs/hydro_online_tracking_long_run_preparation/gpu_plan.json": "a5445ade3d981be185e12cfa4eee37b40bca7417d96206691875e6d3d3c9901e",
+    "outputs/hydro_online_tracking_long_run_preparation/setup_comparison.json": "a662b970b60a4fc1bdaeebf41590a27daf432eb7d6434b624718af9e37d96ea1",
+    "outputs/hydro_online_tracking_animation_preflight_n032_t015/render_verification.json": "922bde94653d338fa0f188e46e2a6bef1d554b320bfcc6f316469e4b6a5efa89",
+    "outputs/hydro_turbulence_cadence_iwr_n032_81events/metadata.json": "fca15052cc0fe09d2838bdf190d5f80a6dd350f808f5a433026849ee5537a78e"
+  }
+}

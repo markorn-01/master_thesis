@@ -1,0 +1,192 @@
+{
+  "parent_event": 2,
+  "child_event": 3,
+  "parent_time": 0.05000000074505806,
+  "child_time": 0.07500000298023224,
+  "parent_samples": 0,
+  "child_samples": 0,
+  "gates": [
+    {
+      "gate_index": 0,
+      "gate_physical": 0.0234375,
+      "gate_reference_cells": 1.5,
+      "gate_native_cells": 0.75,
+      "native": {
+        "candidates": [],
+        "selection": {
+          "optimal_score": 0.0,
+          "solver_selected": [],
+          "accepted": [],
+          "ambiguous": [],
+          "exclusion_gaps": {}
+        },
+        "events": [],
+        "links": [],
+        "parents": [],
+        "children": [],
+        "parameters": {
+          "gate": 0.0234375,
+          "coverage": 0.5,
+          "exclusive_fraction": 0.1,
+          "distance_weight": 0.25,
+          "max_partners": 5,
+          "normal_angle": 60.0,
+          "tie_tolerance": 1e-08
+        },
+        "higher_arity_audit": []
+      },
+      "periodic": {
+        "candidates": [],
+        "selection": {
+          "optimal_score": 0.0,
+          "solver_selected": [],
+          "accepted": [],
+          "ambiguous": [],
+          "exclusion_gaps": {}
+        },
+        "events": [],
+        "links": [],
+        "parents": [],
+        "children": [],
+        "parameters": {
+          "gate": 0.0234375,
+          "coverage": 0.5,
+          "exclusive_fraction": 0.1,
+          "distance_weight": 0.25,
+          "max_partners": 5,
+          "normal_angle": 60.0,
+          "tie_tolerance": 1e-08,
+          "periodic_box": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "higher_arity_audit": []
+      },
+      "native_summary": {
+        "qualified_candidates": 0,
+        "accepted_events": 0,
+        "accepted_kinds": {
+          "continuation": 0,
+          "combination": 0,
+          "separation": 0
+        },
+        "ambiguous_candidates": 0,
+        "rejected_qualified_candidates": 0,
+        "unmatched_parents": 0,
+        "unmatched_children": 0
+      },
+      "periodic_summary": {
+        "qualified_candidates": 0,
+        "accepted_events": 0,
+        "accepted_kinds": {
+          "continuation": 0,
+          "combination": 0,
+          "separation": 0
+        },
+        "ambiguous_candidates": 0,
+        "rejected_qualified_candidates": 0,
+        "unmatched_parents": 0,
+        "unmatched_children": 0
+      },
+      "translations": [],
+      "independent_point_support": null,
+      "passed": true
+    },
+    {
+      "gate_index": 1,
+      "gate_physical": 0.0390625,
+      "gate_reference_cells": 2.5,
+      "gate_native_cells": 1.25,
+      "native": {
+        "candidates": [],
+        "selection": {
+          "optimal_score": 0.0,
+          "solver_selected": [],
+          "accepted": [],
+          "ambiguous": [],
+          "exclusion_gaps": {}
+        },
+        "events": [],
+        "links": [],
+        "parents": [],
+        "children": [],
+        "parameters": {
+          "gate": 0.0390625,
+          "coverage": 0.5,
+          "exclusive_fraction": 0.1,
+          "distance_weight": 0.25,
+          "max_partners": 5,
+          "normal_angle": 60.0,
+          "tie_tolerance": 1e-08
+        },
+        "higher_arity_audit": []
+      },
+      "periodic": {
+        "candidates": [],
+        "selection": {
+          "optimal_score": 0.0,
+          "solver_selected": [],
+          "accepted": [],
+          "ambiguous": [],
+          "exclusion_gaps": {}
+        },
+        "events": [],
+        "links": [],
+        "parents": [],
+        "children": [],
+        "parameters": {
+          "gate": 0.0390625,
+          "coverage": 0.5,
+          "exclusive_fraction": 0.1,
+          "distance_weight": 0.25,
+          "max_partners": 5,
+          "normal_angle": 60.0,
+          "tie_tolerance": 1e-08,
+          "periodic_box": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "higher_arity_audit": []
+      },
+      "native_summary": {
+        "qualified_candidates": 0,
+        "accepted_events": 0,
+        "accepted_kinds": {
+          "continuation": 0,
+          "combination": 0,
+          "separation": 0
+        },
+        "ambiguous_candidates": 0,
+        "rejected_qualified_candidates": 0,
+        "unmatched_parents": 0,
+        "unmatched_children": 0
+      },
+      "periodic_summary": {
+        "qualified_candidates": 0,
+        "accepted_events": 0,
+        "accepted_kinds": {
+          "continuation": 0,
+          "combination": 0,
+          "separation": 0
+        },
+        "ambiguous_candidates": 0,
+        "rejected_qualified_candidates": 0,
+        "unmatched_parents": 0,
+        "unmatched_children": 0
+      },
+      "translations": [],
+      "independent_point_support": null,
+      "passed": true
+    }
+  ],
+  "shared_events": {
+    "native": [],
+    "periodic": []
+  },
+  "shared_meaning": "Accepted at both fixed distance gates, not independent physical truth.",
+  "passed": true
+}

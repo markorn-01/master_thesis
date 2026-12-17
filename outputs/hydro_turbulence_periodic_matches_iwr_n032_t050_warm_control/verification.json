@@ -1,0 +1,1508 @@
+{
+  "passed": true,
+  "events": 21,
+  "adjacent_intervals": 20,
+  "matcher": "existing maximum-five adjacent-event candidate/optimization model",
+  "spatial_partitions": "same validated periodic partitions for both temporal-distance modes",
+  "gates_physical": [
+    0.0234375,
+    0.0390625
+  ],
+  "gates_reference_cells": [
+    1.5,
+    2.5
+  ],
+  "gates_native_cells": [
+    0.75,
+    1.25
+  ],
+  "acceptance": {
+    "coverage": 0.5,
+    "exclusive_fraction": 0.1,
+    "distance_weight": 0.25,
+    "normal_angle": 60.0,
+    "max_partners": 5,
+    "tie_tolerance": 1e-08
+  },
+  "review_child_events": [
+    5,
+    10,
+    17,
+    20
+  ],
+  "requested_review_child_events": [
+    5,
+    10,
+    20
+  ],
+  "changed_decision_child_events": [
+    17
+  ],
+  "translation_checks": 35,
+  "independent_support_checks": 7,
+  "intervals": [
+    {
+      "parent_event": 0,
+      "child_event": 1,
+      "parent_time": 0.0,
+      "child_time": 0.02500000037252903,
+      "passed": true,
+      "shared_native_events": 0,
+      "shared_periodic_events": 0,
+      "gates": [
+        {
+          "gate_physical": 0.0234375,
+          "native": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          },
+          "periodic": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          }
+        },
+        {
+          "gate_physical": 0.0390625,
+          "native": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          },
+          "periodic": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          }
+        }
+      ]
+    },
+    {
+      "parent_event": 1,
+      "child_event": 2,
+      "parent_time": 0.02500000037252903,
+      "child_time": 0.05000000074505806,
+      "passed": true,
+      "shared_native_events": 0,
+      "shared_periodic_events": 0,
+      "gates": [
+        {
+          "gate_physical": 0.0234375,
+          "native": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          },
+          "periodic": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          }
+        },
+        {
+          "gate_physical": 0.0390625,
+          "native": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          },
+          "periodic": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          }
+        }
+      ]
+    },
+    {
+      "parent_event": 2,
+      "child_event": 3,
+      "parent_time": 0.05000000074505806,
+      "child_time": 0.07500000298023224,
+      "passed": true,
+      "shared_native_events": 0,
+      "shared_periodic_events": 0,
+      "gates": [
+        {
+          "gate_physical": 0.0234375,
+          "native": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          },
+          "periodic": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          }
+        },
+        {
+          "gate_physical": 0.0390625,
+          "native": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          },
+          "periodic": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          }
+        }
+      ]
+    },
+    {
+      "parent_event": 3,
+      "child_event": 4,
+      "parent_time": 0.07500000298023224,
+      "child_time": 0.10000000149011612,
+      "passed": true,
+      "shared_native_events": 0,
+      "shared_periodic_events": 0,
+      "gates": [
+        {
+          "gate_physical": 0.0234375,
+          "native": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 5
+          },
+          "periodic": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 5
+          }
+        },
+        {
+          "gate_physical": 0.0390625,
+          "native": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 5
+          },
+          "periodic": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 5
+          }
+        }
+      ]
+    },
+    {
+      "parent_event": 4,
+      "child_event": 5,
+      "parent_time": 0.10000000149011612,
+      "child_time": 0.125,
+      "passed": true,
+      "shared_native_events": 0,
+      "shared_periodic_events": 0,
+      "gates": [
+        {
+          "gate_physical": 0.0234375,
+          "native": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 5,
+            "unmatched_children": 5
+          },
+          "periodic": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 5,
+            "unmatched_children": 5
+          }
+        },
+        {
+          "gate_physical": 0.0390625,
+          "native": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 5,
+            "unmatched_children": 5
+          },
+          "periodic": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 5,
+            "unmatched_children": 5
+          }
+        }
+      ]
+    },
+    {
+      "parent_event": 5,
+      "child_event": 6,
+      "parent_time": 0.125,
+      "child_time": 0.15000000596046448,
+      "passed": true,
+      "shared_native_events": 0,
+      "shared_periodic_events": 0,
+      "gates": [
+        {
+          "gate_physical": 0.0234375,
+          "native": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 5,
+            "unmatched_children": 1
+          },
+          "periodic": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 5,
+            "unmatched_children": 1
+          }
+        },
+        {
+          "gate_physical": 0.0390625,
+          "native": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 4,
+            "unmatched_children": 0
+          },
+          "periodic": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 4,
+            "unmatched_children": 0
+          }
+        }
+      ]
+    },
+    {
+      "parent_event": 6,
+      "child_event": 7,
+      "parent_time": 0.15000000596046448,
+      "child_time": 0.17499999701976776,
+      "passed": true,
+      "shared_native_events": 0,
+      "shared_periodic_events": 0,
+      "gates": [
+        {
+          "gate_physical": 0.0234375,
+          "native": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 1,
+            "unmatched_children": 1
+          },
+          "periodic": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 1,
+            "unmatched_children": 1
+          }
+        },
+        {
+          "gate_physical": 0.0390625,
+          "native": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          },
+          "periodic": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          }
+        }
+      ]
+    },
+    {
+      "parent_event": 7,
+      "child_event": 8,
+      "parent_time": 0.17499999701976776,
+      "child_time": 0.20000000298023224,
+      "passed": true,
+      "shared_native_events": 1,
+      "shared_periodic_events": 1,
+      "gates": [
+        {
+          "gate_physical": 0.0234375,
+          "native": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          },
+          "periodic": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          }
+        },
+        {
+          "gate_physical": 0.0390625,
+          "native": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          },
+          "periodic": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          }
+        }
+      ]
+    },
+    {
+      "parent_event": 8,
+      "child_event": 9,
+      "parent_time": 0.20000000298023224,
+      "child_time": 0.22499999403953552,
+      "passed": true,
+      "shared_native_events": 1,
+      "shared_periodic_events": 1,
+      "gates": [
+        {
+          "gate_physical": 0.0234375,
+          "native": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          },
+          "periodic": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          }
+        },
+        {
+          "gate_physical": 0.0390625,
+          "native": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          },
+          "periodic": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          }
+        }
+      ]
+    },
+    {
+      "parent_event": 9,
+      "child_event": 10,
+      "parent_time": 0.22499999403953552,
+      "child_time": 0.25,
+      "passed": true,
+      "shared_native_events": 0,
+      "shared_periodic_events": 0,
+      "gates": [
+        {
+          "gate_physical": 0.0234375,
+          "native": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 1,
+            "unmatched_children": 1
+          },
+          "periodic": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 1,
+            "unmatched_children": 1
+          }
+        },
+        {
+          "gate_physical": 0.0390625,
+          "native": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          },
+          "periodic": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          }
+        }
+      ]
+    },
+    {
+      "parent_event": 10,
+      "child_event": 11,
+      "parent_time": 0.25,
+      "child_time": 0.2750000059604645,
+      "passed": true,
+      "shared_native_events": 0,
+      "shared_periodic_events": 0,
+      "gates": [
+        {
+          "gate_physical": 0.0234375,
+          "native": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 1,
+            "unmatched_children": 1
+          },
+          "periodic": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 1,
+            "unmatched_children": 1
+          }
+        },
+        {
+          "gate_physical": 0.0390625,
+          "native": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          },
+          "periodic": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          }
+        }
+      ]
+    },
+    {
+      "parent_event": 11,
+      "child_event": 12,
+      "parent_time": 0.2750000059604645,
+      "child_time": 0.30000001192092896,
+      "passed": true,
+      "shared_native_events": 1,
+      "shared_periodic_events": 1,
+      "gates": [
+        {
+          "gate_physical": 0.0234375,
+          "native": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          },
+          "periodic": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          }
+        },
+        {
+          "gate_physical": 0.0390625,
+          "native": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          },
+          "periodic": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          }
+        }
+      ]
+    },
+    {
+      "parent_event": 12,
+      "child_event": 13,
+      "parent_time": 0.30000001192092896,
+      "child_time": 0.32499998807907104,
+      "passed": true,
+      "shared_native_events": 0,
+      "shared_periodic_events": 0,
+      "gates": [
+        {
+          "gate_physical": 0.0234375,
+          "native": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 1,
+            "unmatched_children": 1
+          },
+          "periodic": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 1,
+            "unmatched_children": 1
+          }
+        },
+        {
+          "gate_physical": 0.0390625,
+          "native": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          },
+          "periodic": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 0
+          }
+        }
+      ]
+    },
+    {
+      "parent_event": 13,
+      "child_event": 14,
+      "parent_time": 0.32499998807907104,
+      "child_time": 0.3499999940395355,
+      "passed": true,
+      "shared_native_events": 0,
+      "shared_periodic_events": 0,
+      "gates": [
+        {
+          "gate_physical": 0.0234375,
+          "native": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 1,
+            "unmatched_children": 3
+          },
+          "periodic": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 1,
+            "unmatched_children": 3
+          }
+        },
+        {
+          "gate_physical": 0.0390625,
+          "native": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 2
+          },
+          "periodic": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 2
+          }
+        }
+      ]
+    },
+    {
+      "parent_event": 14,
+      "child_event": 15,
+      "parent_time": 0.3499999940395355,
+      "child_time": 0.375,
+      "passed": true,
+      "shared_native_events": 1,
+      "shared_periodic_events": 1,
+      "gates": [
+        {
+          "gate_physical": 0.0234375,
+          "native": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 2,
+            "unmatched_children": 1
+          },
+          "periodic": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 2,
+            "unmatched_children": 1
+          }
+        },
+        {
+          "gate_physical": 0.0390625,
+          "native": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 2,
+            "unmatched_children": 1
+          },
+          "periodic": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 2,
+            "unmatched_children": 1
+          }
+        }
+      ]
+    },
+    {
+      "parent_event": 15,
+      "child_event": 16,
+      "parent_time": 0.375,
+      "child_time": 0.4000000059604645,
+      "passed": true,
+      "shared_native_events": 0,
+      "shared_periodic_events": 0,
+      "gates": [
+        {
+          "gate_physical": 0.0234375,
+          "native": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 2,
+            "unmatched_children": 2
+          },
+          "periodic": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 2,
+            "unmatched_children": 2
+          }
+        },
+        {
+          "gate_physical": 0.0390625,
+          "native": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 1,
+            "unmatched_children": 1
+          },
+          "periodic": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 1,
+            "unmatched_children": 1
+          }
+        }
+      ]
+    },
+    {
+      "parent_event": 16,
+      "child_event": 17,
+      "parent_time": 0.4000000059604645,
+      "child_time": 0.42500001192092896,
+      "passed": true,
+      "shared_native_events": 0,
+      "shared_periodic_events": 0,
+      "gates": [
+        {
+          "gate_physical": 0.0234375,
+          "native": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 2,
+            "unmatched_children": 3
+          },
+          "periodic": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 2,
+            "unmatched_children": 3
+          }
+        },
+        {
+          "gate_physical": 0.0390625,
+          "native": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 1,
+            "unmatched_children": 2
+          },
+          "periodic": {
+            "qualified_candidates": 2,
+            "accepted_events": 2,
+            "accepted_kinds": {
+              "continuation": 2,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 1
+          }
+        }
+      ]
+    },
+    {
+      "parent_event": 17,
+      "child_event": 18,
+      "parent_time": 0.42500001192092896,
+      "child_time": 0.44999998807907104,
+      "passed": true,
+      "shared_native_events": 0,
+      "shared_periodic_events": 0,
+      "gates": [
+        {
+          "gate_physical": 0.0234375,
+          "native": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 3,
+            "unmatched_children": 1
+          },
+          "periodic": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 3,
+            "unmatched_children": 1
+          }
+        },
+        {
+          "gate_physical": 0.0390625,
+          "native": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 2,
+            "unmatched_children": 0
+          },
+          "periodic": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 2,
+            "unmatched_children": 0
+          }
+        }
+      ]
+    },
+    {
+      "parent_event": 18,
+      "child_event": 19,
+      "parent_time": 0.44999998807907104,
+      "child_time": 0.4749999940395355,
+      "passed": true,
+      "shared_native_events": 0,
+      "shared_periodic_events": 0,
+      "gates": [
+        {
+          "gate_physical": 0.0234375,
+          "native": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 1,
+            "unmatched_children": 3
+          },
+          "periodic": {
+            "qualified_candidates": 0,
+            "accepted_events": 0,
+            "accepted_kinds": {
+              "continuation": 0,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 1,
+            "unmatched_children": 3
+          }
+        },
+        {
+          "gate_physical": 0.0390625,
+          "native": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 2
+          },
+          "periodic": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 0,
+            "unmatched_children": 2
+          }
+        }
+      ]
+    },
+    {
+      "parent_event": 19,
+      "child_event": 20,
+      "parent_time": 0.4749999940395355,
+      "child_time": 0.5,
+      "passed": true,
+      "shared_native_events": 1,
+      "shared_periodic_events": 1,
+      "gates": [
+        {
+          "gate_physical": 0.0234375,
+          "native": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 2,
+            "unmatched_children": 3
+          },
+          "periodic": {
+            "qualified_candidates": 1,
+            "accepted_events": 1,
+            "accepted_kinds": {
+              "continuation": 1,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 2,
+            "unmatched_children": 3
+          }
+        },
+        {
+          "gate_physical": 0.0390625,
+          "native": {
+            "qualified_candidates": 2,
+            "accepted_events": 2,
+            "accepted_kinds": {
+              "continuation": 2,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 1,
+            "unmatched_children": 2
+          },
+          "periodic": {
+            "qualified_candidates": 2,
+            "accepted_events": 2,
+            "accepted_kinds": {
+              "continuation": 2,
+              "combination": 0,
+              "separation": 0
+            },
+            "ambiguous_candidates": 0,
+            "rejected_qualified_candidates": 0,
+            "unmatched_parents": 1,
+            "unmatched_children": 2
+          }
+        }
+      ]
+    }
+  ],
+  "input_sha256": {
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/online/surfaces_0000.npz": "06cef44e52bac42d342514609f38bd41bb4ed96f0c73e1bee221faee66b66717",
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/online/surfaces_0001.npz": "f8d9891790e5e86f7218c10dfeeb085f1626e9a8cd312d6b51e8beab3f63acb2",
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/online/surfaces_0002.npz": "1b1d370e004099bf8122fa5323c0f764d9b776b81a88e9a0d7c2a87318338854",
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/online/surfaces_0003.npz": "514af7cf95c6cc2154442ff8cfa134aa64e31b2d74b8d29a357ed9e1f85f30c6",
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/online/surfaces_0004.npz": "ccef9c9ad0ffd2083b5956976385ff424f189f6d19cf49013dbc899616bd98d4",
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/online/surfaces_0005.npz": "96f4a975e50077bc7fb9fe3c565d2456056aa123f8fdc957c27f469af94b10b1",
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/online/surfaces_0006.npz": "2275120fdc0126f6419960ae912fe4f46ff91f7af3d293c1040b7a805993cd06",
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/online/surfaces_0007.npz": "2b920ccae969ed004076cd386fd6e59a46402f7fa3ffa1a65e45919a1966106b",
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/online/surfaces_0008.npz": "f09dceb5efd98743664584ea8c0981a025209efc1af2f2877f5ecb5cf4e35a50",
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/online/surfaces_0009.npz": "dc67e9faf9bda1f831c5c3eafd33dee88bfa97fc43e8cc564eb396e457cb4f10",
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/online/surfaces_0010.npz": "56068756d23608661bbbd368b2c1e0cab5d1957ea21c101843b03ee18b180692",
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/online/surfaces_0011.npz": "eed7deed4240df0b77213954c9741faed4f0adcb18d6ae4fdc8b99ebf119576e",
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/online/surfaces_0012.npz": "9ed40b1a4296b145a69ce8f0892eec3f29e69617b6375d2f1c3e3ddba653885f",
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/online/surfaces_0013.npz": "8360cc50cfbcb411015c118241b8be053536da127e88f3afbf13af32bbb775d0",
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/online/surfaces_0014.npz": "7ab12e1f9ceb4b73dc19c05bd6c5e53e82447bcddc07f890e260baefc4e676de",
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/online/surfaces_0015.npz": "dd4990a8ec4d741e91e621620b9dee0dab07a6e2d24cd86231649246653057be",
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/online/surfaces_0016.npz": "e8b1c5b468d1ddba675544239e185773ad8b77a06d5a53adf59f100bb3b5068f",
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/online/surfaces_0017.npz": "d24e1dc33f6d80083f58f7cdeb84790cc2dbb0148de804d38f8ebbc1a4d8ab38",
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/online/surfaces_0018.npz": "ca2275e60ca1610a288b7f4d394f1890878b1a4ee06ee20d31ef52378759077e",
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/online/surfaces_0019.npz": "d3e69e77b30082598763b05aedf9e88ed17e3b2801ff3eea4def7ee5530dd6f0",
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/online/surfaces_0020.npz": "ccd2403fc410d6245efa4e195f516b9ff16394930aebb8790ae6095297d76482",
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/metadata.json": "0adf41e5125ec024cb504b7a6d89c1c456a303a4623485f472a976b6a8991072",
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/online/flow_history.csv": "bb18a1512939112d8b920be4ae93538cb66c8127306f4e095a4e1730882c313c",
+    "outputs/hydro_turbulence_evolution_iwr_compgpu1_n032_t050_warm_control/online/history.csv": "36189aa064382f29fc320f561f9e19d0fceba5c2151f75caf323da4636adffde",
+    "outputs/hydro_turbulence_periodic_groups_iwr_n032_t050_warm_control/verification.json": "74f32cc21366bee2d6f19aa6ecb031963003169998df512dc6c97046669920fe",
+    "outputs/hydro_turbulence_periodic_groups_iwr_n032_t050_warm_control/periodic_groups_0000.npz": "73b1ec7122841e1527cc7f9484665d6ddef1be48482c01ac2a018ebfdc479522",
+    "outputs/hydro_turbulence_periodic_groups_iwr_n032_t050_warm_control/periodic_groups_0014.npz": "5e333ac339fb6c0e570e8746f9559408ef666f1133263bd27800da5e8f4c1b81",
+    "outputs/hydro_turbulence_periodic_groups_iwr_n032_t050_warm_control/periodic_groups_0015.npz": "fccbe6864354401d6b56465c6ca40db3f6108a9ec4faf35ad91dabd70fadaa8e",
+    "outputs/hydro_turbulence_periodic_groups_iwr_n032_t050_warm_control/periodic_groups_0001.npz": "2b9b2fc115b5bc0c432fd071619d7d44943b634cac385a0943769749bea20d3c",
+    "outputs/hydro_turbulence_periodic_groups_iwr_n032_t050_warm_control/periodic_groups_0017.npz": "8669759c21c51baac1be4983f334676a8f831382715d5db0124deadc171ac000",
+    "outputs/hydro_turbulence_periodic_groups_iwr_n032_t050_warm_control/periodic_groups_0003.npz": "357a412ddff0a89863d9973d2cb3c46fe684c5cbdaba0aaaba774558a7145abc",
+    "outputs/hydro_turbulence_periodic_groups_iwr_n032_t050_warm_control/periodic_groups_0002.npz": "803112357fc824bb2cd1f7516888a08e796f53c114995e9955a11a47ea6c0537",
+    "outputs/hydro_turbulence_periodic_groups_iwr_n032_t050_warm_control/periodic_groups_0016.npz": "c68fa543ffd64f28ae4c665b5ae140d107f079ca7dd98b5ff15ae592974b827d",
+    "outputs/hydro_turbulence_periodic_groups_iwr_n032_t050_warm_control/periodic_groups_0012.npz": "70c7c90e4e75c382335d2c192369aca01f6142300429bca53e980a78182db7b7",
+    "outputs/hydro_turbulence_periodic_groups_iwr_n032_t050_warm_control/periodic_groups_0006.npz": "fa65abc3acde151a352d6e7226c4dfdce4931ffdf96b4d3d4c92409123cfc4df",
+    "outputs/hydro_turbulence_periodic_groups_iwr_n032_t050_warm_control/periodic_groups_0007.npz": "83bf6773780343e3f0ad78bf057ff7340dfa49b9b3dd52daa3c42b39dc4b4222",
+    "outputs/hydro_turbulence_periodic_groups_iwr_n032_t050_warm_control/periodic_groups_0013.npz": "96707c2b74a1640b154ef2b7a72fc5166fa6547dbad94c80dec456238a06795e",
+    "outputs/hydro_turbulence_periodic_groups_iwr_n032_t050_warm_control/periodic_groups_0005.npz": "bbfb79bc6d6a26f7be12ed203da74d0d4c53ed49f0413574e8285d4b7efb36af",
+    "outputs/hydro_turbulence_periodic_groups_iwr_n032_t050_warm_control/periodic_groups_0011.npz": "46b385426dfdacdd23c531ff2076a756e710b472f5956255baf67ae4592cb983",
+    "outputs/hydro_turbulence_periodic_groups_iwr_n032_t050_warm_control/periodic_groups_0010.npz": "f107ee11235595a799a7b88ea4a4d9587609d16c72238793ebf7af70e7293275",
+    "outputs/hydro_turbulence_periodic_groups_iwr_n032_t050_warm_control/periodic_groups_0004.npz": "d88d984df276cf0ac4b08e533e3a0b4a6de051d665fd897eebc9929630f14e63",
+    "outputs/hydro_turbulence_periodic_groups_iwr_n032_t050_warm_control/periodic_groups_0009.npz": "3885fa1a1ae1c4f9b000aa25d8fc08177b2f14dc037f28a7c47760f6378cd242",
+    "outputs/hydro_turbulence_periodic_groups_iwr_n032_t050_warm_control/periodic_groups_0008.npz": "a5f493c9b9c01d5cb8d44509bdc46cbe0d92f53271863930eb28995cd3dc015e",
+    "outputs/hydro_turbulence_periodic_groups_iwr_n032_t050_warm_control/periodic_groups_0020.npz": "34ce26260f3e5c5c3d998461d3219508c07d70b960607e97afaf6e72774e332c",
+    "outputs/hydro_turbulence_periodic_groups_iwr_n032_t050_warm_control/periodic_groups_0018.npz": "22a4830653c740e3325a59b40adc7b3731796cf65aa739c2ffbf2d1d251d86d2",
+    "outputs/hydro_turbulence_periodic_groups_iwr_n032_t050_warm_control/periodic_groups_0019.npz": "b2e04261c8b14eb8466250715d64797a471769bd9911ab84c3e6756d70fe7c7b"
+  },
+  "source_sha256": {
+    "/Users/minhn/Documents/Heidelberg University/fifth_semester/Thesis/master_thesis/experiments/turbulence/match_periodic.py": "fa2a22002e4fedc8eafb7c8bd7e7f37c09c0b25d46ce58d42253cb89dd1ffb1a",
+    "experiments/astrolink/event_tracking.py": "d17a9482a83b4a0b91ca36a3a43d78d4e94730af61f22903d659af35a09d168a",
+    "experiments/astrolink/expanded_event_tracking.py": "f9809aaf517ce43e244745be5ef6b799bb40b7acf98d72fb216771cf0ededcad",
+    "experiments/astrolink/periodic_geometry.py": "d9f552c44dfca91bba835bbadacc7f2aeb869869325beba4e0d79cab0b6caa4e",
+    "experiments/astrolink/surface_history.py": "3a4556dcdce09ba7bcbe02b0c524ff8f8d865cec3ef8fc6a6b8a68ec57ee592e",
+    "experiments/turbulence/animate_groups.py": "4e76060ba25ae056d8e389d8951524fcd4fd4df260ffba98914bf03802c2b4c2",
+    "experiments/turbulence/animate_spatial.py": "092c0a4d0a729a0331866fc860783644fdc70249a080d45be3031a238db2d6c4"
+  },
+  "interval_sha256": {
+    "interval_0001.json": "bcfd270ddfead68ec7b502d4de8ef4b62e4f16fc04654344aebdcd08e6e2c9ea",
+    "interval_0017.json": "0ab825cb8fd8576843a72669a4c341b5680bba267303a257966cc19870c58733",
+    "interval_0016.json": "5f1ad7f6c20682d1815a53279d2e082c19ee7f7e6bc73c5f73dae48129c637a6",
+    "interval_0020.json": "ee9f4581eeeea7839776e974351ce86df4242a19bd64f68c5d8baacff006ed33",
+    "interval_0007.json": "55e0deec17a16aa7f0e22095dcd1e7925ac32cd21b9f673c0beea39b0d015d4d",
+    "interval_0011.json": "e32165defc22167b0be034cf983b7d00609cf3d5c4f25736246de211ae9c832e",
+    "interval_0010.json": "905bb6fce83f515eef2b3095f6243364ad697fc82327977c699aad30ed6de0c6",
+    "interval_0006.json": "536d6e44793a74cef0761b23945dac9699d00e6fdef12e20d09719eaf88f28cf",
+    "interval_0013.json": "b0ea4389e6af533ffe7c41874e7dc3c705316682d009b67baf66168020e73be6",
+    "interval_0005.json": "699ef027bf6c5393d66a169a91339d2fccca32f18a82a8f725338123dae5357c",
+    "interval_0009.json": "f02c383c22ceaea9e757bd50d3bd366bacf7e07b65ddb9369892c9d5a79990fd",
+    "interval_0008.json": "e5e813eb01c24e3670e2e6019f79417d3f41e9ff16af1aed282c1c316678b343",
+    "interval_0004.json": "5d2343c1660dd2410494bbabac4ca25fc04c10e73d8feddddff47f8a925c43b0",
+    "interval_0012.json": "173c1fa633625398ed00eb6d3aeb89660aa409555cb5b0a03ec00ed4c8fb7dfe",
+    "interval_0019.json": "c4a4cb53e466c97ab3b7edc776c2a2e19d21bc5d864323ee333e3469617fa7ac",
+    "interval_0015.json": "91afc07b3018d372d89c0ed13b01974a3ce358b9381c5e62b65a1c3e4e8f13d4",
+    "interval_0003.json": "0d65489c58514eb88afa71976f838d914333d8bb981c04ebaa98e41e34d36184",
+    "interval_0002.json": "87c95ae807a6ae505f19a1a3ce9739b4bf0bc908648debff8ca50545e7183f95",
+    "interval_0014.json": "27370cea0a005c2c1fccc2e2f7fa70e4f78492d94ed5b5342e7d0b32358b69b5",
+    "interval_0018.json": "132655b8ca66eebf60054a74756e43d4bf4169397515c6271d49912f512058fb"
+  },
+  "persistent_segment_ids_assigned": false,
+  "delayed_support_enabled": false,
+  "physical_ancestry_established": false,
+  "scope": "Offline adjacent geometric associations on saved samples, with explicit ambiguity and gate sensitivity. No new hydro, online tracker, delayed motion model, periodic mesh or energy validation."
+}

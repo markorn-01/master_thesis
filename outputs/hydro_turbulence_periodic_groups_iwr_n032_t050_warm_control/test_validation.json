@@ -1,0 +1,17 @@
+{
+  "tests_passed": 27,
+  "modules": [
+    "tests.experiments.test_periodic_grouping",
+    "tests.experiments.test_shock_connectivity",
+    "tests.experiments.test_streaming_history",
+    "tests.experiments.test_surface_history"
+  ],
+  "translation_checks": 105,
+  "independent_edge_reference_events": [
+    4,
+    10,
+    20
+  ],
+  "all_input_source_and_partition_fingerprints_match": true,
+  "scope": "CPU grouping/legacy regression tests and saved-catalog analysis, not new GPU evolution or temporal tracking."
+}

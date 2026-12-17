@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "events": 21,
+  "adjacent_intervals": 20,
+  "periodic_shared_events": 5,
+  "periodic_larger_gate_only_events": 12,
+  "periodic_larger_gate_accepted_events": 17,
+  "ordinary_larger_gate_accepted_events": 16,
+  "periodic_larger_gate_tied_candidates": 0,
+  "periodic_larger_gate_rejected_qualified_candidates": 0,
+  "periodic_larger_gate_unmatched_child_observations": 19,
+  "reviewed_child_events": [
+    5,
+    10,
+    17,
+    20
+  ],
+  "persistent_ids_assigned": false,
+  "input_verification_sha256": "83f5895fd70f1715eadbf106bb969c678c8747d0dd597cd73651fc9a6d6df88a",
+  "source_sha256": "fbd779f5c077fe1385b897d2ae08230f4302cb7b8d032a24d91a3f15df164cfc",
+  "scope": "Review of checked adjacent geometric associations. No full tracking, physical identity or ancestry claim."
+}

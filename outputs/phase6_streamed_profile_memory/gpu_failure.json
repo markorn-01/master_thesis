@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-07",
+  "host": "compgpu3",
+  "physical_gpu_selected": 1,
+  "num_cells": 256,
+  "periodic_padded_shape": [
+    288,
+    288,
+    288
+  ],
+  "status": "failed",
+  "failure_stage": "initial shock analysis before host tracking",
+  "requested_allocation_bytes": 22621831640,
+  "sampled_peak_gpu_process_mib": 4288.0,
+  "sampled_gpu_query_errors": 0,
+  "scope": "Copied user-supplied log. Allocated sampled peak excludes the failed allocation; this is not a successful fit or timing benchmark."
+}

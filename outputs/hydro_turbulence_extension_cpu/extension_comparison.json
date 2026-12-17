@@ -1,0 +1,66 @@
+{
+  "cases": [
+    {
+      "case": "hydro_turbulence_evolution_cpu_n016_t050",
+      "status": "failed",
+      "num_cells": 16,
+      "initial_pressure": 0.05,
+      "cfl": 0.4,
+      "saved_online_events": 8,
+      "last_recorded_time": 0.17499999701976776,
+      "planned_t_end": 0.5,
+      "first_rejected_target": 0.20000000298023224,
+      "error": "Invalid flow summary.",
+      "archived_raw_directory": ".codex-build/turbulence_evolution_runs/hydro_turbulence_evolution_cpu_n016_t050"
+    },
+    {
+      "case": "hydro_turbulence_evolution_cpu_n032_t050",
+      "status": "failed",
+      "num_cells": 32,
+      "initial_pressure": 0.05,
+      "cfl": 0.4,
+      "saved_online_events": 10,
+      "last_recorded_time": 0.22499999403953552,
+      "planned_t_end": 0.5,
+      "first_rejected_target": 0.25,
+      "error": "Invalid flow summary.",
+      "archived_raw_directory": ".codex-build/turbulence_evolution_runs/hydro_turbulence_evolution_cpu_n032_t050"
+    },
+    {
+      "case": "hydro_turbulence_evolution_cpu_n032_t050_cfl020",
+      "status": "failed",
+      "num_cells": 32,
+      "initial_pressure": 0.05,
+      "cfl": 0.2,
+      "saved_online_events": 10,
+      "last_recorded_time": 0.22499999403953552,
+      "planned_t_end": 0.5,
+      "first_rejected_target": 0.25,
+      "error": "Invalid flow summary.",
+      "archived_raw_directory": ".codex-build/turbulence_evolution_runs/hydro_turbulence_evolution_cpu_n032_t050_cfl020"
+    },
+    {
+      "case": "hydro_turbulence_evolution_cpu_n032_t050_warm_control",
+      "status": "complete",
+      "num_cells": 32,
+      "initial_pressure": 0.5,
+      "cfl": 0.4,
+      "saved_online_events": 21,
+      "last_recorded_time": 0.5,
+      "planned_t_end": 0.5,
+      "first_rejected_target": null,
+      "error": null,
+      "archived_raw_directory": ".codex-build/turbulence_evolution_runs/hydro_turbulence_evolution_cpu_n032_t050_warm_control",
+      "equivalence_passed": true,
+      "compared_fields": 980,
+      "solver_steps": 409
+    }
+  ],
+  "conclusions": [
+    "The default cold 32 cubed setup becomes nonfinite before the t=0.25 output, also without shock analysis.",
+    "Halving the CFL factor does not remove that failure in this check.",
+    "A warmer initial-pressure control completes to t=0.5 and passes the original online/offline policy.",
+    "The warmer control is a changed physical initial condition, not a repair or validation of the cold setup."
+  ],
+  "scope": "CPU controls only. Recorded equivalence uses one shared hydro executable; full intermediate online states were not recorded. No stationary turbulence or performance claim."
+}

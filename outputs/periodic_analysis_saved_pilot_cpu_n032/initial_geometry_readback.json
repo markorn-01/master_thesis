@@ -1,0 +1,117 @@
+{
+  "input_state_path": "outputs/hydro_turbulence_step_trace_iwr_n032/validation_states/online/state_0004.npz",
+  "input_file_sha256": "74c64094993d7383a1f5aec4ea5085687bd5136cb11caf6eaa9717a205c715cf",
+  "input_gas_sha256": "d23b49f05aa7b6dccd5ff5e5e37e06e4ff7d1a1fd924ac452b8e809f5919f1e4",
+  "state_time": 0.10000000149011612,
+  "num_cells": 32,
+  "backend": "cpu",
+  "jax": "0.6.2",
+  "simulation_evolved": false,
+  "comparisons": {
+    "native": {
+      "surface_samples": 1382,
+      "outer_layer_surface_samples": 0,
+      "sampling_valid": 1382,
+      "mach_median": 1.7720677852630615
+    },
+    "periodic": {
+      "surface_samples": 1495,
+      "outer_layer_surface_samples": 137,
+      "sampling_valid": 1495,
+      "mach_median": 1.7957719564437866
+    }
+  },
+  "coordinate_checks": {
+    "positions": true,
+    "upstream_positions": true,
+    "downstream_positions": true
+  },
+  "geometry": {
+    "upstream_density": {
+      "shape_actual": [
+        1495
+      ],
+      "shape_reference": [
+        1495
+      ],
+      "dtype_actual": "float64",
+      "dtype_reference": "float32",
+      "policy": "rtol=1e-6, atol=1e-8",
+      "exact": false,
+      "passed": true,
+      "finite_pattern_matches": true,
+      "elements": 1495,
+      "mismatched_elements": 0,
+      "max_absolute_difference": 6.189141011914145e-07,
+      "max_relative_difference_nonzero_reference": 8.168053107006022e-07,
+      "max_strict_tolerance_ratio": 0.8060710962445339,
+      "max_absolute_difference_zero_reference": 0.0
+    },
+    "upstream_pressure": {
+      "shape_actual": [
+        1495
+      ],
+      "shape_reference": [
+        1495
+      ],
+      "dtype_actual": "float64",
+      "dtype_reference": "float32",
+      "policy": "rtol=1e-6, atol=1e-8",
+      "exact": false,
+      "passed": false,
+      "finite_pattern_matches": true,
+      "elements": 1495,
+      "mismatched_elements": 2,
+      "max_absolute_difference": 5.104452496101919e-08,
+      "max_relative_difference_nonzero_reference": 1.3638209663604017e-06,
+      "max_strict_tolerance_ratio": 1.0424454738936797,
+      "max_absolute_difference_zero_reference": 0.0
+    },
+    "downstream_density": {
+      "shape_actual": [
+        1495
+      ],
+      "shape_reference": [
+        1495
+      ],
+      "dtype_actual": "float64",
+      "dtype_reference": "float32",
+      "policy": "rtol=1e-6, atol=1e-8",
+      "exact": false,
+      "passed": false,
+      "finite_pattern_matches": true,
+      "elements": 1495,
+      "mismatched_elements": 2,
+      "max_absolute_difference": 2.210807747538013e-06,
+      "max_relative_difference_nonzero_reference": 1.0754596265226735e-06,
+      "max_strict_tolerance_ratio": 1.069678043220194,
+      "max_absolute_difference_zero_reference": 0.0
+    },
+    "downstream_pressure": {
+      "shape_actual": [
+        1495
+      ],
+      "shape_reference": [
+        1495
+      ],
+      "dtype_actual": "float64",
+      "dtype_reference": "float32",
+      "policy": "rtol=1e-6, atol=1e-8",
+      "exact": false,
+      "passed": false,
+      "finite_pattern_matches": true,
+      "elements": 1495,
+      "mismatched_elements": 8,
+      "max_absolute_difference": 3.728130413271913e-07,
+      "max_relative_difference_nonzero_reference": 1.7867011929157526e-06,
+      "max_strict_tolerance_ratio": 1.6780845166611835,
+      "max_absolute_difference_zero_reference": 0.0
+    }
+  },
+  "checks": {
+    "geometry_reconstruction_passes_original_tolerance": false,
+    "canonical_coordinates": true,
+    "all_selected_surface_samples_exported": true
+  },
+  "scope": "Same fixed saved gas state analyzed two ways; no new simulation, physical convergence or periodic tracking validation."
+}

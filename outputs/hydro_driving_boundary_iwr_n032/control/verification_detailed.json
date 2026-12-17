@@ -1,0 +1,5580 @@
+{
+  "summary": {
+    "passed": false,
+    "compared_fields": 235,
+    "saved_products_match": false,
+    "histogram_counts_exact": true,
+    "surface_catalogs_match": false,
+    "background_slices_match": false,
+    "flow_histories_match": true,
+    "scalar_histories_match": false,
+    "final_gas_state_matches": false,
+    "final_gas_state_exact": false,
+    "final_full_state_comparison_completed": true,
+    "intermediate_full_state_comparison_completed": false,
+    "physics_or_tolerances_changed": false,
+    "rtol": 1e-06,
+    "atol": 1e-08,
+    "scope": "Compact output and final full-state comparison; intermediate online full states are not captured."
+  },
+  "saved_products": {
+    "summary": {
+      "saved_products_pass_strict_policy": false,
+      "compared_fields": 235,
+      "structural_problems": 0,
+      "failed_fields": 23,
+      "histogram_and_discrete_fields_match": true,
+      "physics_or_tolerances_changed": false
+    },
+    "actual_side": "online",
+    "reference_side": "offline_reference",
+    "structural_problems": [],
+    "failed_comparisons": [
+      {
+        "product": "surfaces_0003.npz",
+        "field": "density_jump",
+        "category": "surfaces",
+        "shape_actual": [
+          7
+        ],
+        "shape_reference": [
+          7
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 7,
+        "mismatched_elements": 2,
+        "max_absolute_difference": 4.76837158203125e-06,
+        "max_relative_difference_nonzero_reference": 2.3159674374978287e-06,
+        "max_strict_tolerance_ratio": 2.30477330166833,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "downstream_positions",
+        "category": "surfaces",
+        "shape_actual": [
+          7,
+          3
+        ],
+        "shape_reference": [
+          7,
+          3
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 21,
+        "mismatched_elements": 7,
+        "max_absolute_difference": 1.0132789611816406e-06,
+        "max_relative_difference_nonzero_reference": 7.179480032493482e-06,
+        "max_strict_tolerance_ratio": 6.704443814997956,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "mach",
+        "category": "surfaces",
+        "shape_actual": [
+          7
+        ],
+        "shape_reference": [
+          7
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 7,
+        "mismatched_elements": 1,
+        "max_absolute_difference": 2.2649765014648438e-06,
+        "max_relative_difference_nonzero_reference": 1.326892643001839e-06,
+        "max_strict_tolerance_ratio": 1.319164572687311,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "normals",
+        "category": "surfaces",
+        "shape_actual": [
+          7,
+          3
+        ],
+        "shape_reference": [
+          7,
+          3
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 21,
+        "mismatched_elements": 19,
+        "max_absolute_difference": 1.455843448638916e-05,
+        "max_relative_difference_nonzero_reference": 0.0020054651233873577,
+        "max_strict_tolerance_ratio": 843.5085172565648,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "positions",
+        "category": "surfaces",
+        "shape_actual": [
+          7,
+          3
+        ],
+        "shape_reference": [
+          7,
+          3
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 21,
+        "mismatched_elements": 2,
+        "max_absolute_difference": 2.2351741790771484e-07,
+        "max_relative_difference_nonzero_reference": 1.5881761765950265e-06,
+        "max_strict_tolerance_ratio": 1.482816435122969,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "rho_downstream",
+        "category": "surfaces",
+        "shape_actual": [
+          7
+        ],
+        "shape_reference": [
+          7
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 7,
+        "mismatched_elements": 2,
+        "max_absolute_difference": 3.933906555175781e-06,
+        "max_relative_difference_nonzero_reference": 2.2699573619463523e-06,
+        "max_strict_tolerance_ratio": 2.256934315786781,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "thermalization_flux",
+        "category": "surfaces",
+        "shape_actual": [
+          7
+        ],
+        "shape_reference": [
+          7
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 7,
+        "mismatched_elements": 2,
+        "max_absolute_difference": 4.7497451305389404e-08,
+        "max_relative_difference_nonzero_reference": 1.1893322494085696e-05,
+        "max_strict_tolerance_ratio": 3.3942210580597125,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "upstream_positions",
+        "category": "surfaces",
+        "shape_actual": [
+          7,
+          3
+        ],
+        "shape_reference": [
+          7,
+          3
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 21,
+        "mismatched_elements": 7,
+        "max_absolute_difference": 1.0281801223754883e-06,
+        "max_relative_difference_nonzero_reference": 7.33813821861909e-06,
+        "max_strict_tolerance_ratio": 6.849302395176033,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "density_jump",
+        "category": "surfaces",
+        "shape_actual": [
+          1382
+        ],
+        "shape_reference": [
+          1382
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 1382,
+        "mismatched_elements": 420,
+        "max_absolute_difference": 0.0025725364685058594,
+        "max_relative_difference_nonzero_reference": 0.0014176330559970969,
+        "max_strict_tolerance_ratio": 1409.8637996568436,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "downstream_positions",
+        "category": "surfaces",
+        "shape_actual": [
+          1382,
+          3
+        ],
+        "shape_reference": [
+          1382,
+          3
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 4146,
+        "mismatched_elements": 728,
+        "max_absolute_difference": 0.007071375846862793,
+        "max_relative_difference_nonzero_reference": 0.013605816653483803,
+        "max_strict_tolerance_ratio": 13348.97316873721,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "mach",
+        "category": "surfaces",
+        "shape_actual": [
+          1382
+        ],
+        "shape_reference": [
+          1382
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 1382,
+        "mismatched_elements": 524,
+        "max_absolute_difference": 3.039836883544922e-05,
+        "max_relative_difference_nonzero_reference": 1.5960152443865484e-05,
+        "max_strict_tolerance_ratio": 15.876794006432808,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "normals",
+        "category": "surfaces",
+        "shape_actual": [
+          1382,
+          3
+        ],
+        "shape_reference": [
+          1382,
+          3
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 4146,
+        "mismatched_elements": 3547,
+        "max_absolute_difference": 4.32431697845459e-05,
+        "max_relative_difference_nonzero_reference": 0.023183209591236122,
+        "max_strict_tolerance_ratio": 905.3942649343112,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "positions",
+        "category": "surfaces",
+        "shape_actual": [
+          1382,
+          3
+        ],
+        "shape_reference": [
+          1382,
+          3
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 4146,
+        "mismatched_elements": 87,
+        "max_absolute_difference": 7.152557373046875e-07,
+        "max_relative_difference_nonzero_reference": 5.6422541050465055e-06,
+        "max_strict_tolerance_ratio": 4.626677558518292,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "rho_downstream",
+        "category": "surfaces",
+        "shape_actual": [
+          1382
+        ],
+        "shape_reference": [
+          1382
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 1382,
+        "mismatched_elements": 275,
+        "max_absolute_difference": 0.0019290447235107422,
+        "max_relative_difference_nonzero_reference": 0.0014176282803788753,
+        "max_strict_tolerance_ratio": 1407.286327843371,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "rho_upstream",
+        "category": "surfaces",
+        "shape_actual": [
+          1382
+        ],
+        "shape_reference": [
+          1382
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 1382,
+        "mismatched_elements": 323,
+        "max_absolute_difference": 9.000301361083984e-06,
+        "max_relative_difference_nonzero_reference": 9.757821216811938e-06,
+        "max_strict_tolerance_ratio": 9.653164879989017,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "thermalization_flux",
+        "category": "surfaces",
+        "shape_actual": [
+          1382
+        ],
+        "shape_reference": [
+          1382
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 1382,
+        "mismatched_elements": 718,
+        "max_absolute_difference": 5.932524800300598e-07,
+        "max_relative_difference_nonzero_reference": 9.126352996158766e-05,
+        "max_strict_tolerance_ratio": 35.95375181193081,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "upstream_positions",
+        "category": "surfaces",
+        "shape_actual": [
+          1382,
+          3
+        ],
+        "shape_reference": [
+          1382,
+          3
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 4146,
+        "mismatched_elements": 1201,
+        "max_absolute_difference": 4.0531158447265625e-06,
+        "max_relative_difference_nonzero_reference": 6.212092660787801e-05,
+        "max_strict_tolerance_ratio": 43.481494839155665,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0002.npz",
+        "field": "pressure",
+        "category": "slice",
+        "shape_actual": [
+          32,
+          32
+        ],
+        "shape_reference": [
+          32,
+          32
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 1024,
+        "mismatched_elements": 50,
+        "max_absolute_difference": 2.086162567138672e-07,
+        "max_relative_difference_nonzero_reference": 4.45985714440444e-06,
+        "max_strict_tolerance_ratio": 3.674345257395549,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0003.npz",
+        "field": "pressure",
+        "category": "slice",
+        "shape_actual": [
+          32,
+          32
+        ],
+        "shape_reference": [
+          32,
+          32
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 1024,
+        "mismatched_elements": 255,
+        "max_absolute_difference": 7.040798664093018e-07,
+        "max_relative_difference_nonzero_reference": 1.241203299972109e-05,
+        "max_strict_tolerance_ratio": 10.55187208869243,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0004.npz",
+        "field": "pressure",
+        "category": "slice",
+        "shape_actual": [
+          32,
+          32
+        ],
+        "shape_reference": [
+          32,
+          32
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 1024,
+        "mismatched_elements": 481,
+        "max_absolute_difference": 1.087784767150879e-06,
+        "max_relative_difference_nonzero_reference": 2.0185180895963438e-05,
+        "max_strict_tolerance_ratio": 16.152063943928084,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "density_jump_median",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 1,
+        "max_absolute_difference": 3.0994415283203125e-06,
+        "max_relative_difference_nonzero_reference": 1.4773740449131937e-06,
+        "max_strict_tolerance_ratio": 1.4703654283590606,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "density_jump_p84",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 1,
+        "max_absolute_difference": 1.1119842529438984e-05,
+        "max_relative_difference_nonzero_reference": 4.442622300466949e-06,
+        "max_strict_tolerance_ratio": 4.424943674717022,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "minimum_surface_boundary_clearance",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 1,
+        "max_absolute_difference": 5.960464477539063e-08,
+        "max_relative_difference_nonzero_reference": 1.864655821828407e-06,
+        "max_strict_tolerance_ratio": 1.4203251021895507,
+        "max_absolute_difference_zero_reference": 0.0
+      }
+    ],
+    "comparisons": [
+      {
+        "product": "surfaces_0000.npz",
+        "field": "catalog_kind",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "<U38",
+        "dtype_reference": "<U38",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "density_jump",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "density_jump_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "downstream_inside_any_source",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "downstream_inside_sources",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          0
+        ],
+        "shape_reference": [
+          0,
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "downstream_positions",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          3
+        ],
+        "shape_reference": [
+          0,
+          3
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "grid_indices",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          3
+        ],
+        "shape_reference": [
+          0,
+          3
+        ],
+        "dtype_actual": "int64",
+        "dtype_reference": "int64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "grid_shape",
+        "category": "surfaces",
+        "shape_actual": [
+          3
+        ],
+        "shape_reference": [
+          3
+        ],
+        "dtype_actual": "int32",
+        "dtype_reference": "int32",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 3
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "grid_spacing",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "injection_radius",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "mach",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "mach_estimator",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "<U13",
+        "dtype_reference": "<U13",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "mach_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "normals",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          3
+        ],
+        "shape_reference": [
+          0,
+          3
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "positions",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          3
+        ],
+        "shape_reference": [
+          0,
+          3
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "rho_downstream",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "rho_upstream",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "sample_positions_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "sampling_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "schema_version",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "int32",
+        "dtype_reference": "int32",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "selection",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "<U52",
+        "dtype_reference": "<U52",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "source_distances",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          0
+        ],
+        "shape_reference": [
+          0,
+          0
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "source_positions",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          3
+        ],
+        "shape_reference": [
+          0,
+          3
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "thermalization_flux",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "thermalization_flux_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "time",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "units",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "<U33",
+        "dtype_reference": "<U33",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "upstream_inside_any_source",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "upstream_inside_sources",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          0
+        ],
+        "shape_reference": [
+          0,
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0000.npz",
+        "field": "upstream_positions",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          3
+        ],
+        "shape_reference": [
+          0,
+          3
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "catalog_kind",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "<U38",
+        "dtype_reference": "<U38",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "density_jump",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "density_jump_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "downstream_inside_any_source",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "downstream_inside_sources",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          0
+        ],
+        "shape_reference": [
+          0,
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "downstream_positions",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          3
+        ],
+        "shape_reference": [
+          0,
+          3
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "grid_indices",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          3
+        ],
+        "shape_reference": [
+          0,
+          3
+        ],
+        "dtype_actual": "int64",
+        "dtype_reference": "int64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "grid_shape",
+        "category": "surfaces",
+        "shape_actual": [
+          3
+        ],
+        "shape_reference": [
+          3
+        ],
+        "dtype_actual": "int32",
+        "dtype_reference": "int32",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 3
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "grid_spacing",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "injection_radius",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "mach",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "mach_estimator",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "<U13",
+        "dtype_reference": "<U13",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "mach_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "normals",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          3
+        ],
+        "shape_reference": [
+          0,
+          3
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "positions",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          3
+        ],
+        "shape_reference": [
+          0,
+          3
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "rho_downstream",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "rho_upstream",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "sample_positions_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "sampling_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "schema_version",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "int32",
+        "dtype_reference": "int32",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "selection",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "<U52",
+        "dtype_reference": "<U52",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "source_distances",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          0
+        ],
+        "shape_reference": [
+          0,
+          0
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "source_positions",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          3
+        ],
+        "shape_reference": [
+          0,
+          3
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "thermalization_flux",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "thermalization_flux_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "time",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "units",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "<U33",
+        "dtype_reference": "<U33",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "upstream_inside_any_source",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "upstream_inside_sources",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          0
+        ],
+        "shape_reference": [
+          0,
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0001.npz",
+        "field": "upstream_positions",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          3
+        ],
+        "shape_reference": [
+          0,
+          3
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "catalog_kind",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "<U38",
+        "dtype_reference": "<U38",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "density_jump",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "density_jump_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "downstream_inside_any_source",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "downstream_inside_sources",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          0
+        ],
+        "shape_reference": [
+          0,
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "downstream_positions",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          3
+        ],
+        "shape_reference": [
+          0,
+          3
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "grid_indices",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          3
+        ],
+        "shape_reference": [
+          0,
+          3
+        ],
+        "dtype_actual": "int64",
+        "dtype_reference": "int64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "grid_shape",
+        "category": "surfaces",
+        "shape_actual": [
+          3
+        ],
+        "shape_reference": [
+          3
+        ],
+        "dtype_actual": "int32",
+        "dtype_reference": "int32",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 3
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "grid_spacing",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "injection_radius",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "mach",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "mach_estimator",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "<U13",
+        "dtype_reference": "<U13",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "mach_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "normals",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          3
+        ],
+        "shape_reference": [
+          0,
+          3
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "positions",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          3
+        ],
+        "shape_reference": [
+          0,
+          3
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "rho_downstream",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "rho_upstream",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "sample_positions_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "sampling_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "schema_version",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "int32",
+        "dtype_reference": "int32",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "selection",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "<U52",
+        "dtype_reference": "<U52",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "source_distances",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          0
+        ],
+        "shape_reference": [
+          0,
+          0
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "source_positions",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          3
+        ],
+        "shape_reference": [
+          0,
+          3
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "thermalization_flux",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "thermalization_flux_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "time",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "units",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "<U33",
+        "dtype_reference": "<U33",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "upstream_inside_any_source",
+        "category": "surfaces",
+        "shape_actual": [
+          0
+        ],
+        "shape_reference": [
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "upstream_inside_sources",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          0
+        ],
+        "shape_reference": [
+          0,
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0002.npz",
+        "field": "upstream_positions",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          3
+        ],
+        "shape_reference": [
+          0,
+          3
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "catalog_kind",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "<U38",
+        "dtype_reference": "<U38",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "density_jump",
+        "category": "surfaces",
+        "shape_actual": [
+          7
+        ],
+        "shape_reference": [
+          7
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 7,
+        "mismatched_elements": 2,
+        "max_absolute_difference": 4.76837158203125e-06,
+        "max_relative_difference_nonzero_reference": 2.3159674374978287e-06,
+        "max_strict_tolerance_ratio": 2.30477330166833,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "density_jump_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          7
+        ],
+        "shape_reference": [
+          7
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 7
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "downstream_inside_any_source",
+        "category": "surfaces",
+        "shape_actual": [
+          7
+        ],
+        "shape_reference": [
+          7
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 7
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "downstream_inside_sources",
+        "category": "surfaces",
+        "shape_actual": [
+          7,
+          0
+        ],
+        "shape_reference": [
+          7,
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "downstream_positions",
+        "category": "surfaces",
+        "shape_actual": [
+          7,
+          3
+        ],
+        "shape_reference": [
+          7,
+          3
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 21,
+        "mismatched_elements": 7,
+        "max_absolute_difference": 1.0132789611816406e-06,
+        "max_relative_difference_nonzero_reference": 7.179480032493482e-06,
+        "max_strict_tolerance_ratio": 6.704443814997956,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "grid_indices",
+        "category": "surfaces",
+        "shape_actual": [
+          7,
+          3
+        ],
+        "shape_reference": [
+          7,
+          3
+        ],
+        "dtype_actual": "int64",
+        "dtype_reference": "int64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 21
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "grid_shape",
+        "category": "surfaces",
+        "shape_actual": [
+          3
+        ],
+        "shape_reference": [
+          3
+        ],
+        "dtype_actual": "int32",
+        "dtype_reference": "int32",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 3
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "grid_spacing",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "injection_radius",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "mach",
+        "category": "surfaces",
+        "shape_actual": [
+          7
+        ],
+        "shape_reference": [
+          7
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 7,
+        "mismatched_elements": 1,
+        "max_absolute_difference": 2.2649765014648438e-06,
+        "max_relative_difference_nonzero_reference": 1.326892643001839e-06,
+        "max_strict_tolerance_ratio": 1.319164572687311,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "mach_estimator",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "<U13",
+        "dtype_reference": "<U13",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "mach_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          7
+        ],
+        "shape_reference": [
+          7
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 7
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "normals",
+        "category": "surfaces",
+        "shape_actual": [
+          7,
+          3
+        ],
+        "shape_reference": [
+          7,
+          3
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 21,
+        "mismatched_elements": 19,
+        "max_absolute_difference": 1.455843448638916e-05,
+        "max_relative_difference_nonzero_reference": 0.0020054651233873577,
+        "max_strict_tolerance_ratio": 843.5085172565648,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "positions",
+        "category": "surfaces",
+        "shape_actual": [
+          7,
+          3
+        ],
+        "shape_reference": [
+          7,
+          3
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 21,
+        "mismatched_elements": 2,
+        "max_absolute_difference": 2.2351741790771484e-07,
+        "max_relative_difference_nonzero_reference": 1.5881761765950265e-06,
+        "max_strict_tolerance_ratio": 1.482816435122969,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "rho_downstream",
+        "category": "surfaces",
+        "shape_actual": [
+          7
+        ],
+        "shape_reference": [
+          7
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 7,
+        "mismatched_elements": 2,
+        "max_absolute_difference": 3.933906555175781e-06,
+        "max_relative_difference_nonzero_reference": 2.2699573619463523e-06,
+        "max_strict_tolerance_ratio": 2.256934315786781,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "rho_upstream",
+        "category": "surfaces",
+        "shape_actual": [
+          7
+        ],
+        "shape_reference": [
+          7
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 7,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 3.5762786865234375e-07,
+        "max_relative_difference_nonzero_reference": 4.34705936648565e-07,
+        "max_strict_tolerance_ratio": 0.4294854300131531,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "sample_positions_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          7
+        ],
+        "shape_reference": [
+          7
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 7
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "sampling_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          7
+        ],
+        "shape_reference": [
+          7
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 7
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "schema_version",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "int32",
+        "dtype_reference": "int32",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "selection",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "<U52",
+        "dtype_reference": "<U52",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "source_distances",
+        "category": "surfaces",
+        "shape_actual": [
+          7,
+          0
+        ],
+        "shape_reference": [
+          7,
+          0
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "source_positions",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          3
+        ],
+        "shape_reference": [
+          0,
+          3
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "thermalization_flux",
+        "category": "surfaces",
+        "shape_actual": [
+          7
+        ],
+        "shape_reference": [
+          7
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 7,
+        "mismatched_elements": 2,
+        "max_absolute_difference": 4.7497451305389404e-08,
+        "max_relative_difference_nonzero_reference": 1.1893322494085696e-05,
+        "max_strict_tolerance_ratio": 3.3942210580597125,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "thermalization_flux_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          7
+        ],
+        "shape_reference": [
+          7
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 7
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "time",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "units",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "<U33",
+        "dtype_reference": "<U33",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "upstream_inside_any_source",
+        "category": "surfaces",
+        "shape_actual": [
+          7
+        ],
+        "shape_reference": [
+          7
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 7
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "upstream_inside_sources",
+        "category": "surfaces",
+        "shape_actual": [
+          7,
+          0
+        ],
+        "shape_reference": [
+          7,
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0003.npz",
+        "field": "upstream_positions",
+        "category": "surfaces",
+        "shape_actual": [
+          7,
+          3
+        ],
+        "shape_reference": [
+          7,
+          3
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 21,
+        "mismatched_elements": 7,
+        "max_absolute_difference": 1.0281801223754883e-06,
+        "max_relative_difference_nonzero_reference": 7.33813821861909e-06,
+        "max_strict_tolerance_ratio": 6.849302395176033,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "catalog_kind",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "<U38",
+        "dtype_reference": "<U38",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "density_jump",
+        "category": "surfaces",
+        "shape_actual": [
+          1382
+        ],
+        "shape_reference": [
+          1382
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 1382,
+        "mismatched_elements": 420,
+        "max_absolute_difference": 0.0025725364685058594,
+        "max_relative_difference_nonzero_reference": 0.0014176330559970969,
+        "max_strict_tolerance_ratio": 1409.8637996568436,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "density_jump_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          1382
+        ],
+        "shape_reference": [
+          1382
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1382
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "downstream_inside_any_source",
+        "category": "surfaces",
+        "shape_actual": [
+          1382
+        ],
+        "shape_reference": [
+          1382
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1382
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "downstream_inside_sources",
+        "category": "surfaces",
+        "shape_actual": [
+          1382,
+          0
+        ],
+        "shape_reference": [
+          1382,
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "downstream_positions",
+        "category": "surfaces",
+        "shape_actual": [
+          1382,
+          3
+        ],
+        "shape_reference": [
+          1382,
+          3
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 4146,
+        "mismatched_elements": 728,
+        "max_absolute_difference": 0.007071375846862793,
+        "max_relative_difference_nonzero_reference": 0.013605816653483803,
+        "max_strict_tolerance_ratio": 13348.97316873721,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "grid_indices",
+        "category": "surfaces",
+        "shape_actual": [
+          1382,
+          3
+        ],
+        "shape_reference": [
+          1382,
+          3
+        ],
+        "dtype_actual": "int64",
+        "dtype_reference": "int64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 4146
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "grid_shape",
+        "category": "surfaces",
+        "shape_actual": [
+          3
+        ],
+        "shape_reference": [
+          3
+        ],
+        "dtype_actual": "int32",
+        "dtype_reference": "int32",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 3
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "grid_spacing",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "injection_radius",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "mach",
+        "category": "surfaces",
+        "shape_actual": [
+          1382
+        ],
+        "shape_reference": [
+          1382
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 1382,
+        "mismatched_elements": 524,
+        "max_absolute_difference": 3.039836883544922e-05,
+        "max_relative_difference_nonzero_reference": 1.5960152443865484e-05,
+        "max_strict_tolerance_ratio": 15.876794006432808,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "mach_estimator",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "<U13",
+        "dtype_reference": "<U13",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "mach_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          1382
+        ],
+        "shape_reference": [
+          1382
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1382
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "normals",
+        "category": "surfaces",
+        "shape_actual": [
+          1382,
+          3
+        ],
+        "shape_reference": [
+          1382,
+          3
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 4146,
+        "mismatched_elements": 3547,
+        "max_absolute_difference": 4.32431697845459e-05,
+        "max_relative_difference_nonzero_reference": 0.023183209591236122,
+        "max_strict_tolerance_ratio": 905.3942649343112,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "positions",
+        "category": "surfaces",
+        "shape_actual": [
+          1382,
+          3
+        ],
+        "shape_reference": [
+          1382,
+          3
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 4146,
+        "mismatched_elements": 87,
+        "max_absolute_difference": 7.152557373046875e-07,
+        "max_relative_difference_nonzero_reference": 5.6422541050465055e-06,
+        "max_strict_tolerance_ratio": 4.626677558518292,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "rho_downstream",
+        "category": "surfaces",
+        "shape_actual": [
+          1382
+        ],
+        "shape_reference": [
+          1382
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 1382,
+        "mismatched_elements": 275,
+        "max_absolute_difference": 0.0019290447235107422,
+        "max_relative_difference_nonzero_reference": 0.0014176282803788753,
+        "max_strict_tolerance_ratio": 1407.286327843371,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "rho_upstream",
+        "category": "surfaces",
+        "shape_actual": [
+          1382
+        ],
+        "shape_reference": [
+          1382
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 1382,
+        "mismatched_elements": 323,
+        "max_absolute_difference": 9.000301361083984e-06,
+        "max_relative_difference_nonzero_reference": 9.757821216811938e-06,
+        "max_strict_tolerance_ratio": 9.653164879989017,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "sample_positions_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          1382
+        ],
+        "shape_reference": [
+          1382
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1382
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "sampling_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          1382
+        ],
+        "shape_reference": [
+          1382
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1382
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "schema_version",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "int32",
+        "dtype_reference": "int32",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "selection",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "<U52",
+        "dtype_reference": "<U52",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "source_distances",
+        "category": "surfaces",
+        "shape_actual": [
+          1382,
+          0
+        ],
+        "shape_reference": [
+          1382,
+          0
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "source_positions",
+        "category": "surfaces",
+        "shape_actual": [
+          0,
+          3
+        ],
+        "shape_reference": [
+          0,
+          3
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 0,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "thermalization_flux",
+        "category": "surfaces",
+        "shape_actual": [
+          1382
+        ],
+        "shape_reference": [
+          1382
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 1382,
+        "mismatched_elements": 718,
+        "max_absolute_difference": 5.932524800300598e-07,
+        "max_relative_difference_nonzero_reference": 9.126352996158766e-05,
+        "max_strict_tolerance_ratio": 35.95375181193081,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "thermalization_flux_valid",
+        "category": "surfaces",
+        "shape_actual": [
+          1382
+        ],
+        "shape_reference": [
+          1382
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1382
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "time",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "units",
+        "category": "surfaces",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "<U33",
+        "dtype_reference": "<U33",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "upstream_inside_any_source",
+        "category": "surfaces",
+        "shape_actual": [
+          1382
+        ],
+        "shape_reference": [
+          1382
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 1382
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "upstream_inside_sources",
+        "category": "surfaces",
+        "shape_actual": [
+          1382,
+          0
+        ],
+        "shape_reference": [
+          1382,
+          0
+        ],
+        "dtype_actual": "bool",
+        "dtype_reference": "bool",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 0
+      },
+      {
+        "product": "surfaces_0004.npz",
+        "field": "upstream_positions",
+        "category": "surfaces",
+        "shape_actual": [
+          1382,
+          3
+        ],
+        "shape_reference": [
+          1382,
+          3
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 4146,
+        "mismatched_elements": 1201,
+        "max_absolute_difference": 4.0531158447265625e-06,
+        "max_relative_difference_nonzero_reference": 6.212092660787801e-05,
+        "max_strict_tolerance_ratio": 43.481494839155665,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "histograms_0000.npz",
+        "field": "density_jump_counts",
+        "category": "histograms",
+        "shape_actual": [
+          64
+        ],
+        "shape_reference": [
+          64
+        ],
+        "dtype_actual": "int64",
+        "dtype_reference": "int64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 64
+      },
+      {
+        "product": "histograms_0000.npz",
+        "field": "density_jump_edges",
+        "category": "histograms",
+        "shape_actual": [
+          65
+        ],
+        "shape_reference": [
+          65
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 65,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "histograms_0000.npz",
+        "field": "mach_counts",
+        "category": "histograms",
+        "shape_actual": [
+          60
+        ],
+        "shape_reference": [
+          60
+        ],
+        "dtype_actual": "int64",
+        "dtype_reference": "int64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 60
+      },
+      {
+        "product": "histograms_0000.npz",
+        "field": "mach_edges",
+        "category": "histograms",
+        "shape_actual": [
+          61
+        ],
+        "shape_reference": [
+          61
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 61,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "histograms_0000.npz",
+        "field": "time",
+        "category": "histograms",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "histograms_0001.npz",
+        "field": "density_jump_counts",
+        "category": "histograms",
+        "shape_actual": [
+          64
+        ],
+        "shape_reference": [
+          64
+        ],
+        "dtype_actual": "int64",
+        "dtype_reference": "int64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 64
+      },
+      {
+        "product": "histograms_0001.npz",
+        "field": "density_jump_edges",
+        "category": "histograms",
+        "shape_actual": [
+          65
+        ],
+        "shape_reference": [
+          65
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 65,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "histograms_0001.npz",
+        "field": "mach_counts",
+        "category": "histograms",
+        "shape_actual": [
+          60
+        ],
+        "shape_reference": [
+          60
+        ],
+        "dtype_actual": "int64",
+        "dtype_reference": "int64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 60
+      },
+      {
+        "product": "histograms_0001.npz",
+        "field": "mach_edges",
+        "category": "histograms",
+        "shape_actual": [
+          61
+        ],
+        "shape_reference": [
+          61
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 61,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "histograms_0001.npz",
+        "field": "time",
+        "category": "histograms",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "histograms_0002.npz",
+        "field": "density_jump_counts",
+        "category": "histograms",
+        "shape_actual": [
+          64
+        ],
+        "shape_reference": [
+          64
+        ],
+        "dtype_actual": "int64",
+        "dtype_reference": "int64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 64
+      },
+      {
+        "product": "histograms_0002.npz",
+        "field": "density_jump_edges",
+        "category": "histograms",
+        "shape_actual": [
+          65
+        ],
+        "shape_reference": [
+          65
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 65,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "histograms_0002.npz",
+        "field": "mach_counts",
+        "category": "histograms",
+        "shape_actual": [
+          60
+        ],
+        "shape_reference": [
+          60
+        ],
+        "dtype_actual": "int64",
+        "dtype_reference": "int64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 60
+      },
+      {
+        "product": "histograms_0002.npz",
+        "field": "mach_edges",
+        "category": "histograms",
+        "shape_actual": [
+          61
+        ],
+        "shape_reference": [
+          61
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 61,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "histograms_0002.npz",
+        "field": "time",
+        "category": "histograms",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "histograms_0003.npz",
+        "field": "density_jump_counts",
+        "category": "histograms",
+        "shape_actual": [
+          64
+        ],
+        "shape_reference": [
+          64
+        ],
+        "dtype_actual": "int64",
+        "dtype_reference": "int64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 64
+      },
+      {
+        "product": "histograms_0003.npz",
+        "field": "density_jump_edges",
+        "category": "histograms",
+        "shape_actual": [
+          65
+        ],
+        "shape_reference": [
+          65
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 65,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "histograms_0003.npz",
+        "field": "mach_counts",
+        "category": "histograms",
+        "shape_actual": [
+          60
+        ],
+        "shape_reference": [
+          60
+        ],
+        "dtype_actual": "int64",
+        "dtype_reference": "int64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 60
+      },
+      {
+        "product": "histograms_0003.npz",
+        "field": "mach_edges",
+        "category": "histograms",
+        "shape_actual": [
+          61
+        ],
+        "shape_reference": [
+          61
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 61,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "histograms_0003.npz",
+        "field": "time",
+        "category": "histograms",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "histograms_0004.npz",
+        "field": "density_jump_counts",
+        "category": "histograms",
+        "shape_actual": [
+          64
+        ],
+        "shape_reference": [
+          64
+        ],
+        "dtype_actual": "int64",
+        "dtype_reference": "int64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 64
+      },
+      {
+        "product": "histograms_0004.npz",
+        "field": "density_jump_edges",
+        "category": "histograms",
+        "shape_actual": [
+          65
+        ],
+        "shape_reference": [
+          65
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 65,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "histograms_0004.npz",
+        "field": "mach_counts",
+        "category": "histograms",
+        "shape_actual": [
+          60
+        ],
+        "shape_reference": [
+          60
+        ],
+        "dtype_actual": "int64",
+        "dtype_reference": "int64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "mismatched_elements": 0,
+        "elements": 60
+      },
+      {
+        "product": "histograms_0004.npz",
+        "field": "mach_edges",
+        "category": "histograms",
+        "shape_actual": [
+          61
+        ],
+        "shape_reference": [
+          61
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 61,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "histograms_0004.npz",
+        "field": "time",
+        "category": "histograms",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "exact",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0000.npz",
+        "field": "density",
+        "category": "slice",
+        "shape_actual": [
+          32,
+          32
+        ],
+        "shape_reference": [
+          32,
+          32
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1024,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0000.npz",
+        "field": "grid_spacing",
+        "category": "slice",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0000.npz",
+        "field": "pressure",
+        "category": "slice",
+        "shape_actual": [
+          32,
+          32
+        ],
+        "shape_reference": [
+          32,
+          32
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1024,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0000.npz",
+        "field": "time",
+        "category": "slice",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0000.npz",
+        "field": "z_coordinate",
+        "category": "slice",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0001.npz",
+        "field": "density",
+        "category": "slice",
+        "shape_actual": [
+          32,
+          32
+        ],
+        "shape_reference": [
+          32,
+          32
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1024,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 1.1920928955078125e-07,
+        "max_relative_difference_nonzero_reference": 1.1761113899801896e-07,
+        "max_strict_tolerance_ratio": 0.11646213090332333,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0001.npz",
+        "field": "grid_spacing",
+        "category": "slice",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0001.npz",
+        "field": "pressure",
+        "category": "slice",
+        "shape_actual": [
+          32,
+          32
+        ],
+        "shape_reference": [
+          32,
+          32
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1024,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 2.2351741790771484e-08,
+        "max_relative_difference_nonzero_reference": 4.3951033860169494e-07,
+        "max_strict_tolerance_ratio": 0.3672889844715213,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0001.npz",
+        "field": "time",
+        "category": "slice",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0001.npz",
+        "field": "z_coordinate",
+        "category": "slice",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0002.npz",
+        "field": "density",
+        "category": "slice",
+        "shape_actual": [
+          32,
+          32
+        ],
+        "shape_reference": [
+          32,
+          32
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1024,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 3.5762786865234375e-07,
+        "max_relative_difference_nonzero_reference": 3.2477454962701265e-07,
+        "max_strict_tolerance_ratio": 0.32185170020327775,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0002.npz",
+        "field": "grid_spacing",
+        "category": "slice",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0002.npz",
+        "field": "pressure",
+        "category": "slice",
+        "shape_actual": [
+          32,
+          32
+        ],
+        "shape_reference": [
+          32,
+          32
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 1024,
+        "mismatched_elements": 50,
+        "max_absolute_difference": 2.086162567138672e-07,
+        "max_relative_difference_nonzero_reference": 4.45985714440444e-06,
+        "max_strict_tolerance_ratio": 3.674345257395549,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0002.npz",
+        "field": "time",
+        "category": "slice",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0002.npz",
+        "field": "z_coordinate",
+        "category": "slice",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0003.npz",
+        "field": "density",
+        "category": "slice",
+        "shape_actual": [
+          32,
+          32
+        ],
+        "shape_reference": [
+          32,
+          32
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1024,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 8.344650268554688e-07,
+        "max_relative_difference_nonzero_reference": 6.89460153684608e-07,
+        "max_strict_tolerance_ratio": 0.683810306847684,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0003.npz",
+        "field": "grid_spacing",
+        "category": "slice",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0003.npz",
+        "field": "pressure",
+        "category": "slice",
+        "shape_actual": [
+          32,
+          32
+        ],
+        "shape_reference": [
+          32,
+          32
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 1024,
+        "mismatched_elements": 255,
+        "max_absolute_difference": 7.040798664093018e-07,
+        "max_relative_difference_nonzero_reference": 1.241203299972109e-05,
+        "max_strict_tolerance_ratio": 10.55187208869243,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0003.npz",
+        "field": "time",
+        "category": "slice",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0003.npz",
+        "field": "z_coordinate",
+        "category": "slice",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0004.npz",
+        "field": "density",
+        "category": "slice",
+        "shape_actual": [
+          32,
+          32
+        ],
+        "shape_reference": [
+          32,
+          32
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1024,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 1.0728836059570312e-06,
+        "max_relative_difference_nonzero_reference": 9.762407409667224e-07,
+        "max_strict_tolerance_ratio": 0.966348591739231,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0004.npz",
+        "field": "grid_spacing",
+        "category": "slice",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0004.npz",
+        "field": "pressure",
+        "category": "slice",
+        "shape_actual": [
+          32,
+          32
+        ],
+        "shape_reference": [
+          32,
+          32
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 1024,
+        "mismatched_elements": 481,
+        "max_absolute_difference": 1.087784767150879e-06,
+        "max_relative_difference_nonzero_reference": 2.0185180895963438e-05,
+        "max_strict_tolerance_ratio": 16.152063943928084,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0004.npz",
+        "field": "time",
+        "category": "slice",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "slice_0004.npz",
+        "field": "z_coordinate",
+        "category": "slice",
+        "shape_actual": [],
+        "shape_reference": [],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 1,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "time",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "surface_cells_all",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "surface_cells_outside_injection",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "mach_valid_count",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "mach_invalid_count",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "mach_underflow",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "mach_overflow",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "mach_p16",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 8.583068848988518e-07,
+        "max_relative_difference_nonzero_reference": 5.17831516853079e-07,
+        "max_strict_tolerance_ratio": 0.5147260845905985,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "mach_median",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 1.3113021850585938e-06,
+        "max_relative_difference_nonzero_reference": 7.760385812519097e-07,
+        "max_strict_tolerance_ratio": 0.7714729458310384,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "mach_p84",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 1.0967254642224589e-06,
+        "max_relative_difference_nonzero_reference": 5.313026154454767e-07,
+        "max_strict_tolerance_ratio": 0.5287411580041613,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "density_jump_valid_count",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "density_jump_invalid_count",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "density_jump_underflow",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "density_jump_overflow",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "density_jump_p16",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 5.388259887162405e-07,
+        "max_relative_difference_nonzero_reference": 2.971654148161325e-07,
+        "max_strict_tolerance_ratio": 0.29553552061253324,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "density_jump_median",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 1,
+        "max_absolute_difference": 3.0994415283203125e-06,
+        "max_relative_difference_nonzero_reference": 1.4773740449131937e-06,
+        "max_strict_tolerance_ratio": 1.4703654283590606,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "density_jump_p84",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 1,
+        "max_absolute_difference": 1.1119842529438984e-05,
+        "max_relative_difference_nonzero_reference": 4.442622300466949e-06,
+        "max_strict_tolerance_ratio": 4.424943674717022,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "sample_positions_unknown",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "upstream_inside_any_source",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "downstream_inside_any_source",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "history.csv",
+        "field": "minimum_surface_boundary_clearance",
+        "category": "history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 1,
+        "max_absolute_difference": 5.960464477539063e-08,
+        "max_relative_difference_nonzero_reference": 1.864655821828407e-06,
+        "max_strict_tolerance_ratio": 1.4203251021895507,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "flow_history.csv",
+        "field": "time",
+        "category": "flow_history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "flow_history.csv",
+        "field": "mass",
+        "category": "flow_history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 5.960464477539063e-08,
+        "max_relative_difference_nonzero_reference": 5.960464477539063e-08,
+        "max_strict_tolerance_ratio": 0.05901449977761449,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "flow_history.csv",
+        "field": "kinetic_energy",
+        "category": "flow_history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 7.450580596923828e-09,
+        "max_relative_difference_nonzero_reference": 8.073286713331878e-08,
+        "max_strict_tolerance_ratio": 0.072840075357778,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "flow_history.csv",
+        "field": "internal_energy",
+        "category": "flow_history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 7.450580596923828e-09,
+        "max_relative_difference_nonzero_reference": 9.871897324370309e-08,
+        "max_strict_tolerance_ratio": 0.08716919729829743,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "flow_history.csv",
+        "field": "gas_energy",
+        "category": "flow_history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": true,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 0.0,
+        "max_relative_difference_nonzero_reference": 0.0,
+        "max_strict_tolerance_ratio": 0.0,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "flow_history.csv",
+        "field": "density_min",
+        "category": "flow_history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 1.1920928955078125e-07,
+        "max_relative_difference_nonzero_reference": 2.0274163457604495e-07,
+        "max_strict_tolerance_ratio": 0.19935122817341278,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "flow_history.csv",
+        "field": "density_max",
+        "category": "flow_history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 9.5367431640625e-07,
+        "max_relative_difference_nonzero_reference": 3.952543392503567e-07,
+        "max_strict_tolerance_ratio": 0.39308214522966506,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "flow_history.csv",
+        "field": "pressure_min",
+        "category": "flow_history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 7.450580596923828e-09,
+        "max_relative_difference_nonzero_reference": 2.2109251317739015e-07,
+        "max_strict_tolerance_ratio": 0.17049801915571844,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "flow_history.csv",
+        "field": "pressure_max",
+        "category": "flow_history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 2.9802322387695312e-08,
+        "max_relative_difference_nonzero_reference": 2.1404327205809562e-07,
+        "max_strict_tolerance_ratio": 0.1997005761453484,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "flow_history.csv",
+        "field": "velocity_rms",
+        "category": "flow_history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 5.960464477539063e-08,
+        "max_relative_difference_nonzero_reference": 7.293231064730051e-08,
+        "max_strict_tolerance_ratio": 0.07205069749916987,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "flow_history.csv",
+        "field": "rms_local_mach",
+        "category": "flow_history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 5.960464477539063e-08,
+        "max_relative_difference_nonzero_reference": 7.735260403287083e-08,
+        "max_strict_tolerance_ratio": 0.07636161254210042,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "flow_history.csv",
+        "field": "momentum_x",
+        "category": "flow_history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 9.604264050722122e-10,
+        "max_relative_difference_nonzero_reference": 2.3333333333333335,
+        "max_strict_tolerance_ratio": 0.09604263547584577,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "flow_history.csv",
+        "field": "momentum_y",
+        "category": "flow_history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 3.725290298461914e-09,
+        "max_relative_difference_nonzero_reference": 4.142857142857143,
+        "max_strict_tolerance_ratio": 0.3725289778044944,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      {
+        "product": "flow_history.csv",
+        "field": "momentum_z",
+        "category": "flow_history.csv",
+        "shape_actual": [
+          5
+        ],
+        "shape_reference": [
+          5
+        ],
+        "dtype_actual": "float64",
+        "dtype_reference": "float64",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": true,
+        "finite_pattern_matches": true,
+        "elements": 5,
+        "mismatched_elements": 0,
+        "max_absolute_difference": 3.026798367500305e-09,
+        "max_relative_difference_nonzero_reference": 2.0,
+        "max_strict_tolerance_ratio": 0.3026797662769057,
+        "max_absolute_difference_zero_reference": 0.0
+      }
+    ],
+    "input_sha256": {
+      "outputs/hydro_driving_boundary_iwr_n032/control/metadata.json": "e93262d9e3bab5814234b2ca6bcecc1ef98ee82f245f9b3581845358ad47d743",
+      "outputs/hydro_driving_boundary_iwr_n032/control/online/surfaces_0000.npz": "194ec1ba087a1f3e598c8467c89314d29209191e2bf611d5a96d8b817f153b20",
+      "outputs/hydro_driving_boundary_iwr_n032/control/offline_reference/surfaces_0000.npz": "194ec1ba087a1f3e598c8467c89314d29209191e2bf611d5a96d8b817f153b20",
+      "outputs/hydro_driving_boundary_iwr_n032/control/online/surfaces_0001.npz": "679d27dc39972099bab9c7a8dce58cb977e5041ff96b570859d0b570fd30b8af",
+      "outputs/hydro_driving_boundary_iwr_n032/control/offline_reference/surfaces_0001.npz": "679d27dc39972099bab9c7a8dce58cb977e5041ff96b570859d0b570fd30b8af",
+      "outputs/hydro_driving_boundary_iwr_n032/control/online/surfaces_0002.npz": "f197ef3563e8f2f5726d77c56877fd0238e5f5de186c13dd855755532565b97d",
+      "outputs/hydro_driving_boundary_iwr_n032/control/offline_reference/surfaces_0002.npz": "f197ef3563e8f2f5726d77c56877fd0238e5f5de186c13dd855755532565b97d",
+      "outputs/hydro_driving_boundary_iwr_n032/control/online/surfaces_0003.npz": "0465fdab5100ce205f9cf43f2495043fd8eff8fa3ca0043e7d92d3784307e79a",
+      "outputs/hydro_driving_boundary_iwr_n032/control/offline_reference/surfaces_0003.npz": "c95482308641771fbb84e9b53e479036bb914fa9b05a16c16e08a8f11ee29320",
+      "outputs/hydro_driving_boundary_iwr_n032/control/online/surfaces_0004.npz": "483968fc6185bf35ee8678bb72c7975905a7b27dac985cd70546f3532d610289",
+      "outputs/hydro_driving_boundary_iwr_n032/control/offline_reference/surfaces_0004.npz": "3952ed188d7877ca1f994a93eb32b557bf9445f10bfd4167cab22483efb993c5",
+      "outputs/hydro_driving_boundary_iwr_n032/control/online/histograms_0000.npz": "48b98002aff33c99e83f9e54c77e15e88be70d26baea58be215950d465421c88",
+      "outputs/hydro_driving_boundary_iwr_n032/control/offline_reference/histograms_0000.npz": "48b98002aff33c99e83f9e54c77e15e88be70d26baea58be215950d465421c88",
+      "outputs/hydro_driving_boundary_iwr_n032/control/online/histograms_0001.npz": "3a56558f475d4beef0700eff0489a8c5438e297271cb83422d2fe91fc1a41930",
+      "outputs/hydro_driving_boundary_iwr_n032/control/offline_reference/histograms_0001.npz": "3a56558f475d4beef0700eff0489a8c5438e297271cb83422d2fe91fc1a41930",
+      "outputs/hydro_driving_boundary_iwr_n032/control/online/histograms_0002.npz": "5208037f9bc31d9b7c4dfdd1c622dd9b848952bf91d26d126cffe08e1ac28801",
+      "outputs/hydro_driving_boundary_iwr_n032/control/offline_reference/histograms_0002.npz": "5208037f9bc31d9b7c4dfdd1c622dd9b848952bf91d26d126cffe08e1ac28801",
+      "outputs/hydro_driving_boundary_iwr_n032/control/online/histograms_0003.npz": "0826c469b4350a9077dab7f988973a611c7bc437ad44a95c92abfac5522d8b3a",
+      "outputs/hydro_driving_boundary_iwr_n032/control/offline_reference/histograms_0003.npz": "0826c469b4350a9077dab7f988973a611c7bc437ad44a95c92abfac5522d8b3a",
+      "outputs/hydro_driving_boundary_iwr_n032/control/online/histograms_0004.npz": "f96af423af25e07a256071efa0fdfd83f0db091ef21f705a343df8bb238cf509",
+      "outputs/hydro_driving_boundary_iwr_n032/control/offline_reference/histograms_0004.npz": "f96af423af25e07a256071efa0fdfd83f0db091ef21f705a343df8bb238cf509",
+      "outputs/hydro_driving_boundary_iwr_n032/control/online/slice_0000.npz": "fa54247da6beae90ca5f83c0e435dd266e658655cdae41f6bfabfaf249e92f06",
+      "outputs/hydro_driving_boundary_iwr_n032/control/offline_reference/slice_0000.npz": "fa54247da6beae90ca5f83c0e435dd266e658655cdae41f6bfabfaf249e92f06",
+      "outputs/hydro_driving_boundary_iwr_n032/control/online/slice_0001.npz": "ed7500038dcf147d3de230bbddb4c101612f708d8576c9788ed2c57e39101862",
+      "outputs/hydro_driving_boundary_iwr_n032/control/offline_reference/slice_0001.npz": "e1330b8790f8985e2061c0f93467a421246c3f274d98cb59227f7abe93f26b47",
+      "outputs/hydro_driving_boundary_iwr_n032/control/online/slice_0002.npz": "8f73050fafa110a6599ba178cac0fdb37d10a1af7f7080c82ba8c9a82ba43f8d",
+      "outputs/hydro_driving_boundary_iwr_n032/control/offline_reference/slice_0002.npz": "4fcbfdb9fda0fecc081b8fec3eb6247bdbcdf71551a2c629dae4128cb9ec4be1",
+      "outputs/hydro_driving_boundary_iwr_n032/control/online/slice_0003.npz": "7a64c7d48a4644db37e40278e0c1ae17af9f90598e01747f5107696b44c989f5",
+      "outputs/hydro_driving_boundary_iwr_n032/control/offline_reference/slice_0003.npz": "6f48657ae1380ff3da1e135d9239bb58ff4139284eff5b19c69301d81ed92297",
+      "outputs/hydro_driving_boundary_iwr_n032/control/online/slice_0004.npz": "6de9f8f1a394823150feee186fe4a93fbf1ce766315d235127fe292d0fbd7c0d",
+      "outputs/hydro_driving_boundary_iwr_n032/control/offline_reference/slice_0004.npz": "bcfb369cd10fe389ea01877183cce2e14966a3bf5f5366181888104e0579e5bb",
+      "outputs/hydro_driving_boundary_iwr_n032/control/online/history.csv": "0c7833074beb4fc2f9372781f70bd5a8c315529236a2f853fddacc944ce9b2b4",
+      "outputs/hydro_driving_boundary_iwr_n032/control/offline_reference/history.csv": "14791afba931461f2c1eecaf47e757658bff4075a53fba1166c5c10b4337d340",
+      "outputs/hydro_driving_boundary_iwr_n032/control/online/flow_history.csv": "d7ed71812ca86f83b1348d22137fb13622beae516b7b94df4a3957a43b3840c7",
+      "outputs/hydro_driving_boundary_iwr_n032/control/offline_reference/flow_history.csv": "0dbdbdba6cca7b5752ceeb85458b599dbd167242c2c78c942586ad7688036233"
+    },
+    "scope": "All available saved products; no hydro rerun, no tolerance relaxation, no independent full-state check."
+  },
+  "final_states": {
+    "passed": false,
+    "exact": false,
+    "finite": true,
+    "fields": {
+      "density": {
+        "shape_actual": [
+          32,
+          32,
+          32
+        ],
+        "shape_reference": [
+          32,
+          32,
+          32
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 32768,
+        "mismatched_elements": 28,
+        "max_absolute_difference": 2.384185791015625e-06,
+        "max_relative_difference_nonzero_reference": 1.4088288486285857e-06,
+        "max_strict_tolerance_ratio": 1.3970357583516435,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      "velocity_x": {
+        "shape_actual": [
+          32,
+          32,
+          32
+        ],
+        "shape_reference": [
+          32,
+          32,
+          32
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 32768,
+        "mismatched_elements": 1979,
+        "max_absolute_difference": 1.430511474609375e-06,
+        "max_relative_difference_nonzero_reference": 0.008087454165381584,
+        "max_strict_tolerance_ratio": 24.48336247610862,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      "velocity_y": {
+        "shape_actual": [
+          32,
+          32,
+          32
+        ],
+        "shape_reference": [
+          32,
+          32,
+          32
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 32768,
+        "mismatched_elements": 2115,
+        "max_absolute_difference": 1.9073486328125e-06,
+        "max_relative_difference_nonzero_reference": 0.002048567071867296,
+        "max_strict_tolerance_ratio": 23.582471827973166,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      "velocity_z": {
+        "shape_actual": [
+          32,
+          32,
+          32
+        ],
+        "shape_reference": [
+          32,
+          32,
+          32
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 32768,
+        "mismatched_elements": 1948,
+        "max_absolute_difference": 1.430511474609375e-06,
+        "max_relative_difference_nonzero_reference": 0.004417689218860236,
+        "max_strict_tolerance_ratio": 30.980510767339403,
+        "max_absolute_difference_zero_reference": 0.0
+      },
+      "pressure": {
+        "shape_actual": [
+          32,
+          32,
+          32
+        ],
+        "shape_reference": [
+          32,
+          32,
+          32
+        ],
+        "dtype_actual": "float32",
+        "dtype_reference": "float32",
+        "policy": "rtol=1e-6, atol=1e-8",
+        "exact": false,
+        "passed": false,
+        "finite_pattern_matches": true,
+        "elements": 32768,
+        "mismatched_elements": 14840,
+        "max_absolute_difference": 1.3485550880432129e-06,
+        "max_relative_difference_nonzero_reference": 2.159582765720589e-05,
+        "max_strict_tolerance_ratio": 18.088738384885325,
+        "max_absolute_difference_zero_reference": 0.0
+      }
+    },
+    "actual_sha256": "93ae56046201c4f5f51a6771b4457770d5e5a72ed69abb3c2faf547d8d5fd339",
+    "reference_sha256": "d23b49f05aa7b6dccd5ff5e5e37e06e4ff7d1a1fd924ac452b8e809f5919f1e4"
+  }
+}

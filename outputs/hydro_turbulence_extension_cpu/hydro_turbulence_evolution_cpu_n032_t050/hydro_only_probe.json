@@ -1,0 +1,374 @@
+{
+  "backend": "cpu",
+  "num_cells": 32,
+  "cfl": 0.4,
+  "shock_analysis_executed": false,
+  "same_separated_hydro_engine": true,
+  "events": [
+    {
+      "event": 0,
+      "requested_time": 0.0,
+      "actual_time": 0.0,
+      "flow_valid": true,
+      "fields": {
+        "density": {
+          "nonfinite_cells": 0,
+          "finite_minimum": 1.0,
+          "nonpositive_finite_cells": 0
+        },
+        "velocity_x": {
+          "nonfinite_cells": 0,
+          "finite_minimum": 0.0,
+          "nonpositive_finite_cells": 32768
+        },
+        "velocity_y": {
+          "nonfinite_cells": 0,
+          "finite_minimum": 0.0,
+          "nonpositive_finite_cells": 32768
+        },
+        "velocity_z": {
+          "nonfinite_cells": 0,
+          "finite_minimum": 0.0,
+          "nonpositive_finite_cells": 32768
+        },
+        "pressure": {
+          "nonfinite_cells": 0,
+          "finite_minimum": 0.05000000074505806,
+          "nonpositive_finite_cells": 0
+        }
+      }
+    },
+    {
+      "event": 1,
+      "requested_time": 0.02500000037252903,
+      "actual_time": 0.02500000037252903,
+      "flow_valid": true,
+      "fields": {
+        "density": {
+          "nonfinite_cells": 0,
+          "finite_minimum": 0.9573233127593994,
+          "nonpositive_finite_cells": 0
+        },
+        "velocity_x": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -0.32428455352783203,
+          "nonpositive_finite_cells": 16286
+        },
+        "velocity_y": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -0.4597594141960144,
+          "nonpositive_finite_cells": 16754
+        },
+        "velocity_z": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -0.36837905645370483,
+          "nonpositive_finite_cells": 16236
+        },
+        "pressure": {
+          "nonfinite_cells": 0,
+          "finite_minimum": 0.046498578041791916,
+          "nonpositive_finite_cells": 0
+        }
+      }
+    },
+    {
+      "event": 2,
+      "requested_time": 0.05000000074505806,
+      "actual_time": 0.05000000074505806,
+      "flow_valid": true,
+      "fields": {
+        "density": {
+          "nonfinite_cells": 0,
+          "finite_minimum": 0.7897393107414246,
+          "nonpositive_finite_cells": 0
+        },
+        "velocity_x": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -0.6369295120239258,
+          "nonpositive_finite_cells": 16302
+        },
+        "velocity_y": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -0.917267382144928,
+          "nonpositive_finite_cells": 16908
+        },
+        "velocity_z": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -0.719878077507019,
+          "nonpositive_finite_cells": 16177
+        },
+        "pressure": {
+          "nonfinite_cells": 0,
+          "finite_minimum": 0.0336989127099514,
+          "nonpositive_finite_cells": 0
+        }
+      }
+    },
+    {
+      "event": 3,
+      "requested_time": 0.07500000298023224,
+      "actual_time": 0.07500000298023224,
+      "flow_valid": true,
+      "fields": {
+        "density": {
+          "nonfinite_cells": 0,
+          "finite_minimum": 0.5879861116409302,
+          "nonpositive_finite_cells": 0
+        },
+        "velocity_x": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -0.9631937742233276,
+          "nonpositive_finite_cells": 16480
+        },
+        "velocity_y": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -1.277029275894165,
+          "nonpositive_finite_cells": 17125
+        },
+        "velocity_z": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -1.0376774072647095,
+          "nonpositive_finite_cells": 16555
+        },
+        "pressure": {
+          "nonfinite_cells": 0,
+          "finite_minimum": 0.02044685371220112,
+          "nonpositive_finite_cells": 0
+        }
+      }
+    },
+    {
+      "event": 4,
+      "requested_time": 0.10000000149011612,
+      "actual_time": 0.10000000149011612,
+      "flow_valid": true,
+      "fields": {
+        "density": {
+          "nonfinite_cells": 0,
+          "finite_minimum": 0.4056316614151001,
+          "nonpositive_finite_cells": 0
+        },
+        "velocity_x": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -1.2649767398834229,
+          "nonpositive_finite_cells": 16636
+        },
+        "velocity_y": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -1.5499625205993652,
+          "nonpositive_finite_cells": 17230
+        },
+        "velocity_z": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -1.3046518564224243,
+          "nonpositive_finite_cells": 16394
+        },
+        "pressure": {
+          "nonfinite_cells": 0,
+          "finite_minimum": 0.010772637091577053,
+          "nonpositive_finite_cells": 0
+        }
+      }
+    },
+    {
+      "event": 5,
+      "requested_time": 0.125,
+      "actual_time": 0.125,
+      "flow_valid": true,
+      "fields": {
+        "density": {
+          "nonfinite_cells": 0,
+          "finite_minimum": 0.26386815309524536,
+          "nonpositive_finite_cells": 0
+        },
+        "velocity_x": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -1.5805031061172485,
+          "nonpositive_finite_cells": 17131
+        },
+        "velocity_y": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -1.8700685501098633,
+          "nonpositive_finite_cells": 17219
+        },
+        "velocity_z": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -1.5947520732879639,
+          "nonpositive_finite_cells": 16175
+        },
+        "pressure": {
+          "nonfinite_cells": 0,
+          "finite_minimum": 0.005046594887971878,
+          "nonpositive_finite_cells": 0
+        }
+      }
+    },
+    {
+      "event": 6,
+      "requested_time": 0.15000000596046448,
+      "actual_time": 0.15000000596046448,
+      "flow_valid": true,
+      "fields": {
+        "density": {
+          "nonfinite_cells": 0,
+          "finite_minimum": 0.1658065915107727,
+          "nonpositive_finite_cells": 0
+        },
+        "velocity_x": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -1.8170732259750366,
+          "nonpositive_finite_cells": 17632
+        },
+        "velocity_y": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -2.107943534851074,
+          "nonpositive_finite_cells": 17307
+        },
+        "velocity_z": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -1.8516521453857422,
+          "nonpositive_finite_cells": 15991
+        },
+        "pressure": {
+          "nonfinite_cells": 0,
+          "finite_minimum": 0.002115827752277255,
+          "nonpositive_finite_cells": 0
+        }
+      }
+    },
+    {
+      "event": 7,
+      "requested_time": 0.17499999701976776,
+      "actual_time": 0.17499999701976776,
+      "flow_valid": true,
+      "fields": {
+        "density": {
+          "nonfinite_cells": 0,
+          "finite_minimum": 0.10463381558656693,
+          "nonpositive_finite_cells": 0
+        },
+        "velocity_x": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -1.9886120557785034,
+          "nonpositive_finite_cells": 18358
+        },
+        "velocity_y": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -2.2599916458129883,
+          "nonpositive_finite_cells": 17479
+        },
+        "velocity_z": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -1.9351563453674316,
+          "nonpositive_finite_cells": 15880
+        },
+        "pressure": {
+          "nonfinite_cells": 0,
+          "finite_minimum": 0.0008506764424964786,
+          "nonpositive_finite_cells": 0
+        }
+      }
+    },
+    {
+      "event": 8,
+      "requested_time": 0.20000000298023224,
+      "actual_time": 0.20000000298023224,
+      "flow_valid": true,
+      "fields": {
+        "density": {
+          "nonfinite_cells": 0,
+          "finite_minimum": 0.06663981080055237,
+          "nonpositive_finite_cells": 0
+        },
+        "velocity_x": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -2.1187853813171387,
+          "nonpositive_finite_cells": 18643
+        },
+        "velocity_y": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -2.415957450866699,
+          "nonpositive_finite_cells": 17825
+        },
+        "velocity_z": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -2.059183120727539,
+          "nonpositive_finite_cells": 15876
+        },
+        "pressure": {
+          "nonfinite_cells": 0,
+          "finite_minimum": 0.00036397649091668427,
+          "nonpositive_finite_cells": 0
+        }
+      }
+    },
+    {
+      "event": 9,
+      "requested_time": 0.22499999403953552,
+      "actual_time": 0.22499999403953552,
+      "flow_valid": true,
+      "fields": {
+        "density": {
+          "nonfinite_cells": 0,
+          "finite_minimum": 0.04434379190206528,
+          "nonpositive_finite_cells": 0
+        },
+        "velocity_x": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -2.340247631072998,
+          "nonpositive_finite_cells": 18443
+        },
+        "velocity_y": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -2.5219757556915283,
+          "nonpositive_finite_cells": 17884
+        },
+        "velocity_z": {
+          "nonfinite_cells": 0,
+          "finite_minimum": -2.32552170753479,
+          "nonpositive_finite_cells": 15783
+        },
+        "pressure": {
+          "nonfinite_cells": 0,
+          "finite_minimum": 0.00015353171329479665,
+          "nonpositive_finite_cells": 0
+        }
+      }
+    },
+    {
+      "event": 10,
+      "requested_time": 0.25,
+      "actual_time": null,
+      "flow_valid": false,
+      "fields": {
+        "density": {
+          "nonfinite_cells": 32768,
+          "finite_minimum": null,
+          "nonpositive_finite_cells": 0
+        },
+        "velocity_x": {
+          "nonfinite_cells": 32768,
+          "finite_minimum": null,
+          "nonpositive_finite_cells": 0
+        },
+        "velocity_y": {
+          "nonfinite_cells": 32768,
+          "finite_minimum": null,
+          "nonpositive_finite_cells": 0
+        },
+        "velocity_z": {
+          "nonfinite_cells": 32768,
+          "finite_minimum": null,
+          "nonpositive_finite_cells": 0
+        },
+        "pressure": {
+          "nonfinite_cells": 32768,
+          "finite_minimum": null,
+          "nonpositive_finite_cells": 0
+        }
+      }
+    }
+  ],
+  "first_invalid_event": 10,
+  "scope": "CPU hydro-only reproduction with matching initial conditions and event boundaries; no shock finder calls. Not identification of the first invalid internal solver step."
+}

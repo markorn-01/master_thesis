@@ -1,0 +1,18 @@
+{
+  "events_received": 61,
+  "group_observations": 101,
+  "segment_count": 43,
+  "tracking_event_count": 76,
+  "footprint": {
+    "events_received": 61,
+    "closed": true,
+    "retained_geometry_catalogs": 0,
+    "retained_geometry_bytes": 0,
+    "retained_group_mapping_entries": 0,
+    "retained_adjacent_intervals": 0,
+    "max_processing_geometry_catalogs": 2,
+    "max_processing_geometry_bytes": 503440
+  },
+  "delayed_support_enabled": false,
+  "physical_identity_established": false
+}

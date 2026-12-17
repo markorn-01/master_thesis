@@ -1,0 +1,19 @@
+{
+  "summary": {
+    "saved_products_pass_strict_policy": false,
+    "original_run_status": null,
+    "compared_fields": 3539,
+    "structural_problems": 0,
+    "failed_fields": 54,
+    "histogram_and_discrete_fields_match": true,
+    "final_state_comparison_available": false,
+    "full_state_agreement_established": false,
+    "physics_or_tolerances_changed": false
+  },
+  "failed_field_counts": {
+    "thermalization_flux": 54
+  },
+  "maximum_absolute_flux_difference": 5.7220458984375e-06,
+  "maximum_relative_flux_difference": 0.0003642915297830271,
+  "scope": "Cross-version comparison against original monolithic sampled products on the same CPU setup/schedule. No tolerance was relaxed. Both source versions have the same estimator/selection rules; floating-point flux agreement is not exact and fails the old/new strict threshold in the listed arrays."
+}

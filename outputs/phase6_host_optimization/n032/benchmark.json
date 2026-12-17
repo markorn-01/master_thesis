@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "hostname": "Minhs-MacBook-Pro.local",
+  "python": "3.10.20",
+  "run": "outputs/four_winds_turbulence_iwr_n032",
+  "events": 73,
+  "group_observations": 132,
+  "repeats": 3,
+  "reference_revision": "5f9d1f74529f1256304d7f6f2039a91b1839a1ee",
+  "reference_source_sha256": {
+    "experiments/turbulence/batched_support.py": "189b6f562285c5a95a2fbe7f2ab023e3fbf11e57c24b5d79817bbcbe8caba1f7",
+    "experiments/turbulence/periodic_group_power.py": "6c1f841b08a5e0aa448da19ab27e0a13cd91f5550efabc105ca7cfd313ab6d8a"
+  },
+  "optimized_source_sha256": {
+    "experiments/turbulence/batched_support.py": "b28f1e85fb7c7e1d800b9ddc285f3459209696c1759b9fa702bdc5412e6c836b",
+    "experiments/turbulence/periodic_group_power.py": "0f24b4c6fbd8bc2add77b5276ffc61b5f17fe26271592da71273ac3771414259"
+  },
+  "measured_seconds": {
+    "reference": [
+      6.128440750064328,
+      6.135885373107158,
+      5.919153996161185
+    ],
+    "optimized": [
+      4.5682757089380175,
+      4.546837956877425,
+      4.634034709946718
+    ]
+  },
+  "median_seconds": {
+    "reference": 6.128440750064328,
+    "optimized": 4.5682757089380175
+  },
+  "speedup": 1.3415216463563668,
+  "exact_partitions_tracking_records_and_energy": true,
+  "warmup_products_also_compared": true,
+  "grouping_association_and_quality_rules_changed": false,
+  "scope": "Local host writer replay only: construction, tracking, power/energy, writes and close. Catalog reads and comparisons excluded; no hydro/device transfers, GPU speedup or 256-cubed performance claim."
+}

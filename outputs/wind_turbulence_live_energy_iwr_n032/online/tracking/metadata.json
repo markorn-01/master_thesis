@@ -1,0 +1,60 @@
+{
+  "status": "complete",
+  "mode": "periodic_adjacent_two_gate_incremental",
+  "events": 61,
+  "group_observations": 101,
+  "catalog_input": "current_in_memory_catalog",
+  "input_catalogs_read_from_disk": false,
+  "support_backend": "batched",
+  "settings": {
+    "max_partners": 5,
+    "grouping_radius_cells": 1.5,
+    "min_group_samples": 20,
+    "normal_angle": 60.0,
+    "association_gates": [
+      0.0234375,
+      0.0390625
+    ]
+  },
+  "future_event_latency": 0,
+  "delayed_support_enabled": false,
+  "physical_identity_established": false,
+  "energy_integration_enabled": true,
+  "source_sha256": {
+    "/export/home/mngo/master_thesis/experiments/turbulence/tracking_products.py": "d982224f45cbc04a116ead4524abece0be13030820027c9769f657b892b79833",
+    "experiments/turbulence/streaming_history.py": "45dae68e207fb7e5ca095662b7ec5761b29eb461d4598d48d7686d5d68824113",
+    "experiments/turbulence/batched_support.py": "189b6f562285c5a95a2fbe7f2ab023e3fbf11e57c24b5d79817bbcbe8caba1f7",
+    "experiments/turbulence/build_segment_history.py": "28e1e66f6ceeecc497ee91ff4dda7d89f4d7a7f549bba6fe92ac45d90a9261fc",
+    "experiments/turbulence/animate_spatial.py": "092c0a4d0a729a0331866fc860783644fdc70249a080d45be3031a238db2d6c4",
+    "experiments/astrolink/streaming_history.py": "91a3eef424631e81746d80420362faa32bf76eb14ddc78daeb2053cce00318fd",
+    "experiments/astrolink/continuation_segments.py": "887f49c0d04530a39dfbb73e589457fffb5e6212e73e6def8cff8b6c2d750e5c",
+    "experiments/astrolink/surface_history.py": "3a4556dcdce09ba7bcbe02b0c524ff8f8d865cec3ef8fc6a6b8a68ec57ee592e",
+    "experiments/astrolink/shock_connectivity.py": "937d0c9f29ffa6fd1b9aa6be98c7d99a679f3b586ffbb446ae4c675e76e14c9b",
+    "experiments/astrolink/event_tracking.py": "f603862c865d903439333e5742c2d1b0ad1347c4369fcef43171acee73ceedda",
+    "experiments/astrolink/expanded_event_tracking.py": "2e38061cbb815e5e40c7387556e34ec991816e6b8ed203402b807987a6ba8601",
+    "experiments/astrolink/periodic_geometry.py": "d9f552c44dfca91bba835bbadacc7f2aeb869869325beba4e0d79cab0b6caa4e",
+    "experiments/wind_bubble/build_group_history_table.py": "e1ee0dc68118cf4e1c94fba88c16c4e206ab011d4382800a2af771ce5d2f833d",
+    "/export/home/mngo/master_thesis/experiments/turbulence/wind_integration.py": "eb094d7ed88c85d7c39c48201da969e7b3476b26fc801996e44d693d94d8d0cb",
+    "/export/home/mngo/master_thesis/experiments/turbulence/wind_energy_products.py": "df383a9de8c5719436c893ddf3ad063a02b19c2df64493f8446a494dc2eb1443",
+    "experiments/turbulence/periodic_group_power.py": "6c1f841b08a5e0aa448da19ab27e0a13cd91f5550efabc105ca7cfd313ab6d8a",
+    "experiments/turbulence/periodic_group_energy.py": "06c92205af15f926d537b32747467f0657dfa4b868184342a07170ac3213ebea",
+    "experiments/wind_bubble/streaming_products.py": "c2fe39196d930c23960a59358c71bc110ea7189a8609483da4dfb7a646e1c853"
+  },
+  "catalog_scope": "periodic_single_wind_schema5",
+  "source_ownership_established": false,
+  "surface_integrated_power_enabled": true,
+  "energy_scope": "Measured geometric continuation segments; no wind ownership or gas-energy budget.",
+  "last_actual_time": 0.375,
+  "footprint": {
+    "events_received": 61,
+    "closed": true,
+    "retained_geometry_catalogs": 0,
+    "retained_geometry_bytes": 0,
+    "retained_group_mapping_entries": 0,
+    "retained_adjacent_intervals": 0,
+    "max_processing_geometry_catalogs": 2,
+    "max_processing_geometry_bytes": 503440
+  },
+  "segment_count": 43,
+  "tracking_event_count": 76
+}

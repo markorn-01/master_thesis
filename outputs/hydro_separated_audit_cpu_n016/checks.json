@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "scope": "Flow health only; agreement is in equivalence.json.",
+  "mass_relative_error": 1.3113021850585938e-06,
+  "finite_positive_flow": true,
+  "driven_motion_present": true,
+  "events": 5
+}

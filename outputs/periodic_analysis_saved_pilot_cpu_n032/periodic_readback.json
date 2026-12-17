@@ -1,0 +1,135 @@
+{
+  "input_state_path": "outputs/hydro_turbulence_step_trace_iwr_n032/validation_states/online/state_0004.npz",
+  "input_file_sha256": "74c64094993d7383a1f5aec4ea5085687bd5136cb11caf6eaa9717a205c715cf",
+  "input_gas_sha256": "d23b49f05aa7b6dccd5ff5e5e37e06e4ff7d1a1fd924ac452b8e809f5919f1e4",
+  "state_time": 0.10000000149011612,
+  "num_cells": 32,
+  "source_sha256": {
+    "/Users/minhn/Documents/Heidelberg University/fifth_semester/Thesis/master_thesis/experiments/turbulence/check_periodic_analysis.py": "e5ff9cc7bb46364676ccf177cd1ea6c13a9931648e3672ce01de09d8112215a2",
+    "experiments/shock/analyze_state.py": "a18d70def8ab15132c9dd300c608a7daaeb4602782212aee346de6552986eac6",
+    "experiments/shock/periodic.py": "f78a2234ef4db75b69bccabaa8040923bec688efc0ce014d9f88e4fc71e357a9",
+    "experiments/wind_bubble/run_two_bubbles.py": "399f0a9e6fed07d2347fdf38905ebe6507beac8dcbf3765559d9ea36473aacc2",
+    "experiments/wind_bubble/sparse_surfaces.py": "f2fa0c06b4fa15c263dd9f579c8c6b51c1ccc346612b8e34544221efb10aeb1d",
+    "astronomix/_physics_modules/_shock_finder/_gradients.py": "9dadaaa7192c5c49e8f0ff09d75f078ea62a1b2ed480374e8270c0d3059d030b",
+    "astronomix/_physics_modules/_shock_finder/pfrommer_shock_finder.py": "bb88f70753057557311d011af9b3f291adc2391a6331c1f783f1149366b207b9",
+    "astronomix/_physics_modules/_shock_finder/_shock_zones.py": "ec6a7846d1ddafeaf04187f0f88df9ac420450f9caa913bf9a1794b52275dd13",
+    "astronomix/_physics_modules/_shock_finder/_shock_surface.py": "7220165aad67347883fdbff664e046a795db617ab47f27f9390a0a5a0c5e18d6",
+    "astronomix/_physics_modules/_shock_finder/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "astronomix/_physics_modules/_shock_finder/_energy_dissipation.py": "88585623f1c17f0e0fd68b30ca69039308f6e1500eedab83833c060818630c41",
+    "astronomix/_physics_modules/_shock_finder/mhd_shock_finder.py": "44d25a783ef7a23b26bf22f542a5f18268ef2454d676233c19758cd4af46e338",
+    "astronomix/_physics_modules/_shock_finder/_data_structures.py": "ada11fff7ecacae0ea3bc9521b064e67ff9674d97745890dafec467d6fb6d6c9",
+    "astronomix/_physics_modules/_shock_finder/_shock_mach.py": "e53742e8e9aaf278ce7392670c0f80c8bf7b3f1b0ea42dc3d42c6b3e5924cc2c",
+    "astronomix/_physics_modules/_shock_finder/_helpers.py": "e28efc81c11a3f17584e3c0c2ae15f234f73d6260a5e2e348c3e306115eaa1b4",
+    "astronomix/_physics_modules/_shock_finder/_mhd_shock.py": "08a125c3f9364311e9a3a44a2ebab6e7c5d7d0394dfc60759b6c00a95433d264"
+  },
+  "backend": "cpu",
+  "jax": "0.6.2",
+  "simulation_evolved": false,
+  "comparisons": {
+    "native": {
+      "surface_samples": 1382,
+      "outer_layer_surface_samples": 0,
+      "sampling_valid": 1382,
+      "mach_median": 1.7720677852630615
+    },
+    "periodic": {
+      "surface_samples": 1495,
+      "outer_layer_surface_samples": 137,
+      "sampling_valid": 1495,
+      "mach_median": 1.7957719564437866
+    }
+  },
+  "coordinate_checks": {
+    "positions": true,
+    "upstream_positions": true,
+    "downstream_positions": true
+  },
+  "geometry": {
+    "upstream_density": {
+      "shape_actual": [
+        1495
+      ],
+      "shape_reference": [
+        1495
+      ],
+      "dtype_actual": "float64",
+      "dtype_reference": "float32",
+      "policy": "rtol=1e-6, atol=1e-8",
+      "exact": false,
+      "passed": true,
+      "finite_pattern_matches": true,
+      "elements": 1495,
+      "mismatched_elements": 0,
+      "max_absolute_difference": 1.6521294665672315e-07,
+      "max_relative_difference_nonzero_reference": 1.785299127344923e-07,
+      "max_strict_tolerance_ratio": 0.17662133401910882,
+      "max_absolute_difference_zero_reference": 0.0
+    },
+    "upstream_pressure": {
+      "shape_actual": [
+        1495
+      ],
+      "shape_reference": [
+        1495
+      ],
+      "dtype_actual": "float64",
+      "dtype_reference": "float32",
+      "policy": "rtol=1e-6, atol=1e-8",
+      "exact": false,
+      "passed": true,
+      "finite_pattern_matches": true,
+      "elements": 1495,
+      "mismatched_elements": 0,
+      "max_absolute_difference": 7.541203439487276e-09,
+      "max_relative_difference_nonzero_reference": 2.1621013917626407e-07,
+      "max_strict_tolerance_ratio": 0.16790191674252444,
+      "max_absolute_difference_zero_reference": 0.0
+    },
+    "downstream_density": {
+      "shape_actual": [
+        1495
+      ],
+      "shape_reference": [
+        1495
+      ],
+      "dtype_actual": "float64",
+      "dtype_reference": "float32",
+      "policy": "rtol=1e-6, atol=1e-8",
+      "exact": false,
+      "passed": true,
+      "finite_pattern_matches": true,
+      "elements": 1495,
+      "mismatched_elements": 0,
+      "max_absolute_difference": 5.3439866398719e-07,
+      "max_relative_difference_nonzero_reference": 1.8102924671777915e-07,
+      "max_strict_tolerance_ratio": 0.18041807475258287,
+      "max_absolute_difference_zero_reference": 0.0
+    },
+    "downstream_pressure": {
+      "shape_actual": [
+        1495
+      ],
+      "shape_reference": [
+        1495
+      ],
+      "dtype_actual": "float64",
+      "dtype_reference": "float32",
+      "policy": "rtol=1e-6, atol=1e-8",
+      "exact": false,
+      "passed": true,
+      "finite_pattern_matches": true,
+      "elements": 1495,
+      "mismatched_elements": 0,
+      "max_absolute_difference": 6.530771073931518e-08,
+      "max_relative_difference_nonzero_reference": 1.948812216661354e-07,
+      "max_strict_tolerance_ratio": 0.18923438045447408,
+      "max_absolute_difference_zero_reference": 0.0
+    }
+  },
+  "checks": {
+    "geometry_reconstruction_passes_original_tolerance": true,
+    "canonical_coordinates": true,
+    "all_selected_surface_samples_exported": true
+  },
+  "scope": "Same fixed saved gas state analyzed two ways; no new simulation, physical convergence or periodic tracking validation."
+}

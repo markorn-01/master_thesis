@@ -1,0 +1,78 @@
+mngo@compgpu3:~/master_thesis$ tail -n 100 outputs/four_winds_memory_iwr_compgpu3_n256/tracked/worker.log
+
+cat outputs/four_winds_memory_iwr_compgpu3_n256/memory_check.json
+2026-12-07 13:13:57.283744: E external/xla/xla/service/slow_operation_alarm.cc:73] Constant folding an instruction is taking > 1s:
+
+  %transpose.57 = pred[288,288,288]{2,1,0} transpose(%constant.3998), dimensions={2,1,0}, metadata={op_name="jit(payload)/jit(main)/jit(find_shocks_pfrommer)/jit(identify_shock_zones)/jit(_shock_zone_criterion_minimum_mach)/scatter" source_file="/export/home/mngo/master_thesis/astronomix/_physics_modules/_shock_finder/_shock_zones.py" source_line=1030}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+2026-12-07 13:13:57.462282: E external/xla/xla/service/slow_operation_alarm.cc:140] The operation took 1.178701235s
+Constant folding an instruction is taking > 1s:
+
+  %transpose.57 = pred[288,288,288]{2,1,0} transpose(%constant.3998), dimensions={2,1,0}, metadata={op_name="jit(payload)/jit(main)/jit(find_shocks_pfrommer)/jit(identify_shock_zones)/jit(_shock_zone_criterion_minimum_mach)/scatter" source_file="/export/home/mngo/master_thesis/astronomix/_physics_modules/_shock_finder/_shock_zones.py" source_line=1030}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+2026-12-07 13:14:00.383105: W external/xla/xla/hlo/transforms/simplifiers/hlo_rematerialization.cc:3023] Can't reduce memory use below 7.02GiB (7534608205 bytes) by rematerialization; only reduced to 21.47GiB (23052350124 bytes), down from 23.85GiB (25608356300 bytes) originally
+For stellar wind simulations, we need source term aware timesteps, turning on.
+Memory probe: one complete tracked workflow; no warmup or timing benchmark.
+2026-12-07 13:14:19.710772: W external/xla/xla/tsl/framework/bfc_allocator.cc:501] Allocator (GPU_0_bfc) ran out of memory trying to allocate 21.07GiB (rounded to 22621831680)requested by op 
+If the cause is memory fragmentation maybe the environment variable 'TF_GPU_ALLOCATOR=cuda_malloc_async' will improve the situation. 
+Current allocation summary follows.
+Current allocation summary follows.
+2026-12-07 13:14:19.711083: W external/xla/xla/tsl/framework/bfc_allocator.cc:512] **************___________________________________***************************************************
+E1207 13:14:19.711120  805879 pjrt_stream_executor_client.cc:2916] Execution of replica 0 failed: RESOURCE_EXHAUSTED: Out of memory while trying to allocate 22621831640 bytes. [tf-allocator-allocation-error='']
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/export/home/mngo/master_thesis/experiments/turbulence/benchmark_four_wind.py", line 344, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/export/home/mngo/master_thesis/experiments/turbulence/benchmark_four_wind.py", line 298, in main
+    if args.worker:worker(args);return
+                   ^^^^^^^^^^^^
+  File "/export/home/mngo/master_thesis/experiments/turbulence/benchmark_four_wind.py", line 139, in worker
+    trials.append(execute(args.output_dir/'memory_probe'))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/export/home/mngo/master_thesis/experiments/turbulence/benchmark_four_wind.py", line 109, in execute
+    evolved=evolve_events(engine,times,consume=lambda t,s:output.receive(t,*analyze(s)))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/export/home/mngo/master_thesis/experiments/turbulence/separate_evolution.py", line 83, in evolve_events
+    consume(actual_time,physical)
+  File "/export/home/mngo/master_thesis/experiments/turbulence/benchmark_four_wind.py", line 109, in <lambda>
+    evolved=evolve_events(engine,times,consume=lambda t,s:output.receive(t,*analyze(s)))
+                                                                            ^^^^^^^^^^
+  File "/export/home/mngo/.venvs/master-thesis-py312/lib/python3.12/site-packages/jax/_src/stages.py", line 556, in __call__
+    return self._call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/export/home/mngo/.venvs/master-thesis-py312/lib/python3.12/site-packages/jax/_src/interpreters/pxla.py", line 3143, in aot_cache_miss
+    outs, out_flat, args_flat = stages.Compiled.call(params, *args, **kwargs)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/export/home/mngo/.venvs/master-thesis-py312/lib/python3.12/site-packages/jax/_src/stages.py", line 525, in call
+    out_flat = params.executable.call(*args_flat)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/export/home/mngo/.venvs/master-thesis-py312/lib/python3.12/site-packages/jax/_src/interpreters/pxla.py", line 3133, in call
+    return self.unsafe_call(*args)  # pylint: disable=not-callable
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/export/home/mngo/.venvs/master-thesis-py312/lib/python3.12/site-packages/jax/_src/profiler.py", line 354, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/export/home/mngo/.venvs/master-thesis-py312/lib/python3.12/site-packages/jax/_src/interpreters/pxla.py", line 1306, in __call__
+    results = self.xla_executable.execute_sharded(input_bufs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jaxlib._jax.XlaRuntimeError: RESOURCE_EXHAUSTED: Out of memory while trying to allocate 22621831640 bytes.
+{
+  "status": "failed",
+  "mode": "tracked",
+  "returncode": 1,
+  "process_wall_seconds": 71.87309609499061,
+  "sampled_peak_gpu_process_mib": 4288.0,
+  "gpu_query_errors": 0,
+  "worker_log": "/export/home/mngo/master_thesis/outputs/four_winds_memory_iwr_compgpu3_n256/tracked/worker.log",
+  "memory_probe_only": true,
+  "scope": "Memory probe failed. Inspect the worker log and available compiler plans; no fit or timing claim."
+}
+mngo@compgpu3:~/master_thesis$ 

@@ -1,0 +1,480 @@
+[
+  {
+    "parent_source_event": 0,
+    "child_source_event": 4,
+    "parent_time": 0.0,
+    "child_time": 0.02500000037252903,
+    "parent_groups": 0,
+    "child_groups": 0,
+    "dense_chain_pairs": [],
+    "coarse_direct_pairs": [],
+    "common_pairs": [],
+    "dense_only_pairs": [],
+    "coarse_only_pairs": [],
+    "groups_and_sample_memberships_shared": true,
+    "interpretation": "Continuity decisions, not independently known physical ancestry."
+  },
+  {
+    "parent_source_event": 4,
+    "child_source_event": 8,
+    "parent_time": 0.02500000037252903,
+    "child_time": 0.05000000074505806,
+    "parent_groups": 0,
+    "child_groups": 0,
+    "dense_chain_pairs": [],
+    "coarse_direct_pairs": [],
+    "common_pairs": [],
+    "dense_only_pairs": [],
+    "coarse_only_pairs": [],
+    "groups_and_sample_memberships_shared": true,
+    "interpretation": "Continuity decisions, not independently known physical ancestry."
+  },
+  {
+    "parent_source_event": 8,
+    "child_source_event": 12,
+    "parent_time": 0.05000000074505806,
+    "child_time": 0.07500000298023224,
+    "parent_groups": 0,
+    "child_groups": 0,
+    "dense_chain_pairs": [],
+    "coarse_direct_pairs": [],
+    "common_pairs": [],
+    "dense_only_pairs": [],
+    "coarse_only_pairs": [],
+    "groups_and_sample_memberships_shared": true,
+    "interpretation": "Continuity decisions, not independently known physical ancestry."
+  },
+  {
+    "parent_source_event": 12,
+    "child_source_event": 16,
+    "parent_time": 0.07500000298023224,
+    "child_time": 0.10000000149011612,
+    "parent_groups": 0,
+    "child_groups": 5,
+    "dense_chain_pairs": [],
+    "coarse_direct_pairs": [],
+    "common_pairs": [],
+    "dense_only_pairs": [],
+    "coarse_only_pairs": [],
+    "groups_and_sample_memberships_shared": true,
+    "interpretation": "Continuity decisions, not independently known physical ancestry."
+  },
+  {
+    "parent_source_event": 16,
+    "child_source_event": 20,
+    "parent_time": 0.10000000149011612,
+    "child_time": 0.125,
+    "parent_groups": 5,
+    "child_groups": 6,
+    "dense_chain_pairs": [],
+    "coarse_direct_pairs": [],
+    "common_pairs": [],
+    "dense_only_pairs": [],
+    "coarse_only_pairs": [],
+    "groups_and_sample_memberships_shared": true,
+    "interpretation": "Continuity decisions, not independently known physical ancestry."
+  },
+  {
+    "parent_source_event": 20,
+    "child_source_event": 24,
+    "parent_time": 0.125,
+    "child_time": 0.15000000596046448,
+    "parent_groups": 6,
+    "child_groups": 1,
+    "dense_chain_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_direct_pairs": [],
+    "common_pairs": [],
+    "dense_only_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_only_pairs": [],
+    "groups_and_sample_memberships_shared": true,
+    "interpretation": "Continuity decisions, not independently known physical ancestry."
+  },
+  {
+    "parent_source_event": 24,
+    "child_source_event": 28,
+    "parent_time": 0.15000000596046448,
+    "child_time": 0.17499999701976776,
+    "parent_groups": 1,
+    "child_groups": 1,
+    "dense_chain_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_direct_pairs": [],
+    "common_pairs": [],
+    "dense_only_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_only_pairs": [],
+    "groups_and_sample_memberships_shared": true,
+    "interpretation": "Continuity decisions, not independently known physical ancestry."
+  },
+  {
+    "parent_source_event": 28,
+    "child_source_event": 32,
+    "parent_time": 0.17499999701976776,
+    "child_time": 0.20000000298023224,
+    "parent_groups": 1,
+    "child_groups": 1,
+    "dense_chain_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_direct_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "common_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "dense_only_pairs": [],
+    "coarse_only_pairs": [],
+    "groups_and_sample_memberships_shared": true,
+    "interpretation": "Continuity decisions, not independently known physical ancestry."
+  },
+  {
+    "parent_source_event": 32,
+    "child_source_event": 36,
+    "parent_time": 0.20000000298023224,
+    "child_time": 0.22499999403953552,
+    "parent_groups": 1,
+    "child_groups": 1,
+    "dense_chain_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_direct_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "common_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "dense_only_pairs": [],
+    "coarse_only_pairs": [],
+    "groups_and_sample_memberships_shared": true,
+    "interpretation": "Continuity decisions, not independently known physical ancestry."
+  },
+  {
+    "parent_source_event": 36,
+    "child_source_event": 40,
+    "parent_time": 0.22499999403953552,
+    "child_time": 0.25,
+    "parent_groups": 1,
+    "child_groups": 1,
+    "dense_chain_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_direct_pairs": [],
+    "common_pairs": [],
+    "dense_only_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_only_pairs": [],
+    "groups_and_sample_memberships_shared": true,
+    "interpretation": "Continuity decisions, not independently known physical ancestry."
+  },
+  {
+    "parent_source_event": 40,
+    "child_source_event": 44,
+    "parent_time": 0.25,
+    "child_time": 0.2750000059604645,
+    "parent_groups": 1,
+    "child_groups": 1,
+    "dense_chain_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_direct_pairs": [],
+    "common_pairs": [],
+    "dense_only_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_only_pairs": [],
+    "groups_and_sample_memberships_shared": true,
+    "interpretation": "Continuity decisions, not independently known physical ancestry."
+  },
+  {
+    "parent_source_event": 44,
+    "child_source_event": 48,
+    "parent_time": 0.2750000059604645,
+    "child_time": 0.30000001192092896,
+    "parent_groups": 1,
+    "child_groups": 1,
+    "dense_chain_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_direct_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "common_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "dense_only_pairs": [],
+    "coarse_only_pairs": [],
+    "groups_and_sample_memberships_shared": true,
+    "interpretation": "Continuity decisions, not independently known physical ancestry."
+  },
+  {
+    "parent_source_event": 48,
+    "child_source_event": 52,
+    "parent_time": 0.30000001192092896,
+    "child_time": 0.32499998807907104,
+    "parent_groups": 1,
+    "child_groups": 1,
+    "dense_chain_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_direct_pairs": [],
+    "common_pairs": [],
+    "dense_only_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_only_pairs": [],
+    "groups_and_sample_memberships_shared": true,
+    "interpretation": "Continuity decisions, not independently known physical ancestry."
+  },
+  {
+    "parent_source_event": 52,
+    "child_source_event": 56,
+    "parent_time": 0.32499998807907104,
+    "child_time": 0.3499999940395355,
+    "parent_groups": 1,
+    "child_groups": 3,
+    "dense_chain_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_direct_pairs": [],
+    "common_pairs": [],
+    "dense_only_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_only_pairs": [],
+    "groups_and_sample_memberships_shared": true,
+    "interpretation": "Continuity decisions, not independently known physical ancestry."
+  },
+  {
+    "parent_source_event": 56,
+    "child_source_event": 60,
+    "parent_time": 0.3499999940395355,
+    "child_time": 0.375,
+    "parent_groups": 3,
+    "child_groups": 2,
+    "dense_chain_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_direct_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "common_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "dense_only_pairs": [],
+    "coarse_only_pairs": [],
+    "groups_and_sample_memberships_shared": true,
+    "interpretation": "Continuity decisions, not independently known physical ancestry."
+  },
+  {
+    "parent_source_event": 60,
+    "child_source_event": 64,
+    "parent_time": 0.375,
+    "child_time": 0.4000000059604645,
+    "parent_groups": 2,
+    "child_groups": 2,
+    "dense_chain_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_direct_pairs": [],
+    "common_pairs": [],
+    "dense_only_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_only_pairs": [],
+    "groups_and_sample_memberships_shared": true,
+    "interpretation": "Continuity decisions, not independently known physical ancestry."
+  },
+  {
+    "parent_source_event": 64,
+    "child_source_event": 68,
+    "parent_time": 0.4000000059604645,
+    "child_time": 0.42500001192092896,
+    "parent_groups": 2,
+    "child_groups": 2,
+    "dense_chain_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_direct_pairs": [],
+    "common_pairs": [],
+    "dense_only_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_only_pairs": [],
+    "groups_and_sample_memberships_shared": true,
+    "interpretation": "Continuity decisions, not independently known physical ancestry."
+  },
+  {
+    "parent_source_event": 68,
+    "child_source_event": 72,
+    "parent_time": 0.42500001192092896,
+    "child_time": 0.44999998807907104,
+    "parent_groups": 2,
+    "child_groups": 1,
+    "dense_chain_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_direct_pairs": [],
+    "common_pairs": [],
+    "dense_only_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_only_pairs": [],
+    "groups_and_sample_memberships_shared": true,
+    "interpretation": "Continuity decisions, not independently known physical ancestry."
+  },
+  {
+    "parent_source_event": 72,
+    "child_source_event": 76,
+    "parent_time": 0.44999998807907104,
+    "child_time": 0.4749999940395355,
+    "parent_groups": 1,
+    "child_groups": 3,
+    "dense_chain_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_direct_pairs": [],
+    "common_pairs": [],
+    "dense_only_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "coarse_only_pairs": [],
+    "groups_and_sample_memberships_shared": true,
+    "interpretation": "Continuity decisions, not independently known physical ancestry."
+  },
+  {
+    "parent_source_event": 76,
+    "child_source_event": 80,
+    "parent_time": 0.4749999940395355,
+    "child_time": 0.5,
+    "parent_groups": 3,
+    "child_groups": 4,
+    "dense_chain_pairs": [
+      [
+        0,
+        0
+      ],
+      [
+        18,
+        27
+      ]
+    ],
+    "coarse_direct_pairs": [],
+    "common_pairs": [],
+    "dense_only_pairs": [
+      [
+        0,
+        0
+      ],
+      [
+        18,
+        27
+      ]
+    ],
+    "coarse_only_pairs": [],
+    "groups_and_sample_memberships_shared": true,
+    "interpretation": "Continuity decisions, not independently known physical ancestry."
+  }
+]

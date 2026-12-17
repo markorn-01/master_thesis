@@ -1,0 +1,40 @@
+{
+  "status": "complete",
+  "events": 33,
+  "group_observations": 26,
+  "catalog_input": "saved_catalog_verification_replay",
+  "input_catalogs_read_from_disk": true,
+  "power_policy": {
+    "schema_version": 1,
+    "area_method": "dx^2/max(abs(unit normal)); one representative per signed dominant-axis projected column and cyclic contiguous axial run, separately per group",
+    "representative_method": "The occupied coordinate after a cyclic gap. Fully occupied cyclic columns are unresolved, not assigned an arbitrary representative.",
+    "power_method": "sum sampled thermalization flux * estimated patch area over valid, known endpoints outside every active injection sphere",
+    "coverage_method": "usable estimated patch area / all estimated patch area; unestimated cyclic/invalid geometry is flagged separately",
+    "ungrouped_method": "Separate disjoint sample-accounting row; not a persistent object or energy segment",
+    "integration_enabled": false,
+    "scope": "Instantaneous measured selected geometric groups, not full physical shocks, source-owned heating, shock completeness or a gas-energy budget."
+  },
+  "energy_policy": {
+    "schema_version": 1,
+    "display_quantity": "Accumulated measured dissipated energy",
+    "main_integral": "Actual-time trapezoid of usable measured power on shared adjacent one-to-one continuations; no missing-area correction or coverage cutoff.",
+    "strict_integral": "Same trapezoid only when both endpoint measurements are fully_usable.",
+    "gap_rule": "Exclude either-endpoint missing intervals; retain earlier accumulated values, but do not bridge or zero-fill gaps.",
+    "branch_rule": "Combinations and separations start fresh segment integrals at zero if a measurement exists; record parent ledgers without transfer or duplication.",
+    "conditional_rule": "Distance-specific or other unaccepted links carry no energy.",
+    "area_coverage": "Time-integrated usable estimated area / time-integrated estimated group area over included intervals only.",
+    "time_coverage": "Included interval duration / observed continuation-segment duration; undefined at first observation.",
+    "ungrouped_rule": "Instantaneous power retained separately; no segment integral.",
+    "scope": "Eulerian measured subsets may change between events. Not material-patch tracking, full physical shock energy, wind-only heating, a guaranteed lower bound, or a gas-energy budget."
+  },
+  "retained_geometry_bytes": 0,
+  "physical_identity_established": false,
+  "source_ownership_established": false,
+  "source_sha256": {
+    "/Users/minhn/Documents/Heidelberg University/fifth_semester/Thesis/master_thesis/experiments/turbulence/wind_energy_products.py": "df383a9de8c5719436c893ddf3ad063a02b19c2df64493f8446a494dc2eb1443",
+    "experiments/turbulence/periodic_group_power.py": "6c1f841b08a5e0aa448da19ab27e0a13cd91f5550efabc105ca7cfd313ab6d8a",
+    "experiments/turbulence/periodic_group_energy.py": "06c92205af15f926d537b32747467f0657dfa4b868184342a07170ac3213ebea",
+    "experiments/wind_bubble/streaming_products.py": "c2fe39196d930c23960a59358c71bc110ea7189a8609483da4dfb7a646e1c853"
+  },
+  "last_actual_time": 0.10000000149011612
+}

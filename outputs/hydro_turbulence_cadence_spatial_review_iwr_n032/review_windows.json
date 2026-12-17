@@ -1,0 +1,144 @@
+[
+  {
+    "kind": "shared_combination",
+    "event_id": "h0010",
+    "file": "combination_h0010.png",
+    "parent_event": 17,
+    "child_event": 18,
+    "parent_segments": [
+      16,
+      7
+    ],
+    "child_segments": [
+      27
+    ],
+    "periodic_display_center": [
+      0.5551195740699768,
+      1.2796922326087952,
+      1.3392784595489502
+    ],
+    "periodic_display_halfwidth": [
+      0.4226263165473938,
+      0.49429506063461304,
+      0.4369990825653076
+    ],
+    "counts": [
+      {
+        "event": 17,
+        "highlighted": 487,
+        "context": 282
+      },
+      {
+        "event": 18,
+        "highlighted": 619,
+        "context": 513
+      }
+    ]
+  },
+  {
+    "kind": "shared_combination",
+    "event_id": "h0018",
+    "file": "combination_h0018.png",
+    "parent_event": 18,
+    "child_event": 19,
+    "parent_segments": [
+      11,
+      22
+    ],
+    "child_segments": [
+      31
+    ],
+    "periodic_display_center": [
+      0.1452498733997345,
+      0.3729700446128845,
+      0.15426477789878845
+    ],
+    "periodic_display_halfwidth": [
+      0.17980656027793884,
+      0.3038783669471741,
+      0.20700833201408386
+    ],
+    "counts": [
+      {
+        "event": 18,
+        "highlighted": 76,
+        "context": 131
+      },
+      {
+        "event": 19,
+        "highlighted": 104,
+        "context": 191
+      }
+    ]
+  },
+  {
+    "kind": "shared_combination",
+    "event_id": "h0019",
+    "file": "combination_h0019.png",
+    "parent_event": 18,
+    "child_event": 19,
+    "parent_segments": [
+      28,
+      29,
+      19
+    ],
+    "child_segments": [
+      33
+    ],
+    "periodic_display_center": [
+      0.6381232142448425,
+      0.7265440225601196,
+      0.8599185049533844
+    ],
+    "periodic_display_halfwidth": [
+      0.3546246886253357,
+      0.24216902256011963,
+      0.22457805275917053
+    ],
+    "counts": [
+      {
+        "event": 18,
+        "highlighted": 132,
+        "context": 85
+      },
+      {
+        "event": 19,
+        "highlighted": 198,
+        "context": 125
+      }
+    ]
+  },
+  {
+    "kind": "single_observation_fragment",
+    "file": "short_fragment_T45.png",
+    "segment_id": 45,
+    "event": 64,
+    "periodic_display_center": [
+      0.8395317196846008,
+      1.0008528232574463,
+      1.079418033361435
+    ],
+    "periodic_display_halfwidth": [
+      0.1715828776359558,
+      0.13938581943511963,
+      0.18984636664390564
+    ],
+    "counts": [
+      {
+        "event": 63,
+        "highlighted": 0,
+        "context": 173
+      },
+      {
+        "event": 64,
+        "highlighted": 62,
+        "context": 117
+      },
+      {
+        "event": 65,
+        "highlighted": 0,
+        "context": 176
+      }
+    ]
+  }
+]

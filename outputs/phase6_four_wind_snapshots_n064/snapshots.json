@@ -1,0 +1,71 @@
+{
+  "run": "outputs/four_winds_turbulence_iwr_n064",
+  "resolution": 64,
+  "new_simulation": false,
+  "original_positions_and_partitions": true,
+  "camera": {
+    "elevation": 24,
+    "azimuth": 35
+  },
+  "box_limits": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "input_sha256": {
+    "outputs/four_winds_turbulence_iwr_n064/online/surfaces_0039.npz": "246023b39da2a19e2cb066688bf9e1a08419a102072946a4b66e98a6bcdb1491",
+    "outputs/four_winds_turbulence_iwr_n064/online/tracking/partition_0039.npz": "3db8efe1728b31918b0ff2db4aaf962653f7246745254fa30a04aa69b6b47b6e",
+    "outputs/four_winds_turbulence_iwr_n064/online/surfaces_0056.npz": "615ad2a34e7f33fea498db04059d1741c602d389b953816fb1d2bbcb7f9cfe45",
+    "outputs/four_winds_turbulence_iwr_n064/online/tracking/partition_0056.npz": "929cc68a0f0a80ed13abf521948f1467ebe55550db150027eb955f043a085ba9",
+    "outputs/four_winds_turbulence_iwr_n064/online/surfaces_0072.npz": "fba1b8548acab9b702c11489fde570b483faca79b392316a250be2219e88aa63",
+    "outputs/four_winds_turbulence_iwr_n064/online/tracking/partition_0072.npz": "8725c16e6b98876f456c07bd20ca816ec2dc29521d758b0ccd4c62e2f758f59b",
+    "outputs/four_winds_turbulence_iwr_n064/online/source_planes_0039.npz": "e0ace35c8f7409ad13298ec6948de98cacfe5355d1d6d1a9a24115078449f8e6",
+    "outputs/four_winds_turbulence_iwr_n064/online/source_planes_0056.npz": "7bc38d25e6924df796563f1188aa3aa9975d6a94fc2c076d5169922de6d98c27",
+    "outputs/four_winds_turbulence_iwr_n064/online/source_planes_0072.npz": "113a26e78e2c1ed39aa66b78d258f4ebffae2826fe78612998f67a055a2f58e4"
+  },
+  "snapshots": [
+    {
+      "requested_time": 0.244,
+      "saved_time": 0.24375000596046448,
+      "event_index": 39,
+      "surface_samples": 30979,
+      "retained_groups": 1,
+      "active_sources": 0,
+      "file": "shock_surfaces_t0.24375.png"
+    },
+    {
+      "requested_time": 0.35,
+      "saved_time": 0.3499999940395355,
+      "event_index": 56,
+      "surface_samples": 30561,
+      "retained_groups": 9,
+      "active_sources": 4,
+      "file": "shock_surfaces_t0.35000.png"
+    },
+    {
+      "requested_time": 0.45,
+      "saved_time": 0.44999998807907104,
+      "event_index": 72,
+      "surface_samples": 20467,
+      "retained_groups": 13,
+      "active_sources": 4,
+      "file": "shock_surfaces_t0.45000.png"
+    }
+  ],
+  "output_sha256": {
+    "shock_surfaces_t0.35000.png": "0c35ea9717aaff43ccffd0c6c841ed0eafe5f79f4ff610642a7e87094cd94fcc",
+    "three_times_comparison.png": "022f374ffb61ccaa3c8ae133fe501b3bc43bebfc531b5635413cb6045cf6ce0e",
+    "shock_surfaces_t0.45000.png": "89b49dcb9f7ee3992f664df5f8cd3fa6390b230995d9f054b3f946713bd8bb7b",
+    "shock_surfaces_t0.24375.png": "dcf34e7600ca8940b6fdfc84e83825c148a47ebd62227d23567b195da230d81f",
+    "density_slices_three_times.png": "51d04079416a8184c004955d009f557aee47a75f8ae1055f7d000c935e82cf63"
+  }
+}

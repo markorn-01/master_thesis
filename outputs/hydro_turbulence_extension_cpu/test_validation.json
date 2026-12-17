@@ -1,0 +1,9 @@
+{
+  "tests_passed": 16,
+  "backend": "cpu",
+  "modules": [
+    "tests.experiments.test_turbulence_evolution_review",
+    "tests.experiments.test_hydro_turbulence_pilot",
+    "tests.experiments.test_separate_turbulence_evolution"
+  ]
+}

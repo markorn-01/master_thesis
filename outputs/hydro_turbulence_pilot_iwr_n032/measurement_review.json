@@ -1,0 +1,112 @@
+{
+  "scope": "Readback of saved GPU pilot products. Strict equivalence remains failed; full gas states were not saved.",
+  "events": [
+    {
+      "event": 0,
+      "time": 0.0,
+      "surface_samples": 0,
+      "grid_indices_exact": true
+    },
+    {
+      "event": 1,
+      "time": 0.02500000037252903,
+      "surface_samples": 0,
+      "grid_indices_exact": true
+    },
+    {
+      "event": 2,
+      "time": 0.05000000074505806,
+      "surface_samples": 0,
+      "grid_indices_exact": true
+    },
+    {
+      "event": 3,
+      "time": 0.07500000298023224,
+      "surface_samples": 7,
+      "grid_indices_exact": true,
+      "mach_max_abs": 2.2649765014648438e-06,
+      "mach_max_relative": 1.326892643001839e-06,
+      "density_jump_max_abs": 4.76837158203125e-06,
+      "density_jump_max_relative": 2.3159674374978287e-06,
+      "thermalization_flux_max_abs": 4.7497451305389404e-08,
+      "thermalization_flux_max_relative": 1.1893322494085696e-05,
+      "positions_max_abs": 2.2351741790771484e-07,
+      "positions_max_relative": 1.5881761765950265e-06,
+      "normal_max_angle_degrees": 0.0008701224256545763,
+      "downstream_samples_changed_over_tenth_cell": []
+    },
+    {
+      "event": 4,
+      "time": 0.10000000149011612,
+      "surface_samples": 1382,
+      "grid_indices_exact": true,
+      "mach_max_abs": 3.039836883544922e-05,
+      "mach_max_relative": 1.5960152443865484e-05,
+      "density_jump_max_abs": 0.0025725364685058594,
+      "density_jump_max_relative": 0.0014176330559970969,
+      "thermalization_flux_max_abs": 5.932524800300598e-07,
+      "thermalization_flux_max_relative": 9.126352996158766e-05,
+      "positions_max_abs": 7.152557373046875e-07,
+      "positions_max_relative": 5.6422541050465055e-06,
+      "normal_max_angle_degrees": 0.0035546909208294133,
+      "downstream_samples_changed_over_tenth_cell": [
+        {
+          "sample_index": 133,
+          "grid_index": [
+            4,
+            15,
+            28
+          ],
+          "online_distance_cells": 1.0000007703686595,
+          "offline_distance_cells": 0.7500001406260576,
+          "online_density_jump": 1.8172427415847778,
+          "offline_density_jump": 1.814670205116272
+        }
+      ]
+    }
+  ],
+  "strict_failed_fields": 23,
+  "full_state_comparison_available": false,
+  "physics_changed": false,
+  "tolerances_changed": false,
+  "all_flow_fields_pass_strict_policy": true,
+  "all_histogram_and_discrete_fields_match": true,
+  "recorded_sources_match_local_checkout": true,
+  "input_sha256": {
+    "outputs/hydro_turbulence_pilot_iwr_n032/metadata.json": "0f4673757ed0c2b7f471dab131383a3fcdc118658e536140aba0f39226d4073e",
+    "outputs/hydro_turbulence_pilot_iwr_n032/online/surfaces_0000.npz": "194ec1ba087a1f3e598c8467c89314d29209191e2bf611d5a96d8b817f153b20",
+    "outputs/hydro_turbulence_pilot_iwr_n032/offline_reference/surfaces_0000.npz": "194ec1ba087a1f3e598c8467c89314d29209191e2bf611d5a96d8b817f153b20",
+    "outputs/hydro_turbulence_pilot_iwr_n032/online/surfaces_0001.npz": "679d27dc39972099bab9c7a8dce58cb977e5041ff96b570859d0b570fd30b8af",
+    "outputs/hydro_turbulence_pilot_iwr_n032/offline_reference/surfaces_0001.npz": "679d27dc39972099bab9c7a8dce58cb977e5041ff96b570859d0b570fd30b8af",
+    "outputs/hydro_turbulence_pilot_iwr_n032/online/surfaces_0002.npz": "f197ef3563e8f2f5726d77c56877fd0238e5f5de186c13dd855755532565b97d",
+    "outputs/hydro_turbulence_pilot_iwr_n032/offline_reference/surfaces_0002.npz": "f197ef3563e8f2f5726d77c56877fd0238e5f5de186c13dd855755532565b97d",
+    "outputs/hydro_turbulence_pilot_iwr_n032/online/surfaces_0003.npz": "0465fdab5100ce205f9cf43f2495043fd8eff8fa3ca0043e7d92d3784307e79a",
+    "outputs/hydro_turbulence_pilot_iwr_n032/offline_reference/surfaces_0003.npz": "c95482308641771fbb84e9b53e479036bb914fa9b05a16c16e08a8f11ee29320",
+    "outputs/hydro_turbulence_pilot_iwr_n032/online/surfaces_0004.npz": "483968fc6185bf35ee8678bb72c7975905a7b27dac985cd70546f3532d610289",
+    "outputs/hydro_turbulence_pilot_iwr_n032/offline_reference/surfaces_0004.npz": "3952ed188d7877ca1f994a93eb32b557bf9445f10bfd4167cab22483efb993c5",
+    "outputs/hydro_turbulence_pilot_iwr_n032/online/histograms_0000.npz": "48b98002aff33c99e83f9e54c77e15e88be70d26baea58be215950d465421c88",
+    "outputs/hydro_turbulence_pilot_iwr_n032/offline_reference/histograms_0000.npz": "48b98002aff33c99e83f9e54c77e15e88be70d26baea58be215950d465421c88",
+    "outputs/hydro_turbulence_pilot_iwr_n032/online/histograms_0001.npz": "3a56558f475d4beef0700eff0489a8c5438e297271cb83422d2fe91fc1a41930",
+    "outputs/hydro_turbulence_pilot_iwr_n032/offline_reference/histograms_0001.npz": "3a56558f475d4beef0700eff0489a8c5438e297271cb83422d2fe91fc1a41930",
+    "outputs/hydro_turbulence_pilot_iwr_n032/online/histograms_0002.npz": "5208037f9bc31d9b7c4dfdd1c622dd9b848952bf91d26d126cffe08e1ac28801",
+    "outputs/hydro_turbulence_pilot_iwr_n032/offline_reference/histograms_0002.npz": "5208037f9bc31d9b7c4dfdd1c622dd9b848952bf91d26d126cffe08e1ac28801",
+    "outputs/hydro_turbulence_pilot_iwr_n032/online/histograms_0003.npz": "0826c469b4350a9077dab7f988973a611c7bc437ad44a95c92abfac5522d8b3a",
+    "outputs/hydro_turbulence_pilot_iwr_n032/offline_reference/histograms_0003.npz": "0826c469b4350a9077dab7f988973a611c7bc437ad44a95c92abfac5522d8b3a",
+    "outputs/hydro_turbulence_pilot_iwr_n032/online/histograms_0004.npz": "f96af423af25e07a256071efa0fdfd83f0db091ef21f705a343df8bb238cf509",
+    "outputs/hydro_turbulence_pilot_iwr_n032/offline_reference/histograms_0004.npz": "f96af423af25e07a256071efa0fdfd83f0db091ef21f705a343df8bb238cf509",
+    "outputs/hydro_turbulence_pilot_iwr_n032/online/slice_0000.npz": "fa54247da6beae90ca5f83c0e435dd266e658655cdae41f6bfabfaf249e92f06",
+    "outputs/hydro_turbulence_pilot_iwr_n032/offline_reference/slice_0000.npz": "fa54247da6beae90ca5f83c0e435dd266e658655cdae41f6bfabfaf249e92f06",
+    "outputs/hydro_turbulence_pilot_iwr_n032/online/slice_0001.npz": "ed7500038dcf147d3de230bbddb4c101612f708d8576c9788ed2c57e39101862",
+    "outputs/hydro_turbulence_pilot_iwr_n032/offline_reference/slice_0001.npz": "e1330b8790f8985e2061c0f93467a421246c3f274d98cb59227f7abe93f26b47",
+    "outputs/hydro_turbulence_pilot_iwr_n032/online/slice_0002.npz": "8f73050fafa110a6599ba178cac0fdb37d10a1af7f7080c82ba8c9a82ba43f8d",
+    "outputs/hydro_turbulence_pilot_iwr_n032/offline_reference/slice_0002.npz": "4fcbfdb9fda0fecc081b8fec3eb6247bdbcdf71551a2c629dae4128cb9ec4be1",
+    "outputs/hydro_turbulence_pilot_iwr_n032/online/slice_0003.npz": "7a64c7d48a4644db37e40278e0c1ae17af9f90598e01747f5107696b44c989f5",
+    "outputs/hydro_turbulence_pilot_iwr_n032/offline_reference/slice_0003.npz": "6f48657ae1380ff3da1e135d9239bb58ff4139284eff5b19c69301d81ed92297",
+    "outputs/hydro_turbulence_pilot_iwr_n032/online/slice_0004.npz": "6de9f8f1a394823150feee186fe4a93fbf1ce766315d235127fe292d0fbd7c0d",
+    "outputs/hydro_turbulence_pilot_iwr_n032/offline_reference/slice_0004.npz": "bcfb369cd10fe389ea01877183cce2e14966a3bf5f5366181888104e0579e5bb",
+    "outputs/hydro_turbulence_pilot_iwr_n032/online/history.csv": "0c7833074beb4fc2f9372781f70bd5a8c315529236a2f853fddacc944ce9b2b4",
+    "outputs/hydro_turbulence_pilot_iwr_n032/offline_reference/history.csv": "14791afba931461f2c1eecaf47e757658bff4075a53fba1166c5c10b4337d340",
+    "outputs/hydro_turbulence_pilot_iwr_n032/online/flow_history.csv": "d7ed71812ca86f83b1348d22137fb13622beae516b7b94df4a3957a43b3840c7",
+    "outputs/hydro_turbulence_pilot_iwr_n032/offline_reference/flow_history.csv": "0dbdbdba6cca7b5752ceeb85458b599dbd167242c2c78c942586ad7688036233"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "compared_trials": 3,
+  "all_final_gas_hashes_exact": true,
+  "driving_hashes_and_iterations_exact": true,
+  "warmup_hashes_also_checked": true,
+  "primary_products_match": true,
+  "repeated_tracking_and_energy_records_exact": true,
+  "reference_tracking_and_power_energy_match": true,
+  "reference_candidate_score_max_absolute_difference": 3.552713678800501e-15,
+  "compared_group_observations_across_trials": 396,
+  "verification_outside_timings": true,
+  "scope": "Execution and reference-model consistency, not physical identity, completeness or gas-energy validation.",
+  "source_fingerprints_match": true,
+  "gpu_recorded_reference_score_difference": 0.0,
+  "local_reference_score_atol": 1e-12,
+  "acceptance_rules_or_tolerances_changed": false,
+  "scope_local": "Fresh copied-product replay and saved hashes; final full gas arrays are not independently rechecked locally."
+}

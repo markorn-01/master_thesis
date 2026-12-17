@@ -1,0 +1,3 @@
+mode,repeats,median_workflow_seconds,min_workflow_seconds,max_workflow_seconds,overhead_vs_diagnostics_percent,compile_seconds,median_output_payload_bytes,sampled_peak_gpu_process_mib,worker_peak_host_rss_bytes
+diagnostics,3,9.130779591971077,9.006420449004509,9.182454677997157,0.0,37.49637282197364,43549473,686.0,1164673024
+tracked,3,19.734591262065805,19.53011387900915,20.352102510049008,116.13259922974075,37.88217385811731,46805187,686.0,1173843968

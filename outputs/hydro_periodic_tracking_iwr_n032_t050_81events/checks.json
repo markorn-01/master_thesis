@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "scope": "Flow health only; primary/tracking agreement is in equivalence.json.",
+  "mass_relative_error": 1.1920928955078125e-07,
+  "finite_positive_flow": true,
+  "driven_motion_present": true,
+  "events": 81
+}

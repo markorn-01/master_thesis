@@ -1,0 +1,22 @@
+{
+  "tests_passed": 52,
+  "modules": [
+    "tests.experiments.test_periodic_event_tracking",
+    "tests.experiments.test_event_tracking",
+    "tests.experiments.test_expanded_event_tracking",
+    "tests.experiments.test_streaming_history",
+    "tests.experiments.test_surface_history",
+    "tests.experiments.test_delayed_support"
+  ],
+  "controlled_periodic_cases_pass": true,
+  "translation_checks_passed": 35,
+  "independent_support_checks_passed": 7,
+  "source_sha256": {
+    "experiments/astrolink/event_tracking.py": "d17a9482a83b4a0b91ca36a3a43d78d4e94730af61f22903d659af35a09d168a",
+    "experiments/astrolink/expanded_event_tracking.py": "f9809aaf517ce43e244745be5ef6b799bb40b7acf98d72fb216771cf0ededcad",
+    "experiments/astrolink/periodic_geometry.py": "d9f552c44dfca91bba835bbadacc7f2aeb869869325beba4e0d79cab0b6caa4e",
+    "experiments/astrolink/delayed_support.py": "994c472862d8b5cf445834500aacb5a7f5abc100ab1aabad1029899ec8e6b303"
+  },
+  "all_saved_matching_input_source_and_interval_hashes_match": true,
+  "no_new_gpu_run": true
+}

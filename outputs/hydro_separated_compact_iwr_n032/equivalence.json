@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "compared_fields": 235,
+  "saved_products_match": true,
+  "histogram_counts_exact": true,
+  "surface_catalogs_match": true,
+  "background_slices_match": true,
+  "flow_histories_match": true,
+  "scalar_histories_match": true,
+  "final_gas_state_matches": true,
+  "final_gas_state_exact": true,
+  "final_full_state_comparison_completed": true,
+  "intermediate_full_state_comparison_completed": false,
+  "physics_or_tolerances_changed": false,
+  "rtol": 1e-06,
+  "atol": 1e-08,
+  "scope": "Compact output and final full-state comparison; intermediate online full states are not captured.",
+  "shared_hydro_executable": true,
+  "driving_carry_matches": true,
+  "driving_carry_exact": true,
+  "segment_iteration_counts_match": true,
+  "online_segment_iterations": [
+    3,
+    6,
+    8,
+    10
+  ],
+  "reference_segment_iterations": [
+    3,
+    6,
+    8,
+    10
+  ]
+}

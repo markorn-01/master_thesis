@@ -52,6 +52,8 @@ def delayed_support(catalogs, times, current, future_results=None, *, predict=Tr
     for data in catalogs:
         validate_catalog(data)
     p = current['parameters']
+    if p.get('periodic_box') is not None:
+        raise ValueError('Periodic adjacent matching is supported, but periodic delayed support/motion is not yet ported.')
     fixed = dict(coverage=.5, exclusive_fraction=.1, distance_weight=.25,
                  normal_angle=60., tie_tolerance=1e-8, max_partners=5)
     if any(p.get(k) != value for k, value in fixed.items()):
@@ -73,6 +75,8 @@ def delayed_support(catalogs, times, current, future_results=None, *, predict=Tr
         if not future_results:
             raise ValueError('Derive future adjacent results before delayed support.')
         for future in future_results:
+            if future['parameters'].get('periodic_box') is not None:
+                raise ValueError('Periodic future matches require periodic delayed support/motion, which is not yet ported.')
             if any(future['parameters'].get(k) != value for k, value in fixed.items()):
                 raise ValueError('Future seeds must use the frozen adjacent model.')
         selected, seeds, protected = prepare_window(catalogs, current, future_results)

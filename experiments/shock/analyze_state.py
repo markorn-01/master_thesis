@@ -25,14 +25,25 @@ from astronomix._physics_modules._shock_finder._shock_zones import (
 from astronomix._physics_modules._shock_finder._energy_dissipation import calculate_thermal_energy_flux
 
 
-def analyze_shock_state_device(state, config, registered_variables, helper_data):
+def analyze_shock_state_device(state, config, registered_variables, helper_data, *, periodic=False, periodic_halo=16,
+                               _return_sample_coordinates=False):
     """JAX-only shared computations; safe to call inside a solver callback.
 
     Returns the baseline finder result, profile-aware Mach and flux, and the
     full profile samples (P2, P1, rho2, rho1, valid, distances). No host transfer
     or data-dependent array packing occurs here. Diagnostic alternatives remain
     in the host adapter below for backwards compatibility.
+    Periodic mode appends actual center/downstream/upstream query coordinates
+    in padded array-index units to the sample tuple (halo origin not removed).
     """
+    if periodic:
+        from experiments.shock.periodic import prepare_periodic_state,crop_result,crop_grid
+        padded,extended,helper=prepare_periodic_state(state,config,registered_variables,periodic_halo)
+        result,mach,flux,samples=analyze_shock_state_device(padded,extended,registered_variables,helper,
+                                                        _return_sample_coordinates=True)
+        shape=state.shape[1:]
+        return (crop_result(result,shape,periodic_halo),crop_grid(mach,shape,periodic_halo),
+                crop_grid(flux,shape,periodic_halo),tuple(crop_grid(x,shape,periodic_halo) for x in samples))
     result = find_shocks_pfrommer(
         jnp.asarray(state),
         config,
@@ -72,11 +83,13 @@ def analyze_shock_state_device(state, config, registered_variables, helper_data)
             result.shock_direction
             * result.shock_surface_offsets[jnp.newaxis, ...]
         ),
+        return_coordinates=_return_sample_coordinates,
     )
     return result, profile_mach_numbers, profile_thermal_energy_flux, profile_samples
 
 
-def analyze_shock_state(state, config, registered_variables, helper_data, *, center=None):
+def analyze_shock_state(state, config, registered_variables, helper_data, *, center=None,
+                        periodic=False, periodic_halo=16):
     """Analyze one unpadded Cartesian hydrodynamic state.
 
     ``center`` defines only the radial diagnostic origin; it does not affect
@@ -89,6 +102,29 @@ def analyze_shock_state(state, config, registered_variables, helper_data, *, cen
     expected_shape = tuple(helper_data.geometric_centers.shape[:-1])
     if tuple(state.shape[1:]) != expected_shape:
         raise ValueError("State must be unpadded and match the helper-data grid.")
+    if periodic:
+        from experiments.shock.periodic import prepare_periodic_state
+        padded,extended,helper=prepare_periodic_state(state,config,registered_variables,periodic_halo)
+        lengths=np.asarray(tuple(config.box_size),dtype=float)
+        origin=lengths/2 if center is None else np.asarray(center,dtype=float)
+        if origin.shape!=(3,) or not np.isfinite(origin).all():
+            raise ValueError('center must contain three finite coordinates.')
+        padding=periodic_halo*float(config.grid_spacing)
+        full,offsets=_analyze_shock_state_with_offsets(padded,extended,registered_variables,helper,center=origin+padding)
+        crop=tuple(slice(periodic_halo,periodic_halo+n) for n in state.shape[1:])
+        result={key:value[crop] for key,value in full.items()}
+        # Reconstruct on the original grid: subtracting the halo origin from
+        # linspace-generated padded centers can lose precision at a seam.
+        result['refined_centers']=np.mod(np.asarray(helper_data.geometric_centers)+
+            float(config.grid_spacing)*offsets[crop][...,None]*result['shock_direction'],lengths)
+        delta=(result['refined_centers']-origin+lengths/2)%lengths-lengths/2
+        result['refined_radii']=np.linalg.norm(delta,axis=-1)
+        return result
+    return _analyze_shock_state_with_offsets(state,config,registered_variables,helper_data,center=center)[0]
+
+
+def _analyze_shock_state_with_offsets(state,config,registered_variables,helper_data,*,center=None):
+    """Keep offsets internally for precise remapping without changing host keys."""
     result, profile_mach_numbers, profile_thermal_energy_flux, profile_samples = (
         analyze_shock_state_device(state, config, registered_variables, helper_data)
     )
@@ -181,7 +217,7 @@ def analyze_shock_state(state, config, registered_variables, helper_data, *, cen
         refined_centers - star_position,
         axis=-1,
     )
-    return {
+    fields = {
         "surface_mask": surface_mask,
         "refined_centers": refined_centers,
         "refined_radii": refined_radii,
@@ -235,3 +271,4 @@ def analyze_shock_state(state, config, registered_variables, helper_data, *, cen
             profile_thermal_energy_flux
         ),
     }
+    return fields,surface_offsets

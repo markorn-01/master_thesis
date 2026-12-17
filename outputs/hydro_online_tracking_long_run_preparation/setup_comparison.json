@@ -1,0 +1,18 @@
+{
+  "preflight_passed": true,
+  "compared_settings": [
+    "num_cells",
+    "requested_times",
+    "t_end",
+    "cfl",
+    "seed",
+    "initial_pressure",
+    "driving_velocity",
+    "periodic_analysis",
+    "mhd",
+    "winds"
+  ],
+  "differing_settings": [],
+  "gpu_run_completed": false,
+  "reference": "outputs/hydro_turbulence_cadence_iwr_n032_81events/metadata.json"
+}

@@ -1,0 +1,60 @@
+{
+  "experiment_completed": true,
+  "finding": "boundary_candidate_does_not_remove_mismatch",
+  "boundary_candidate_passed": false,
+  "control_passed": false,
+  "settings_differing_beyond_boundary": [],
+  "results": {
+    "control": {
+      "returncode": 1,
+      "comparison_complete": true,
+      "equivalence": {
+        "passed": false,
+        "compared_fields": 235,
+        "saved_products_match": false,
+        "histogram_counts_exact": true,
+        "surface_catalogs_match": false,
+        "background_slices_match": false,
+        "flow_histories_match": true,
+        "scalar_histories_match": false,
+        "final_gas_state_matches": false,
+        "final_gas_state_exact": false,
+        "final_full_state_comparison_completed": true,
+        "intermediate_full_state_comparison_completed": false,
+        "physics_or_tolerances_changed": false,
+        "rtol": 1e-06,
+        "atol": 1e-08,
+        "scope": "Compact output and final full-state comparison; intermediate online full states are not captured."
+      },
+      "error": "Strict equivalence failed; all checks were saved in verification_detailed.json."
+    },
+    "boundary": {
+      "returncode": 1,
+      "comparison_complete": true,
+      "equivalence": {
+        "passed": false,
+        "compared_fields": 235,
+        "saved_products_match": false,
+        "histogram_counts_exact": true,
+        "surface_catalogs_match": false,
+        "background_slices_match": false,
+        "flow_histories_match": true,
+        "scalar_histories_match": false,
+        "final_gas_state_matches": false,
+        "final_gas_state_exact": false,
+        "final_full_state_comparison_completed": true,
+        "intermediate_full_state_comparison_completed": false,
+        "physics_or_tolerances_changed": false,
+        "rtol": 1e-06,
+        "atol": 1e-08,
+        "scope": "Compact output and final full-state comparison; intermediate online full states are not captured."
+      },
+      "error": "Strict equivalence failed; all checks were saved in verification_detailed.json."
+    }
+  },
+  "comparison_source_sha256": "dd915b3d78b7125b404536e630af2882870dafbf006dcf22ba831c263bae63de",
+  "comparison_source_unchanged": true,
+  "acceptance_tolerances_changed": false,
+  "per_step_host_recording": false,
+  "scope": "Compact products and final-state agreement only. Not full-trajectory or physical validation; no performance claim or automatic default change."
+}

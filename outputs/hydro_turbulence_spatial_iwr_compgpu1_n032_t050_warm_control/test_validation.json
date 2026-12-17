@@ -1,0 +1,10 @@
+{
+  "tests_passed": 13,
+  "modules": [
+    "tests.experiments.test_turbulence_spatial_animation",
+    "tests.experiments.test_turbulence_evolution_review"
+  ],
+  "all_input_and_source_hashes_still_match": true,
+  "all_21_saved_events_decoded": true,
+  "no_display_subsampling_for_this_run": true
+}

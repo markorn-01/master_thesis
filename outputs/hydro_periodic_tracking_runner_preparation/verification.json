@@ -1,0 +1,19 @@
+{
+  "preparation_passed": true,
+  "tests_passed": 27,
+  "tracking_runner_controls": 6,
+  "cpu16_end_to_end_passed": true,
+  "cpu32_preflight_accepted": false,
+  "cpu32_untracked_control_primary_files_exact": 65,
+  "cpu32_mass_tolerance_changed": false,
+  "gpu32_preflight_passed": true,
+  "gpu32_validation_completed": false,
+  "code_fingerprints_authoritative": true,
+  "cpu_control_run_from_uncommitted_working_tree": true,
+  "remaining": "Commit/push, then validate the opt-in tracked runner on GPU32 with 25 events through t=0.15.",
+  "source_sha256": {
+    "experiments/turbulence/run_tracked_pilot.py": "bc680831e6d11aa15fbe628909cb2c348f3d977c220b4a1b19beceafabad54d3",
+    "experiments/turbulence/tracking_products.py": "bd58cb060d404cf1fb6877f1a46c89a3da73001cb5032934859445e4cd3b91bb",
+    "tests/experiments/test_periodic_tracking_runner.py": "e70f58f82a95a1090588a3bc4767fb870a5b7d7d039909bf785b2d1f0e4b39f7"
+  }
+}

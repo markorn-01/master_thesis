@@ -1,0 +1,22 @@
+{
+  "scope": "CPU compiler buffer plans for one coordinate-export profile sampler; not GPU memory or full workflow fit.",
+  "shape": [
+    32,
+    32,
+    32
+  ],
+  "reference": {
+    "temp_size_in_bytes": 38240512,
+    "argument_size_in_bytes": 688128,
+    "output_size_in_bytes": 1998928,
+    "alias_size_in_bytes": 0,
+    "planned_total_bytes": 40927568
+  },
+  "streamed": {
+    "temp_size_in_bytes": 6849008,
+    "argument_size_in_bytes": 688128,
+    "output_size_in_bytes": 1998928,
+    "alias_size_in_bytes": 0,
+    "planned_total_bytes": 9536064
+  }
+}

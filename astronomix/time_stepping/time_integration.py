@@ -58,6 +58,10 @@ from astronomix._finite_difference._timestep_estimation._timestep_estimator impo
 from astronomix._modules._iteration_level_updates import _iteration_level_updates
 from astronomix._modules._stellar_wind.activation import limit_wind_timestep
 from astronomix._modules._turbulent_forcing._turbulent_forcing import _init_ou_forcing_state
+from astronomix._modules._turbulence_driving import (
+    init_turbulence_driving, advance_turbulence_driving,
+    apply_turbulence_driving, update_interval, velocity_dispersion,
+)
 from astronomix._snapshotting._snapshot_diagnostics import (
     build_snapshot_store,
     record_snapshot,
@@ -105,6 +109,8 @@ class LoopState(NamedTuple):
     primitive_state: Any
     key: Any
     forcing: Any = None
+    # Separate mode state: legacy forcing/checkpoint fields keep their meaning.
+    driving_state: Any = None
 
 
 # @jaxtyped(typechecker=typechecker)
@@ -116,6 +122,8 @@ def time_integration(
     snapshot_callable = None,
     sharding: Union[NoneType, jax.NamedSharding] = None,
     restart_state: Union[NoneType, "LoopState"] = None,
+    *,
+    step_observer=None,
 ) -> Union[STATE_TYPE, SnapshotData]:
     """
     Integrate the fluid equations in time. For the options of
@@ -158,6 +166,11 @@ def time_integration(
             Its ``primitive_state`` slot is ignored; pass the restored state as
             the ``primitive_state`` argument. Mainly used together with
             ``snapshot_storage_mode == TO_DISK`` and ``params.t_start``.
+        step_observer: Optional validation callable invoked after each driven
+            step as ``(time_start, dt, driving_state, hydro_state, driven_state)``.
+            Gas arrays include ghost cells. The observer is traced inside JIT;
+            use ``jax.debug.callback`` to receive data on the host. Observation
+            changes the compiled recording graph and is not a performance mode.
 
     Returns:
         Depending on the configuration (return_snapshots, num_snapshots)
@@ -165,6 +178,28 @@ def time_integration(
         integration of snapshots of the time evolution.
 
     """
+
+    if step_observer is not None and (
+            not config.turbulence_driving_config.turbulence_driving
+            or config.snapshot_storage_mode == TO_DISK
+            or config.differentiation_mode != FORWARDS
+            or sharding is not None or config.runtime_debugging):
+        raise ValueError('Step observation is limited to forward, unsharded, in-memory turbulence validation without runtime debugging.')
+
+    if config.turbulence_driving_config.turbulence_driving:
+        driving = params.turbulence_driving_params
+        values = np.asarray([driving.velocity, driving.k_driving, driving.solenoidal_weight], dtype=float)
+        amplitude = np.asarray(driving.amplitude_factor, dtype=float)
+        if (not np.isfinite(values).all() or values[0] <= 0 or values[1] <= 0
+                or not 0 <= values[2] <= 1 or not np.isfinite(amplitude).all()
+                or (amplitude < 0).any() or amplitude.shape not in ((), (3,))):
+            raise ValueError('Driving requires positive finite velocity/k_driving, weight in [0,1], and nonnegative scalar or three-component amplitude.')
+        if restart_state is not None or float(params.t_start) != 0 or sharding is not None:
+            raise ValueError('The Phase 6 driving pilot starts at t=0 on one unsharded device; restart is not ported.')
+        if config.fixed_timestep:
+            limit = float(update_interval(config.turbulence_driving_config, driving)) / 2
+            if config.num_timesteps <= 0 or float(params.t_end)/config.num_timesteps > limit*(1+1e-6):
+                raise ValueError('Fixed driving timesteps must not exceed half the pattern-update interval.')
 
     # Validate callback-only schedules before entering a compiled loop. Keep
     # the established stored-snapshot path and its precedence unchanged.
@@ -259,7 +294,8 @@ def time_integration(
             static_argnames=[
                 "config",
                 "registered_variables",
-                "snapshot_callable"
+                "snapshot_callable",
+                "step_observer",
             ],
             donate_argnames=["state"],
         )
@@ -269,7 +305,8 @@ def time_integration(
             static_argnames=[
                 "config",
                 "registered_variables",
-                "snapshot_callable"
+                "snapshot_callable",
+                "step_observer",
             ],
         )
 
@@ -318,6 +355,7 @@ def time_integration(
                 registered_variables,
                 helper_data_pad,
                 snapshot_callable,
+                step_observer=step_observer,
             ).compile()
             compiled_stats = compiled_step.memory_analysis()
             if compiled_stats is not None:
@@ -355,6 +393,7 @@ def time_integration(
                         registered_variables,
                         helper_data_pad,
                         snapshot_callable,
+                        step_observer=step_observer,
                     ).compile()
 
             start_time = timer()
@@ -368,6 +407,7 @@ def time_integration(
                 registered_variables,
                 helper_data_pad,
                 snapshot_callable,
+                step_observer=step_observer,
             )
 
         # For certain backend/size combinations (notably FD JAX at large
@@ -469,7 +509,9 @@ def _build_initial_loop_state(primitive_state, config, params, restart_state=Non
         return LoopState(primitive_state, restart_state.key, restart_state.forcing)
 
     key0, forcing0 = _seed_key_and_forcing(config, params)
-    return LoopState(primitive_state, key0, forcing0)
+    driving_state = (init_turbulence_driving(config.turbulence_driving_config, primitive_state.dtype)
+                     if config.turbulence_driving_config.turbulence_driving else None)
+    return LoopState(primitive_state, key0, forcing0, driving_state)
 
 
 def _integrate_core(
@@ -480,6 +522,7 @@ def _integrate_core(
     snapshot_callable,
     initial_loop_state: "LoopState",
     original_shape,
+    step_observer=None,
 ):
     """Drive the time loop on an already-padded initial carry.
 
@@ -542,6 +585,8 @@ def _integrate_core(
         primitive_state = state.primitive_state
         key = state.key
         forcing = state.forcing
+        driving_state = state.driving_state
+        driving = config.turbulence_driving_config.turbulence_driving
 
         # determine the time step size
         if not config.fixed_timestep:
@@ -609,9 +654,20 @@ def _integrate_core(
         if callback_only or (config.exact_end_time and not config.use_specific_snapshot_timepoints):
             dt = jnp.minimum(dt, params.t_end - time)
 
+        if driving and not config.fixed_timestep:
+            dt = jnp.minimum(dt, jax.lax.stop_gradient(
+                .5 * update_interval(config.turbulence_driving_config, params.turbulence_driving_params)))
+
         # A source must not inject before its start or be delayed until an
         # unrelated output event. Land exactly on the next activation boundary.
         dt = limit_wind_timestep(time, dt, config.wind_config.source_start_times)
+
+        if driving:
+            measured_dispersion = (velocity_dispersion(primitive_state, config, registered_variables)
+                                  if config.turbulence_driving_config.amplitude_auto_adjust else None)
+            driving_state = advance_turbulence_driving(
+                driving_state, time + dt, config.turbulence_driving_config,
+                params.turbulence_driving_params, measured_dispersion)
 
         # modules that run every time step
         key, forcing, primitive_state = _iteration_level_updates(
@@ -632,7 +688,24 @@ def _integrate_core(
                 helper_data_pad, registered_variables,
             )
 
-        return dt, LoopState(primitive_state, key, forcing)
+        if driving:
+            # Upstream's discrete end-of-step velocity kick, including its
+            # bulk-momentum correction. Internal energy is unchanged by the
+            # kick; the hydro step converts resolved kinetic energy to heat.
+            if config.turbulence_driving_barrier:
+                # Identity in value: prevent compiler fusion across this
+                # opt-in boundary without callbacks or per-step host copies.
+                primitive_state = jax.lax.optimization_barrier(primitive_state)
+            if step_observer is not None:
+                before_driving_kick = primitive_state
+            primitive_state = apply_turbulence_driving(
+                primitive_state, driving_state, dt, config, params, registered_variables)
+            if config.boundary_handling != PERIODIC_ROLL:
+                primitive_state = _boundary_handler(primitive_state, config, registered_variables, params)
+            if step_observer is not None:
+                step_observer(time, dt, driving_state, before_driving_kick, primitive_state)
+
+        return dt, LoopState(primitive_state, key, forcing, driving_state)
 
     def _record_snapshot(time, state, store, idx):
         """Record snapshot ``idx`` (the requested diagnostics)."""
@@ -764,6 +837,7 @@ def _time_integration(
     helper_data_pad: Union[HelperData, NoneType],
     snapshot_callable = None,
     initial_loop_state: Union["LoopState", NoneType] = None,
+    step_observer=None,
 ) -> Union[STATE_TYPE, StateStruct, SnapshotData]:
     """
     Time integration.
@@ -810,6 +884,7 @@ def _time_integration(
         snapshot_callable,
         initial_loop_state,
         original_shape,
+        step_observer=step_observer,
     )
 
     primitive_state = loop_state.primitive_state

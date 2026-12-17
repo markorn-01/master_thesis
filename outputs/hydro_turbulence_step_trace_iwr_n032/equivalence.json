@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "events": 5,
+  "full_state_comparison_completed": true,
+  "evolving_states_match": true,
+  "final_gas_state_matches": true,
+  "final_gas_state_exact": true,
+  "identical_input_analysis_matches": true,
+  "independent_workflow_products_match": true,
+  "repeated_stored_solver_exact": true,
+  "repeated_standalone_analyzer_exact": true,
+  "replay_input_states_bitwise_equal_to_online": true,
+  "physics_or_tolerances_changed": false,
+  "rtol": 1e-06,
+  "atol": 1e-08,
+  "findings": [
+    "evolution_and_identical_input_analysis_pass_strict_checks"
+  ],
+  "step_trace": {
+    "comparison_complete": true,
+    "compared_steps": 27,
+    "schedule_exact": true,
+    "schedule_passed": true,
+    "patterns_exact": true,
+    "patterns_passed": true,
+    "driving_state_exact": true,
+    "driving_state_passed": true,
+    "post_hydro_exact": true,
+    "post_hydro_passed": true,
+    "post_kick_exact": true,
+    "post_kick_passed": true,
+    "first_differences": {
+      "schedule_first_nonexact": null,
+      "schedule_first_strict_failure": null,
+      "patterns_first_nonexact": null,
+      "patterns_first_strict_failure": null,
+      "driving_state_first_nonexact": null,
+      "driving_state_first_strict_failure": null,
+      "post_hydro_first_nonexact": null,
+      "post_hydro_first_strict_failure": null,
+      "post_kick_first_nonexact": null,
+      "post_kick_first_strict_failure": null
+    }
+  },
+  "observed_step_counts": {
+    "online": 27,
+    "offline_reference": 27,
+    "stored_repeat": 27
+  }
+}

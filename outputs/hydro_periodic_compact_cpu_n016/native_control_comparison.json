@@ -1,0 +1,9 @@
+{
+  "comparison": "Periodic analysis enabled versus the earlier native-analysis CPU control",
+  "periodic_run": "outputs/hydro_periodic_compact_cpu_n016",
+  "native_run": "outputs/hydro_separated_compact_cpu_n016",
+  "periodic_final_gas_sha256": "3076ebfcbf2ff30435656be096dccc0dc88fc02ccefb078b5b4571a57eaaf755",
+  "native_final_gas_sha256": "3076ebfcbf2ff30435656be096dccc0dc88fc02ccefb078b5b4571a57eaaf755",
+  "final_gas_hashes_exact": true,
+  "scope": "Same 16 cubed initial setup and schedule. Checks the final gas state; complete intermediate online states were not recorded."
+}

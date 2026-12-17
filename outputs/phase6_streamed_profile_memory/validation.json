@@ -1,0 +1,18 @@
+{
+  "status": "local_checks_complete_gpu_retry_pending",
+  "tests_passed": 93,
+  "num_cells": 32,
+  "events": 73,
+  "online_offline_passed": true,
+  "compared_primary_fields": 3539,
+  "tracking_and_energy_events": 73,
+  "reference_sampler_revision": "5f9d1f74529f1256304d7f6f2039a91b1839a1ee",
+  "source_sha256": {
+    "astronomix/_physics_modules/_shock_finder/_shock_zones.py": "67c6f968e1c8ae1a9eebf66363f1992d2bff408f7fd8c047cd634d93265ebd30",
+    "experiments/turbulence/HOST_REDUCTIONS.json": "af683f9be7b2438dd670f431ca11f5a3d607630aa820a4fc3b2514e6aa013149",
+    "experiments/turbulence/four_wind_setup.py": "d87ab37b94695eacf70a444b193c06bf167f5842c71c93edbd85777532eec065"
+  },
+  "cross_version_full_product_strict_passed": false,
+  "cross_version_note": "Histograms and discrete fields match; 54 thermalization-flux arrays exceed the cross-version strict threshold. See old_new_primary_comparison.json. Existing within-version online/offline tolerances were not changed.",
+  "gpu_256_retry_executed": false
+}

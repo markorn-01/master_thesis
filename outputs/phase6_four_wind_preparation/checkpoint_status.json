@@ -1,0 +1,15 @@
+{
+  "baseline_frozen": true,
+  "cpu_main_and_matched_control_pass": true,
+  "events_per_run": 73,
+  "focused_tests_passed": 18,
+  "main_control_source_fingerprints_match": true,
+  "checked_control_animation_frames": 73,
+  "cpu_benchmark_passed": true,
+  "cpu_benchmark_measured_repetitions_per_mode": 3,
+  "thesis_results_and_limits_drafted": true,
+  "gpu_application_or_performance_evidence_present": false,
+  "remaining": "Repeat the fixed main/control and 32-cubed cost check on a chosen free GPU if GPU results are required; integrate the checked draft into the thesis.",
+  "algorithms_added_after_fixed_application": "none; source-count and diagnostic-sum adapters only",
+  "raw_or_superseded_trials_excluded_from_curated_checkpoint": true
+}

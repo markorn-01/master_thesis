@@ -1,0 +1,29 @@
+{
+  "num_cells": 32,
+  "num_analysis": 81,
+  "t_end": 0.5,
+  "initial_pressure": 0.5,
+  "cfl": 0.4,
+  "seed": 42,
+  "driving_velocity": 2.0,
+  "mhd": false,
+  "winds": false,
+  "periodic_analysis": true,
+  "dense_interval": 0.00625,
+  "coarse_stride": 4,
+  "coarse_events": 21,
+  "coarse_interval": 0.025,
+  "gates_physical": [
+    0.0234375,
+    0.0390625
+  ],
+  "grouping": {
+    "radius_cells": 1.5,
+    "max_angle_degrees": 60.0,
+    "min_display_size": 20
+  },
+  "same_trajectory_required": true,
+  "coarse_simulation_run": false,
+  "verification_snapshot_array_bytes": 53084160,
+  "scope": "Cadence sensitivity of geometric continuation, not physical identity, convergence or performance validation."
+}

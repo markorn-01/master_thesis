@@ -1,0 +1,14 @@
+{
+  "bounded_experiment_plan_complete": true,
+  "baseline_commit": "27763732624fdd84fbae9a728f03a615ed03cadb",
+  "gpu_main_and_matched_control_pass": true,
+  "local_copied_data_reviews_pass": true,
+  "gpu_benchmark_and_local_reference_checks_pass": true,
+  "benchmark_matches_standalone_application": true,
+  "checked_animation_frames": 73,
+  "figures_visually_inspected": true,
+  "thesis_results_and_limits_updated": true,
+  "physical_identity_or_source_ownership_claimed": false,
+  "new_experiments_required": false,
+  "remaining": "Review and integrate the checked results draft and figures into the thesis; do not extend the experimental scope."
+}

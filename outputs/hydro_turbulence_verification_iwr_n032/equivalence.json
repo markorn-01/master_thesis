@@ -1,0 +1,20 @@
+{
+  "passed": false,
+  "events": 5,
+  "full_state_comparison_completed": true,
+  "evolving_states_match": false,
+  "final_gas_state_matches": false,
+  "final_gas_state_exact": false,
+  "identical_input_analysis_matches": true,
+  "independent_workflow_products_match": false,
+  "repeated_stored_solver_exact": true,
+  "repeated_standalone_analyzer_exact": true,
+  "replay_input_states_bitwise_equal_to_online": true,
+  "physics_or_tolerances_changed": false,
+  "rtol": 1e-06,
+  "atol": 1e-08,
+  "findings": [
+    "online_and_stored_evolving_states_exceed_strict_tolerance",
+    "independent_workflow_products_exceed_strict_tolerance"
+  ]
+}

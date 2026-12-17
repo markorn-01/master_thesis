@@ -1,0 +1,601 @@
+{
+  "review_passed": true,
+  "run_status": "complete",
+  "backend": "gpu",
+  "jax": "0.6.2",
+  "python": "3.12.16",
+  "recorded_run_commit": "51214ee656169ad9f0885166e87d6e8c1c1b0422",
+  "events": 81,
+  "coarse_events": 21,
+  "saved_fields_compared": 3680,
+  "saved_fields_exact": 3680,
+  "histogram_counts_exact": true,
+  "input_source_product_fingerprints_checked": 468,
+  "remote_checkout_prefix_mappings": [
+    "/export/home/mngo/master_thesis/experiments/turbulence/compare_tracking_cadence.py",
+    "/export/home/mngo/master_thesis/experiments/turbulence/group_periodic.py",
+    "/export/home/mngo/master_thesis/experiments/turbulence/run_separated_pilot.py"
+  ],
+  "periodic_group_partitions_checked": 81,
+  "matched_gate_results_recomputed": 200,
+  "recomputed_matcher_results_fully_exact": 192,
+  "matcher_roundoff_records": [
+    {
+      "mode": "dense",
+      "parent_source_event": 17,
+      "child_source_event": 18,
+      "gate": 0.0390625,
+      "differences": [
+        {
+          "field": ".candidates[1].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 2.6916559849697714,
+          "recomputed": 2.691655984969772
+        },
+        {
+          "field": ".selection.exclusion_gaps.3",
+          "absolute_difference": 3.552713678800501e-15,
+          "recorded": 1.8782960496867922,
+          "recomputed": 1.8782960496867886
+        },
+        {
+          "field": ".events[1].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 2.6916559849697714,
+          "recomputed": 2.691655984969772
+        }
+      ]
+    },
+    {
+      "mode": "dense",
+      "parent_source_event": 18,
+      "child_source_event": 19,
+      "gate": 0.0390625,
+      "differences": [
+        {
+          "field": ".candidates[4].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 2.469893362734377,
+          "recomputed": 2.4698933627343775
+        }
+      ]
+    },
+    {
+      "mode": "dense",
+      "parent_source_event": 19,
+      "child_source_event": 20,
+      "gate": 0.0234375,
+      "differences": [
+        {
+          "field": ".higher_arity_audit[7].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 3.4246208591845044,
+          "recomputed": 3.424620859184505
+        },
+        {
+          "field": ".higher_arity_audit[8].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 3.531548893504117,
+          "recomputed": 3.5315488935041173
+        },
+        {
+          "field": ".higher_arity_audit[15].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 3.6773893273112344,
+          "recomputed": 3.677389327311234
+        },
+        {
+          "field": ".higher_arity_audit[17].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 3.443557970375186,
+          "recomputed": 3.4435579703751866
+        },
+        {
+          "field": ".higher_arity_audit[18].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 3.5504860046947986,
+          "recomputed": 3.550486004694799
+        },
+        {
+          "field": ".higher_arity_audit[19].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 3.5319320814700808,
+          "recomputed": 3.5319320814700803
+        },
+        {
+          "field": ".higher_arity_audit[24].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 3.4965638147168816,
+          "recomputed": 3.496563814716881
+        },
+        {
+          "field": ".higher_arity_audit[26].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 3.663051157512391,
+          "recomputed": 3.6630511575123905
+        },
+        {
+          "field": ".higher_arity_audit[27].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 3.7699791918320034,
+          "recomputed": 3.769979191832003
+        },
+        {
+          "field": ".higher_arity_audit[31].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 3.5175939116712374,
+          "recomputed": 3.517593911671237
+        },
+        {
+          "field": ".higher_arity_audit[32].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 3.6245219459908498,
+          "recomputed": 3.6245219459908493
+        },
+        {
+          "field": ".higher_arity_audit[42].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 3.3969723552095075,
+          "recomputed": 3.396972355209508
+        },
+        {
+          "field": ".higher_arity_audit[44].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 3.5954354453923565,
+          "recomputed": 3.595435445392356
+        },
+        {
+          "field": ".higher_arity_audit[45].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 3.6703877323246297,
+          "recomputed": 3.6703877323246292
+        },
+        {
+          "field": ".higher_arity_audit[47].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 3.8688508225074782,
+          "recomputed": 3.868850822507478
+        },
+        {
+          "field": ".higher_arity_audit[51].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 3.6164655423467122,
+          "recomputed": 3.616465542346712
+        },
+        {
+          "field": ".higher_arity_audit[52].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 3.7233935766663246,
+          "recomputed": 3.723393576666324
+        },
+        {
+          "field": ".higher_arity_audit[56].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 3.780859899378547,
+          "recomputed": 3.7808598993785476
+        },
+        {
+          "field": ".higher_arity_audit[62].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 3.7423306878570064,
+          "recomputed": 3.742330687857006
+        },
+        {
+          "field": ".higher_arity_audit[68].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 3.5480833511000327,
+          "recomputed": 3.5480833511000323
+        },
+        {
+          "field": ".higher_arity_audit[73].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.415579108969395,
+          "recomputed": 4.4155791089693945
+        },
+        {
+          "field": ".higher_arity_audit[76].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.595488275927526,
+          "recomputed": 4.595488275927527
+        },
+        {
+          "field": ".higher_arity_audit[77].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.163193828808629,
+          "recomputed": 4.1631938288086285
+        },
+        {
+          "field": ".higher_arity_audit[80].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.436609205923751,
+          "recomputed": 4.436609205923752
+        },
+        {
+          "field": ".higher_arity_audit[81].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.528144261786987,
+          "recomputed": 4.528144261786988
+        },
+        {
+          "field": ".higher_arity_audit[85].score",
+          "absolute_difference": 1.7763568394002505e-15,
+          "recorded": 4.4012409391705525,
+          "recomputed": 4.401240939170551
+        },
+        {
+          "field": ".higher_arity_audit[87].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.489615050265446,
+          "recomputed": 4.489615050265447
+        },
+        {
+          "field": ".higher_arity_audit[89].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.255783693329398,
+          "recomputed": 4.255783693329399
+        },
+        {
+          "field": ".higher_arity_audit[93].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.221714960178384,
+          "recomputed": 4.221714960178385
+        },
+        {
+          "field": ".higher_arity_audit[94].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.328642994497997,
+          "recomputed": 4.328642994497998
+        },
+        {
+          "field": ".higher_arity_audit[100].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.4412081473155895,
+          "recomputed": 4.441208147315589
+        },
+        {
+          "field": ".higher_arity_audit[101].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.5481361816352015,
+          "recomputed": 4.548136181635201
+        },
+        {
+          "field": ".higher_arity_audit[103].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.314304824699154,
+          "recomputed": 4.314304824699153
+        },
+        {
+          "field": ".higher_arity_audit[105].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.554417947789907,
+          "recomputed": 4.554417947789908
+        },
+        {
+          "field": ".higher_arity_audit[109].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.4275146251734725,
+          "recomputed": 4.427514625173472
+        },
+        {
+          "field": ".higher_arity_audit[113].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.698958847994839,
+          "recomputed": 4.698958847994838
+        },
+        {
+          "field": ".higher_arity_audit[121].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.665944923501358,
+          "recomputed": 4.665944923501359
+        },
+        {
+          "field": ".higher_arity_audit[124].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.612022733523441,
+          "recomputed": 4.61202273352344
+        }
+      ]
+    },
+    {
+      "mode": "dense",
+      "parent_source_event": 19,
+      "child_source_event": 20,
+      "gate": 0.0390625,
+      "differences": [
+        {
+          "field": ".higher_arity_audit[0].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.059565866084744,
+          "recomputed": 4.0595658660847445
+        },
+        {
+          "field": ".higher_arity_audit[4].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.037911560117898,
+          "recomputed": 4.037911560117899
+        },
+        {
+          "field": ".higher_arity_audit[34].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 3.958853136210919,
+          "recomputed": 3.958853136210918
+        },
+        {
+          "field": ".higher_arity_audit[44].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.118125841568344,
+          "recomputed": 4.118125841568343
+        },
+        {
+          "field": ".higher_arity_audit[57].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.459244680085035,
+          "recomputed": 4.459244680085036
+        },
+        {
+          "field": ".higher_arity_audit[64].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.024211927065089,
+          "recomputed": 4.02421192706509
+        },
+        {
+          "field": ".higher_arity_audit[66].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.351598454588916,
+          "recomputed": 4.351598454588917
+        },
+        {
+          "field": ".higher_arity_audit[77].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.95623929244349,
+          "recomputed": 4.956239292443491
+        },
+        {
+          "field": ".higher_arity_audit[81].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 5.408341161369631,
+          "recomputed": 5.4083411613696315
+        },
+        {
+          "field": ".higher_arity_audit[92].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 5.41951011506894,
+          "recomputed": 5.419510115068941
+        },
+        {
+          "field": ".higher_arity_audit[96].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 5.2764082403817865,
+          "recomputed": 5.276408240381787
+        },
+        {
+          "field": ".higher_arity_audit[105].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 5.349339294226299,
+          "recomputed": 5.3493392942263
+        },
+        {
+          "field": ".higher_arity_audit[110].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 5.179910131985901,
+          "recomputed": 5.1799101319859
+        },
+        {
+          "field": ".higher_arity_audit[111].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 5.3280347202430915,
+          "recomputed": 5.328034720243092
+        },
+        {
+          "field": ".higher_arity_audit[113].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 5.449832020947037,
+          "recomputed": 5.449832020947036
+        },
+        {
+          "field": ".higher_arity_audit[115].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 5.3660537267276815,
+          "recomputed": 5.366053726727681
+        },
+        {
+          "field": ".higher_arity_audit[121].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 5.377222680426991,
+          "recomputed": 5.37722268042699
+        },
+        {
+          "field": ".higher_arity_audit[123].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 5.085996217482646,
+          "recomputed": 5.085996217482647
+        },
+        {
+          "field": ".higher_arity_audit[124].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 5.355918106443783,
+          "recomputed": 5.3559181064437835
+        }
+      ]
+    },
+    {
+      "mode": "dense",
+      "parent_source_event": 20,
+      "child_source_event": 21,
+      "gate": 0.0234375,
+      "differences": [
+        {
+          "field": ".higher_arity_audit[5].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.9110063743449475,
+          "recomputed": 4.911006374344948
+        }
+      ]
+    },
+    {
+      "mode": "dense",
+      "parent_source_event": 20,
+      "child_source_event": 21,
+      "gate": 0.0390625,
+      "differences": [
+        {
+          "field": ".higher_arity_audit[5].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 5.667318232761838,
+          "recomputed": 5.667318232761839
+        }
+      ]
+    },
+    {
+      "mode": "coarse",
+      "parent_source_event": 16,
+      "child_source_event": 20,
+      "gate": 0.0390625,
+      "differences": [
+        {
+          "field": ".higher_arity_audit[0].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 3.484820759410908,
+          "recomputed": 3.4848207594109084
+        },
+        {
+          "field": ".higher_arity_audit[3].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 3.7134873726086086,
+          "recomputed": 3.7134873726086095
+        },
+        {
+          "field": ".higher_arity_audit[4].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 3.5795192895804764,
+          "recomputed": 3.579519289580476
+        },
+        {
+          "field": ".higher_arity_audit[5].score",
+          "absolute_difference": 8.881784197001252e-16,
+          "recorded": 4.472381602298247,
+          "recomputed": 4.472381602298248
+        }
+      ]
+    },
+    {
+      "mode": "coarse",
+      "parent_source_event": 20,
+      "child_source_event": 24,
+      "gate": 0.0390625,
+      "differences": [
+        {
+          "field": ".higher_arity_audit[2].score",
+          "absolute_difference": 4.440892098500626e-16,
+          "recorded": 3.5178992799383577,
+          "recomputed": 3.5178992799383573
+        }
+      ]
+    }
+  ],
+  "matcher_roundoff_atol": 1e-12,
+  "matcher_roundoff_scope": "Copied-result reproduction precision only; unchanged original acceptance/tie rules. All decisions, coverage fractions and graphs reproduce.",
+  "recorded_graphs_reproduced": true,
+  "common_endpoint_rows_reproduced": 20,
+  "common_endpoints": {
+    "common_intervals": 20,
+    "common_child_group_observations": 36,
+    "dense_chain_connections": 16,
+    "coarse_direct_connections": 4,
+    "same_connections": 4,
+    "dense_only_connections": 12,
+    "coarse_only_connections": 0,
+    "dense_common_child_fraction": 0.4444444444444444,
+    "coarse_common_child_fraction": 0.1111111111111111,
+    "finding": "more_common_endpoint_continuations_with_dense_sampling",
+    "limitation": "More geometric connections alone do not prove more accurate physical shock identities."
+  },
+  "longest_dense_segment": {
+    "segment_id": 35,
+    "first_event": 20,
+    "last_event": 80,
+    "first_time": 0.125,
+    "last_time": 0.5,
+    "observations": 61,
+    "accepted_intervals": 60,
+    "duration": 0.375,
+    "minimum_samples": 2167,
+    "maximum_samples": 6274,
+    "minimum_fraction_of_retained_samples": 0.901414309484193,
+    "maximum_fraction_of_retained_samples": 1.0,
+    "physical_identity_established": false
+  },
+  "dense_shared_branches": [
+    {
+      "event_id": "h0010",
+      "parent_event": 17,
+      "child_event": 18,
+      "kind": "combination",
+      "parents": [
+        "e0017:g12",
+        "e0017:g13"
+      ],
+      "children": [
+        "e0018:g11"
+      ],
+      "status": "shared",
+      "selected_at_gates": [
+        1.5,
+        2.5
+      ]
+    },
+    {
+      "event_id": "h0018",
+      "parent_event": 18,
+      "child_event": 19,
+      "kind": "combination",
+      "parents": [
+        "e0018:g2",
+        "e0018:g5"
+      ],
+      "children": [
+        "e0019:g1"
+      ],
+      "status": "shared",
+      "selected_at_gates": [
+        1.5,
+        2.5
+      ]
+    },
+    {
+      "event_id": "h0019",
+      "parent_event": 18,
+      "child_event": 19,
+      "kind": "combination",
+      "parents": [
+        "e0018:g13",
+        "e0018:g16",
+        "e0018:g19"
+      ],
+      "children": [
+        "e0019:g14"
+      ],
+      "status": "shared",
+      "selected_at_gates": [
+        1.5,
+        2.5
+      ]
+    }
+  ],
+  "recorded_final_gas_state_exact": true,
+  "recorded_driving_carry_exact": true,
+  "final_full_state_independently_rechecked_locally": false,
+  "intermediate_full_states_available": false,
+  "scope": "Local copied-product, fingerprint, matcher and graph readback. No hydro rerun or independent physical shock-identity check; complete final gas arrays are not saved for local readback.",
+  "input_sha256": {
+    "outputs/hydro_turbulence_cadence_iwr_n032_81events/metadata.json": "fca15052cc0fe09d2838bdf190d5f80a6dd350f808f5a433026849ee5537a78e",
+    "outputs/hydro_turbulence_cadence_iwr_n032_81events/equivalence.json": "2ab190bc840319011bbd2475a24e8618cada8eb8b19494601055e3b4f3217814",
+    "outputs/hydro_turbulence_cadence_iwr_n032_81events/verification_detailed.json": "bec537158e4e4ae3f9724909f5e2c7a5ca0cee6d5371245b01a460a8effd3f5f",
+    "outputs/hydro_turbulence_cadence_comparison_iwr_n032/comparison.json": "a666fbf09e89ff5ebd718cadcafd10a47046181d80a224ba3a23927c1aec270a"
+  },
+  "review_source_sha256": {
+    "experiments/turbulence/compare_tracking_cadence.py": "83a6a91324a1f782a0565fd34b2e50c04bd67248e15b01b397dc07deae24081a",
+    "experiments/turbulence/audit_pilot_comparison.py": "532822bf1e42ced557422da0308a17f31c5d00bd20c3465c1d9cc3d4295cc3e1",
+    "experiments/turbulence/animate_groups.py": "4e76060ba25ae056d8e389d8951524fcd4fd4df260ffba98914bf03802c2b4c2"
+  }
+}

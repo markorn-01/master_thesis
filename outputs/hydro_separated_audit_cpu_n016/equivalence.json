@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "events": 5,
+  "full_state_comparison_completed": true,
+  "evolving_states_match": true,
+  "final_gas_state_matches": true,
+  "final_gas_state_exact": true,
+  "identical_input_analysis_matches": true,
+  "independent_workflow_products_match": true,
+  "repeated_stored_solver_exact": true,
+  "repeated_standalone_analyzer_exact": true,
+  "replay_input_states_bitwise_equal_to_online": true,
+  "physics_or_tolerances_changed": false,
+  "rtol": 1e-06,
+  "atol": 1e-08,
+  "findings": [
+    "evolution_and_identical_input_analysis_pass_strict_checks"
+  ],
+  "repeated_driving_carry_exact": true,
+  "shared_hydro_executable": true,
+  "driving_carry_matches": true,
+  "driving_carry_exact": true,
+  "segment_iteration_counts_match": true,
+  "online_segment_iterations": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "reference_segment_iterations": [
+    2,
+    3,
+    4,
+    5
+  ]
+}

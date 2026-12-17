@@ -24,17 +24,20 @@ from experiments.wind_bubble.run_single_bubble import build_problem
 from experiments.wind_bubble.run_online_bubble import (
     diagnostic_payload, distribution, MACH_EDGES, DENSITY_EDGES,
 )
-from experiments.wind_bubble.sparse_surfaces import surface_sample_arrays
+from experiments.wind_bubble.sparse_surfaces import surface_sample_arrays,wrap_periodic_catalog
 from experiments.wind_bubble.two_bubble_source_budget import SOURCES, INJECTION_RADIUS, budget_plan
 from experiments.wind_bubble.unequal_sources import strength_plan
 from experiments.wind_bubble.source_activation import activation_plan
 
 
 def source_distances(positions, sources):
-    return np.linalg.norm(np.asarray(positions)[:, None, :] - np.asarray(sources)[None, :, :], axis=-1)
+    return np.linalg.norm(np.asarray(positions)[:, None, :] - np.asarray(sources).reshape(-1, 3)[None, :, :], axis=-1)
 
 
-def make_catalog(time, fields, centers, dx, sources=SOURCES):
+def make_catalog(time, fields, centers, dx, sources=SOURCES, *, periodic_box=None,
+                 sample_coordinates=None, periodic_halo=16):
+    if periodic_box is not None and len(sources):
+        raise ValueError('Periodic catalogs currently require source-free analysis.')
     mask, offsets, normals, mach, flux, rho2, rho1, valid, post, pre = fields
     samples = surface_sample_arrays(mask, offsets, normals, mach, flux, rho2, rho1,
                                     valid, centers, dx, INJECTION_RADIUS,
@@ -46,6 +49,20 @@ def make_catalog(time, fields, centers, dx, sources=SOURCES):
                 'upstream_inside_injection', 'downstream_inside_injection'):
         samples.pop(key)
     catalog = {key: value[selected] for key, value in samples.items()}
+    if periodic_box is not None:
+        if sample_coordinates is None or len(sample_coordinates)!=3:
+            raise ValueError('Periodic catalogs require actual center, downstream and upstream query coordinates.')
+        for key,coordinates in zip(('positions','downstream_positions','upstream_positions'),sample_coordinates):
+            coordinates=np.asarray(coordinates)
+            if coordinates.shape!=(3,*np.shape(mask)):
+                raise ValueError('Sampler coordinate grids must have shape (3, *grid_shape).')
+            # Convert before subtracting the halo: float32 cancellation here
+            # would move the exported queries away from the actual stencil.
+            queries=np.moveaxis(coordinates,0,-1)[np.asarray(mask,dtype=bool)][selected].astype(np.float64)
+            catalog[key]=(queries-periodic_halo+.5)*dx
+        catalog['sample_positions_valid'] &= (
+            np.isfinite(catalog['upstream_positions']).all(axis=1)
+            & np.isfinite(catalog['downstream_positions']).all(axis=1))
     catalog['source_distances'] = distances[selected]  # Geometry, not source ownership.
     known = catalog['sample_positions_valid']
     for side in ('upstream', 'downstream'):
@@ -57,15 +74,24 @@ def make_catalog(time, fields, centers, dx, sources=SOURCES):
     catalog.update(schema_version=np.asarray(3, dtype=np.int32),
                    catalog_kind=np.asarray('multi_source_unlabeled_surface_samples'),
                    time=np.asarray(time), grid_shape=np.asarray(np.shape(mask), dtype=np.int32),
-                   grid_spacing=np.asarray(dx), source_positions=np.asarray(sources),
-                   injection_radius=np.asarray(INJECTION_RADIUS),
-                   selection=np.asarray('detected refined surface points outside every injection sphere'),
+                   grid_spacing=np.asarray(dx), source_positions=np.asarray(sources).reshape(-1, 3),
+                   injection_radius=np.asarray(INJECTION_RADIUS if len(sources) else 0.),
+                   selection=np.asarray('detected refined surface points outside every injection sphere' if len(sources) else 'all detected refined surface points; no wind sources'),
                    units=np.asarray('dimensionless baseline code units'), mach_estimator=np.asarray('profile-aware'))
+    if periodic_box is not None:
+        catalog=wrap_periodic_catalog(catalog,periodic_box)
     return catalog, int(np.asarray(mask).sum())
 
 
 class CollisionWriter:
-    def __init__(self, directory, centers, dx, sources=SOURCES, *, track_shocks=False, measure_group_power=False):
+    def __init__(self, directory, centers, dx, sources=SOURCES, *, track_shocks=False, measure_group_power=False,
+                 periodic_box=None):
+        if periodic_box is not None:
+            lengths=np.asarray(periodic_box,dtype=float)
+            if (lengths.shape!=(3,) or not np.isfinite(lengths).all() or (lengths<=0).any()
+                    or len(sources) or track_shocks or measure_group_power):
+                raise ValueError('Periodic writer requires a positive box, no sources and no unported periodic tracking/power.')
+        self.periodic_box=None if periodic_box is None else tuple(lengths)
         self.directory = Path(directory)
         self.directory.mkdir(parents=True, exist_ok=False)
         self.centers, self.dx, self.sources = np.asarray(centers), dx, sources
@@ -81,12 +107,18 @@ class CollisionWriter:
                 self.stream.close()
                 raise
 
+    def _make_catalog(self, time, fields):
+        return make_catalog(time, fields[:10], self.centers, self.dx, self.sources,
+                            periodic_box=self.periodic_box,
+                            sample_coordinates=fields[10:13] if self.periodic_box is not None else None)
+
     def receive(self, time, *fields):
         if self.rows and float(time) <= self.rows[-1]['time']:
             raise ValueError('Analysis times must increase strictly.')
-        if len(fields) != 12:
-            raise ValueError('Expected ten primary grids and two background slices.')
-        catalog, total = make_catalog(time, fields[:10], self.centers, self.dx, self.sources)
+        expected=15 if self.periodic_box is not None else 12
+        if len(fields) != expected:
+            raise ValueError(f'Expected {expected} fields including primary grids, optional periodic query coordinates and two background slices.')
+        catalog, total = self._make_catalog(time, fields)
         count = len(catalog['positions'])
         mh, mi = distribution(catalog['mach'], MACH_EDGES)
         rh, ri = distribution(catalog['density_jump'], DENSITY_EDGES)
@@ -96,7 +128,8 @@ class CollisionWriter:
         row.update(sample_positions_unknown=int((~catalog['sample_positions_valid']).sum()),
                    upstream_inside_any_source=int(catalog['upstream_inside_any_source'].sum()),
                    downstream_inside_any_source=int(catalog['downstream_inside_any_source'].sum()),
-                   minimum_surface_boundary_clearance=float(np.minimum(catalog['positions'], 1-catalog['positions']).min()) if count else np.nan)
+                   minimum_surface_boundary_clearance=float(np.minimum(catalog['positions'],
+                       (1 if self.periodic_box is None else np.asarray(self.periodic_box))-catalog['positions']).min()) if count else np.nan)
         if self.writer is None:
             self.writer = csv.DictWriter(self.stream, fieldnames=list(row))
             self.writer.writeheader()
@@ -109,7 +142,7 @@ class CollisionWriter:
                             density_jump_edges=DENSITY_EDGES, density_jump_counts=rh)
         # Small physical background slices help inspect contact and interaction.
         np.savez_compressed(self.directory/f'slice_{index:04d}.npz', time=float(time),
-                            density=np.asarray(fields[10]), pressure=np.asarray(fields[11]),
+                            density=np.asarray(fields[-2]), pressure=np.asarray(fields[-1]),
                             z_coordinate=(self.centers.shape[2]//2+.5)*self.dx,
                             grid_spacing=self.dx)
         if self.tracking is not None:
