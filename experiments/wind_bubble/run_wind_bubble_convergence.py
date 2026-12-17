@@ -212,6 +212,8 @@ def _finite_band_statistics(
     )
     band_mach = surface_mach[band_mask]
     valid_mach = band_mach[np.isfinite(band_mach) & (band_mach > 0.0)]
+
+    # Use every radius in the band, including cells without a valid Mach estimate.
     radius_p16, radius_median, radius_p84 = np.percentile(
         band_radii, [16.0, 50.0, 84.0]
     )
@@ -229,6 +231,7 @@ def _finite_band_statistics(
             np.median(radial_alignment[band_mask])
         ),
     }
+
     if valid_mach.size:
         stats.update(
             {
@@ -309,6 +312,7 @@ def _radial_profile_jump_statistics(
     )
     surface_bins = np.flatnonzero(np.isfinite(surface_mach_profile))
     if surface_bins.size:
+        # Choose the contiguous surface closest to the median shock radius.
         groups = np.split(
             surface_bins, np.flatnonzero(np.diff(surface_bins) > 1) + 1
         )
@@ -325,6 +329,7 @@ def _radial_profile_jump_statistics(
         # case, fall back to the measured radial surface interval.
         inner_bins = np.flatnonzero(bin_centers < shock_radius_p16)
         outer_bins = np.flatnonzero(bin_centers > shock_radius_p84)
+
     if not inner_bins.size or not outer_bins.size:
         return empty
 
@@ -347,15 +352,18 @@ def _radial_profile_jump_statistics(
         profiles["temperature_proxy"][downstream_index],
         profiles["temperature_proxy"][upstream_index],
     )
+
     upstream_velocity = float(profiles["radial_velocity"][upstream_index])
     downstream_velocity = float(
         profiles["radial_velocity"][downstream_index]
     )
+
     local_divergence = profiles["velocity_divergence"][
         min(inner_index, outer_index) : max(inner_index, outer_index) + 1
     ]
     finite_divergence = local_divergence[np.isfinite(local_divergence)]
 
+    # Invert the pressure jump for an ideal gas.
     jump_mach = np.nan
     if np.isfinite(pressure_ratio) and pressure_ratio > 0.0:
         jump_mach = float(
@@ -407,6 +415,8 @@ def _surface_samples(result, helper_data, grid_spacing: float):
         jnp.moveaxis(result.shock_direction, 0, -1), (-1, 3)
     )[flat_indices]
     offsets = jnp.ravel(result.shock_surface_offsets)[flat_indices]
+
+    # Apply the subcell offsets before measuring radii and radial alignment.
     refined_centers = centers + grid_spacing * offsets[:, None] * direction
     displacement = refined_centers - BOX_SIZE / 2.0
     radii = jnp.linalg.norm(displacement, axis=-1)
@@ -472,6 +482,7 @@ def run_one_resolution(
     )
     registered_variables = get_registered_variables(config)
     helper_data = get_helper_data(config)
+
     shape = (resolution,) * 3
     density = jnp.full(shape, AMBIENT_DENSITY)
     pressure = jnp.full(shape, AMBIENT_PRESSURE)
@@ -529,12 +540,15 @@ def run_one_resolution(
     surface_radii, surface_mach, alignment, surface_count = (
         _surface_samples(result, helper_data, grid_spacing)
     )
+
+    # Exclude the injection region before separating the two shock surfaces.
     outside = np.isfinite(surface_radii) & (
         surface_radii > injection_radius
     )
     outside_radii = surface_radii[outside]
     outside_mach = surface_mach[outside]
     outside_alignment = alignment[outside]
+
     reverse_radii, forward_radii, separation_radius = (
         split_radial_shock_candidates(
             outside_radii,
@@ -574,6 +588,7 @@ def run_one_resolution(
             config=config,
         )
     )
+
     reverse_profile = _radial_profile_jump_statistics(
         shock_radius_median=float(reverse["radius_median"]),
         shock_radius_p16=float(reverse["radius_p16"]),
@@ -590,6 +605,8 @@ def run_one_resolution(
         profiles=profiles,
         shock_kind="forward",
     )
+
+    # Compare the forward shock with the analytic outer radius at the same time.
     weaver = Weaver(
         v_inf=WIND_FINAL_VELOCITY,
         M_dot=WIND_MASS_LOSS_RATE,
@@ -607,21 +624,28 @@ def run_one_resolution(
         "injection_radius": injection_cells * grid_spacing,
         "t_end": t_end,
         "retained_snapshot_count": 0,
-        "final_state_bytes": int(np.prod(final_state.shape) * final_state.dtype.itemsize),
+        "final_state_bytes": int(
+            np.prod(final_state.shape) * final_state.dtype.itemsize
+        ),
+
         "surface_cell_count": surface_count,
         "outside_injection_surface_cell_count": int(outside.sum()),
         "two_bands_detected": bool(reverse_radii.size),
         "separation_radius": float(separation_radius),
+
         **_prefix("reverse", reverse),
         **_prefix("forward", forward),
         **_prefix("reverse_profile", reverse_profile),
         **_prefix("forward_profile", forward_profile),
-        "reverse_distance_beyond_injection_cells": float(
-            (float(reverse["radius_median"]) - injection_radius)
-            / grid_spacing
-        )
-        if reverse_radii.size
-        else np.nan,
+        "reverse_distance_beyond_injection_cells": (
+            float(
+                (float(reverse["radius_median"]) - injection_radius)
+                / grid_spacing
+            )
+            if reverse_radii.size
+            else np.nan
+        ),
+
         "weaver_outer_radius": weaver_radius,
         "relative_error_vs_weaver": float(
             (forward_radius - weaver_radius) / weaver_radius
@@ -866,6 +890,7 @@ def main() -> None:
         )
     if args.require_gpu:
         require_gpu_backend()
+
     if args.worker_resolution is not None:
         run_one_resolution(
             resolution=args.worker_resolution,

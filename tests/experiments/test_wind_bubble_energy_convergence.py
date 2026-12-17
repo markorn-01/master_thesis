@@ -75,8 +75,11 @@ class EnergyConvergenceAggregationTests(unittest.TestCase):
     def test_summary_is_sorted_and_reports_relative_energy_change(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
+
+            # Supply the finer grid first to check that the summary sorts by resolution.
             self._write_result(root, 128, 0.03)
             self._write_result(root, 64, 0.02)
+
             results = [
                 load_resolution_result(128, root),
                 load_resolution_result(64, root),

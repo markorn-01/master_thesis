@@ -14,10 +14,12 @@ from experiments.wind_bubble.run_wind_bubble_convergence import (
 class InjectionScalingTests(unittest.TestCase):
     def test_fixed_physical_radius_scales_injection_cells(self):
         expected = {64: 4, 128: 8, 256: 16, 512: 32}
+
         actual = {
             resolution: injection_cells_for_resolution(resolution)
             for resolution in expected
         }
+
         self.assertEqual(actual, expected)
 
     def test_nonrepresentable_radius_is_rejected(self):
@@ -86,6 +88,7 @@ class RadialProfileJumpTests(unittest.TestCase):
 
         self.assertAlmostEqual(result["upstream_shell_radius"], 0.10)
         self.assertAlmostEqual(result["downstream_shell_radius"], 0.20)
+
         self.assertAlmostEqual(result["density_ratio"], 3.0)
         self.assertAlmostEqual(result["pressure_ratio"], 5.0)
         self.assertAlmostEqual(result["minimum_divergence"], -4.0)
@@ -105,6 +108,7 @@ class RadialProfileJumpTests(unittest.TestCase):
 
         self.assertAlmostEqual(result["upstream_shell_radius"], 0.25)
         self.assertAlmostEqual(result["downstream_shell_radius"], 0.15)
+
         self.assertAlmostEqual(result["density_ratio"], 4.0 / 3.0)
         self.assertAlmostEqual(result["pressure_ratio"], 12.0 / 5.0)
         self.assertAlmostEqual(result["minimum_divergence"], -3.0)

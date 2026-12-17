@@ -55,6 +55,7 @@ def load_resolution_result(resolution: int, input_root: Path) -> dict:
     result_dir = input_root / f"single_bubble_energy_n{resolution:03d}"
     history_path = result_dir / "shock_energy_histories.csv"
     verification_path = result_dir / "reverse_shock_verification.json"
+
     if not history_path.is_file():
         raise FileNotFoundError(f"Missing energy history: {history_path}")
     if not verification_path.is_file():
@@ -69,7 +70,9 @@ def load_resolution_result(resolution: int, input_root: Path) -> dict:
 
     time = _float_column(rows, "time")
     if np.any(~np.isfinite(time)) or np.any(np.diff(time) <= 0.0):
-        raise ValueError(f"Snapshot times must be finite and increasing: {history_path}")
+        raise ValueError(
+            f"Snapshot times must be finite and increasing: {history_path}"
+        )
 
     verification = json.loads(verification_path.read_text(encoding="utf-8"))
     return {
@@ -91,12 +94,15 @@ def summarize_results(results: list[dict]) -> list[dict]:
     for result in sorted(results, key=lambda item: item["resolution"]):
         final = result["rows"][-1]
         verification = result["verification"]
+
+        # Compare the final energy with the next coarser run in this series.
         energy = float(final["combined_cumulative_dissipated_energy"])
         relative_change = (
             (energy - previous_energy) / previous_energy
             if np.isfinite(previous_energy) and previous_energy != 0.0
             else np.nan
         )
+
         measurements = verification.get("measurements", {})
         summary.append(
             {
@@ -109,6 +115,7 @@ def summarize_results(results: list[dict]) -> list[dict]:
                 "reverse_profile_jump_mach": measurements.get(
                     "profile_jump_mach", np.nan
                 ),
+
                 "reverse_valid_flux_fraction": float(
                     final["reverse_valid_flux_fraction"]
                 ),
@@ -121,6 +128,7 @@ def summarize_results(results: list[dict]) -> list[dict]:
                 "forward_surface_area_vs_sphere": float(
                     final["forward_surface_area_vs_sphere"]
                 ),
+
                 "reverse_mean_thermal_energy_flux": float(
                     final["reverse_mean_thermal_energy_flux"]
                 ),
@@ -133,6 +141,7 @@ def summarize_results(results: list[dict]) -> list[dict]:
                 "forward_dissipation_rate": float(
                     final["forward_dissipation_rate"]
                 ),
+
                 "reverse_cumulative_dissipated_energy": float(
                     final["reverse_cumulative_dissipated_energy"]
                 ),
@@ -201,6 +210,7 @@ def plot_convergence(
             label=label,
         )
 
+    # Use the final snapshot from each run for the fourth panel.
     resolution = np.asarray([row["resolution"] for row in summary])
     energy = np.asarray(
         [row["combined_cumulative_dissipated_energy"] for row in summary]
@@ -251,6 +261,7 @@ def main() -> None:
         for resolution in args.resolutions
     ]
     summary = summarize_results(results)
+
     csv_path = write_summary(summary, args.output_dir)
     figure_path = plot_convergence(results, summary, args.output_dir)
     print(f"Saved convergence table: {csv_path.resolve()}")

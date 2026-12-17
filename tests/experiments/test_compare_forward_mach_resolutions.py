@@ -32,6 +32,7 @@ class ForwardMachResolutionComparisonTests(unittest.TestCase):
                 plateau = 0.95 * kinematic
                 extrapolated = 0.98 * kinematic
                 current = 0.8 * kinematic
+
                 writer.writerow(
                     {
                         "time": time,
@@ -67,8 +68,11 @@ class ForwardMachResolutionComparisonTests(unittest.TestCase):
             directory = Path(directory)
             coarse_path = directory / "coarse.csv"
             fine_path = directory / "fine.csv"
+
+            # The fine run starts before the common time window.
             self.write_diagnostic(coarse_path, (0.04, 0.10, 0.20), 0.95)
             self.write_diagnostic(fine_path, (0.02, 0.10, 0.20), 0.99)
+
             histories = [
                 ("n064", coarse_path, read_diagnostic(coarse_path)),
                 ("n128", fine_path, read_diagnostic(fine_path)),
@@ -79,6 +83,7 @@ class ForwardMachResolutionComparisonTests(unittest.TestCase):
 
             self.assertEqual(summaries[0]["sample_count"], 3)
             self.assertEqual(summaries[1]["sample_count"], 2)
+
             self.assertAlmostEqual(
                 summaries[0]["mean_kinematic_mach_relative_error_vs_weaver"],
                 -0.05,

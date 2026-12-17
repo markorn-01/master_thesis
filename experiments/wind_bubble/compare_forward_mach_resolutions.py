@@ -130,6 +130,7 @@ def read_diagnostic(path: Path) -> list[dict[str, float | bool]]:
                 f"{path} lacks required diagnostic columns: "
                 + ", ".join(missing)
             )
+
         rows = []
         for source in reader:
             row: dict[str, float | bool] = {
@@ -141,6 +142,7 @@ def read_diagnostic(path: Path) -> list[dict[str, float | bool]]:
                 source["resolved_for_weaver"]
             )
             rows.append(row)
+
     if not rows:
         raise ValueError(f"Forward Mach diagnostic is empty: {path}")
     times = np.asarray([float(row["time"]) for row in rows])
@@ -167,6 +169,8 @@ def matched_time_window(
         ]
         starts.append(min(resolved_times))
         ends.append(max(resolved_times))
+
+    # Intersect the resolved time ranges across all runs.
     start = max(starts)
     end = min(ends)
     if start > end:
@@ -225,6 +229,7 @@ def summarize_histories(
                 "matched_start_time": start,
                 "matched_end_time": end,
                 "sample_count": len(matched),
+
                 "mean_radius_relative_error_vs_weaver": float(
                     np.mean(
                         [
@@ -268,6 +273,8 @@ def summarize_histories(
                         "weaver_forward_mach",
                     )
                 ),
+
+                # Use the tracked shock speed as the reference for these estimates.
                 "mean_profile_aware_mach_relative_error_vs_kinematic": (
                     _mean_relative_difference(
                         matched,
@@ -301,6 +308,7 @@ def summarize_histories(
                         ]
                     )
                 ),
+
                 "mean_current_pressure_ratio_relative_error_vs_kinematic": (
                     _mean_relative_difference(
                         matched,
@@ -315,6 +323,7 @@ def summarize_histories(
                         "forward_kinematic_expected_pressure_ratio",
                     )
                 ),
+
                 "mean_profile_flat_sampling_fraction": float(
                     np.mean(
                         [
@@ -355,6 +364,7 @@ def summarize_histories(
                         ]
                     )
                 ),
+
                 "mean_plateau_pressure_ratio_relative_error_vs_kinematic": (
                     _mean_relative_difference(
                         matched,
@@ -557,6 +567,7 @@ def plot_comparison(
             label=f"{label}: pressure jump",
         )
 
+    # Sample the shared Weaver curve at the output times of the last run.
     reference_rows = select_matched_rows(histories[-1][2], start, end)
     reference_times = np.asarray(
         [float(row["time"]) for row in reference_rows]
@@ -618,6 +629,7 @@ def main() -> None:
         (label, path, read_diagnostic(path)) for label, path in args.run
     ]
     summaries = summarize_histories(histories)
+
     summary_path = args.output_dir / "forward_mach_resolution_summary.csv"
     figure_path = args.output_dir / "forward_mach_resolution_comparison.png"
     write_summary(summaries, summary_path)
