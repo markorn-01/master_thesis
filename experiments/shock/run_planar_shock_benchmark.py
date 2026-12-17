@@ -320,11 +320,15 @@ def benchmark_resolution(
         )
 
     centers = np.asarray(helper_data.geometric_centers)
+
+    # Shift each cell center along the detected normal.
     direction = np.moveaxis(np.asarray(result.shock_direction), 0, -1)
     offsets = np.asarray(result.shock_surface_offsets)
     refined_centers = centers + (
         config.grid_spacing * offsets[..., np.newaxis] * direction
     )
+
+    # Measure signed position errors along the known plane normal.
     plane_center = np.full(3, SHOCK_POSITION)
     signed_surface_distance = np.sum(
         (refined_centers[surface] - plane_center) * unit_normal,
@@ -332,6 +336,7 @@ def benchmark_resolution(
     )
     surface_direction = direction[surface]
     normal_alignment = np.sum(surface_direction * unit_normal, axis=-1)
+
     p16, median, p84 = np.percentile(valid_mach, [16.0, 50.0, 84.0])
     profile_p16, profile_median, profile_p84 = np.percentile(
         valid_profile_mach, [16.0, 50.0, 84.0]
