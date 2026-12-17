@@ -51,14 +51,18 @@ def read_history_rows(path: Path) -> list[dict]:
             profile_mach = float(
                 source["forward_profile_aware_mach_median"]
             )
+
+            # Older histories may omit the plateau and extrapolated estimates.
             plateau_mach = float(
                 source.get("forward_plateau_aware_mach_median", "nan")
             )
             extrapolated_mach = float(
                 source.get("forward_extrapolated_mach_median", "nan")
             )
+
             weaver_mach = float(source["weaver_forward_mach"])
             radial_velocity = float(source["forward_radial_velocity"])
+
             rows.append(
                 {
                     "time": float(source["time"]),
@@ -92,6 +96,7 @@ def read_history_rows(path: Path) -> list[dict]:
                     ),
                 }
             )
+
     if not rows:
         raise ValueError(f"No history rows found in {path}.")
     return rows
@@ -101,6 +106,7 @@ def main() -> None:
     args = parse_args()
     output_dir = args.output_dir or args.history_csv.parent
     rows = read_history_rows(args.history_csv)
+
     csv_path = output_dir / "forward_mach_diagnostics.csv"
     plot_path = output_dir / "forward_mach_diagnostics.png"
     write_forward_mach_diagnostics(

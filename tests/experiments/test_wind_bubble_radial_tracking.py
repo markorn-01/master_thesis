@@ -296,6 +296,7 @@ class TemporalShockTrackingTests(unittest.TestCase):
             snapshots_since_detection=1,
             grid_spacing=self.grid_spacing,
         )
+
         missing = _temporal_tracking_diagnostics(
             current_radius=np.nan,
             previous_radius=0.10,
@@ -307,6 +308,8 @@ class TemporalShockTrackingTests(unittest.TestCase):
             snapshots_since_detection=1,
             grid_spacing=self.grid_spacing,
         )
+
+        # Use the last detected radius across the missing snapshot.
         reacquired = _temporal_tracking_diagnostics(
             current_radius=0.12,
             previous_radius=0.10,
@@ -644,6 +647,7 @@ class ShockEnergyIntegrationTests(unittest.TestCase):
             rates=np.array([np.nan, 2.0, 4.0, np.nan, 8.0]),
         )
 
+        # Only the interval from t = 1 to t = 2 has two valid endpoints.
         np.testing.assert_allclose(
             cumulative[1:],
             np.array([0.0, 3.0, 3.0, 3.0]),
