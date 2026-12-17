@@ -62,6 +62,7 @@ def parse_args() -> argparse.Namespace:
     args = parser.parse_args()
     if len(args.run) < 2:
         parser.error("provide at least two --run inputs")
+
     labels = [label for label, _ in args.run]
     if len(labels) != len(set(labels)):
         parser.error("--run labels must be unique")
@@ -84,12 +85,15 @@ def read_mhd_history(path: Path) -> list[dict[str, float]]:
                 f"{path} lacks required weighted-morphology columns: "
                 + ", ".join(missing)
             )
+
         rows = [
             {column: float(row[column]) for column in REQUIRED_COLUMNS}
             for row in reader
         ]
+
     if not rows:
         raise ValueError(f"MHD validation table is empty: {path}")
+
     times = np.array([row["time"] for row in rows])
     if not np.all(np.isfinite(times)) or np.any(np.diff(times) <= 0.0):
         raise ValueError(
@@ -115,7 +119,7 @@ def write_combined_history(
         for label, source, rows in histories:
             for row in rows:
                 writer.writerow(
-                    {"run_label": label, "source_csv": str(source), **row}
+                    {"run_label": label, "source_csv": str(source), **row},
                 )
 
 
@@ -132,11 +136,14 @@ def plot_comparison(
             for column in REQUIRED_COLUMNS
         }
         times = values["time"]
+
+        # Recover the RMS field strength from the mean magnetic energy density.
         magnetic_energy = values["mean_magnetic_energy_density"]
         rms_magnetic_field = np.sqrt(2.0 * magnetic_energy)
         normalized_divergence = (
             values["max_abs_magnetic_divergence"] / rms_magnetic_field
         )
+
         axes[0, 0].semilogy(
             times,
             np.maximum(normalized_divergence, 1.0e-30),
@@ -149,6 +156,8 @@ def plot_comparison(
             marker=marker,
             label=label,
         )
+
+        # Use the same color for both extents of each run.
         line = axes[1, 0].plot(
             times,
             values["pressure_weighted_extent_parallel_to_field"],
@@ -163,6 +172,7 @@ def plot_comparison(
             color=line.get_color(),
             label=f"{label}: perpendicular",
         )
+
         axes[1, 1].plot(
             times,
             values["pressure_weighted_axis_aspect_ratio"],
@@ -187,10 +197,12 @@ def plot_comparison(
         ylabel=r"$R_\parallel/R_\perp$",
     )
     axes[1, 1].axhline(1.0, color="black", linestyle=":", linewidth=1)
+
     for axis in axes.flat:
         axis.set_xlabel("time [code units]")
         axis.grid(alpha=0.25)
         axis.legend(fontsize=8)
+
     figure.suptitle("MHD wind-bubble comparison")
     output_path.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(output_path, dpi=180)
@@ -202,6 +214,7 @@ def main() -> None:
     histories = [
         (label, path, read_mhd_history(path)) for label, path in args.run
     ]
+
     combined_path = args.output_dir / "mhd_comparison.csv"
     figure_path = args.output_dir / "mhd_comparison.png"
     write_combined_history(histories, combined_path)

@@ -39,6 +39,7 @@ class MHDComparisonTests(unittest.TestCase):
         label, path = parse_run_specification("beta1=outputs/run.csv")
         self.assertEqual(label, "beta1")
         self.assertEqual(path, Path("outputs/run.csv"))
+
         with self.assertRaises(argparse.ArgumentTypeError):
             parse_run_specification("outputs/run.csv")
 
@@ -56,10 +57,12 @@ class MHDComparisonTests(unittest.TestCase):
 
             rows = read_mhd_history(source)
             self.assertEqual([row["time"] for row in rows], [0.0, 0.1])
+
             write_combined_history([("beta1", source, rows)], combined)
 
             with combined.open(newline="") as handle:
                 combined_rows = list(csv.DictReader(handle))
+
             self.assertEqual(len(combined_rows), 2)
             self.assertEqual(combined_rows[0]["run_label"], "beta1")
 
@@ -67,6 +70,7 @@ class MHDComparisonTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "old.csv"
             path.write_text("time,max_abs_magnetic_divergence\n0,0\n")
+
             with self.assertRaisesRegex(ValueError, "weighted-morphology"):
                 read_mhd_history(path)
 
